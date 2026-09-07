@@ -4,8 +4,10 @@ import AppointmentCard from '~/components/agenda/AppointmentCard.vue';
 // would be `AgendaAppointmentEditDialog`. A name that does not resolve renders
 // nothing at all, with no error and a passing build.
 import AppointmentEditDialog from '~/components/agenda/AppointmentEditDialog.vue';
+// Same reason: this one would auto-import as `CustomFieldsCustomFieldFilterBar`.
+import CustomFieldFilterBar from '~/components/CustomFields/CustomFieldFilterBar.vue';
 import { ApiError } from '~/infrastructure/http/ApiClient';
-import type { AgendaGroupBy, AgendaView } from '~/types/agenda';
+import type { AgendaGroupBy, AgendaView, CustomFieldFilter } from '~/types/agenda';
 
 definePageMeta({ middleware: 'auth' });
 
@@ -15,7 +17,22 @@ const {
   saving, appointmentValues, fetchAppointment, saveAppointment,
   agenda, view, date, groupBy, loading, error, disabled,
   routableCards, load, setView, setGroupBy, setDate, shift, changeStatus,
+  filters, setFilters,
 } = useAgenda();
+
+/**
+ * The tenant's own filters, in their own namespace.
+ *
+ * Kept apart from the core three so a tenant who invents a field called
+ * `status_id` cannot shadow one, and so the server can answer "no such
+ * filterable field" for a key it did not describe — which is the same answer
+ * it gives for a field this reader may not see, because a filter that narrows
+ * results reads a hidden value without ever returning it.
+ */
+const customFilters = computed<Record<string, CustomFieldFilter>>(() => filters.value.custom ?? {});
+
+const setCustomFilters = (next: Record<string, CustomFieldFilter>) =>
+  setFilters({ ...filters.value, custom: next });
 
 const {
   route, loading: routing, error: routeError, notIncluded,
@@ -173,6 +190,18 @@ const legBefore = (stopId: string, index: number) => {
             density="compact" hide-details variant="outlined"
             style="max-width: 200px"
             @update:model-value="(v: AgendaGroupBy | null) => setGroupBy(v)"
+          />
+
+          <!--
+            The tenant's own filters, drawn from the descriptors the agenda
+            already ships. Until this existed, `is_filterable` — a permanent,
+            unchangeable decision that spends one of the table's scarce index
+            slots — bought nothing on any screen.
+          -->
+          <CustomFieldFilterBar
+            :descriptors="agenda?.custom_fields ?? []"
+            :model-value="customFilters"
+            @update:model-value="setCustomFilters"
           />
 
           <!-- Counts belong next to the axis they describe. The agenda doubles

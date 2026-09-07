@@ -1,5 +1,11 @@
 <script setup lang="ts">
 import TextControl from './controls/TextControl.vue';
+import TextareaControl from './controls/TextareaControl.vue';
+import IntegerControl from './controls/IntegerControl.vue';
+import DecimalControl from './controls/DecimalControl.vue';
+import DateControl from './controls/DateControl.vue';
+import CheckboxControl from './controls/CheckboxControl.vue';
+import SelectControl from './controls/SelectControl.vue';
 import type { CustomFieldDescriptor, CustomFieldType } from '~/types/custom-fields';
 
 const props = defineProps<{
@@ -22,16 +28,35 @@ const emit = defineEmits<{ (e: 'update:modelValue', value: unknown): void }>();
  */
 const CONTROLS: Partial<Record<CustomFieldType, unknown>> = {
   text: TextControl,
+  textarea: TextareaControl,
+  integer: IntegerControl,
+  decimal: DecimalControl,
+  date: DateControl,
+  checkbox: CheckboxControl,
+  select: SelectControl,
 };
 
 const control = computed(() => CONTROLS[props.descriptor.type]);
+
+/**
+ * Requiredness is marked in ONE place, not in seven controls.
+ *
+ * The server enforces it — a blank required field is a 422 that lands on this
+ * input — but nothing on the screen said the field was mandatory, so the first
+ * a person heard of it was the refusal. `required` is per reader (it can come
+ * from a role rule), which is why it arrives on the descriptor rather than
+ * being a property of the field.
+ */
+const descriptor = computed(() => (props.descriptor.required
+  ? { ...props.descriptor, label: `${props.descriptor.label} *` }
+  : props.descriptor));
 </script>
 
 <template>
   <component
     :is="control"
     v-if="control"
-    :descriptor="props.descriptor"
+    :descriptor="descriptor"
     :model-value="props.modelValue"
     @update:model-value="emit('update:modelValue', $event)"
   />

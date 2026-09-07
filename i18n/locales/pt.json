@@ -18,7 +18,8 @@
     "agenda": "Agenda",
     "settingsCustomFields": "Campos personalizados",
     "settingsAssistant": "Assistente de IA",
-    "settingsLanguages": "Idiomas"
+    "settingsLanguages": "Idiomas",
+    "settingsAgendaVocabulary": "Vocabulário da agenda"
   },
   "profileMenu": {
     "myProfile": "Meu Perfil",
@@ -546,7 +547,13 @@
         "users": "Utilizadores"
       },
       "types": {
-        "text": "Texto de uma linha"
+        "text": "Texto",
+        "textarea": "Texto longo",
+        "integer": "Número inteiro",
+        "decimal": "Número decimal",
+        "date": "Data",
+        "checkbox": "Sim / não",
+        "select": "Escolha única"
       },
       "rules": {
         "hidden": "Escondido para",
@@ -572,7 +579,31 @@
       },
       "showEntities": "Entidades a mostrar",
       "noneSelected": "Escolha uma entidade acima para ver os seus campos.",
-      "fieldCount": "{count} campo(s)"
+      "fieldCount": "{count} campo(s)",
+      "editField": "Editar campo",
+      "structureLocked": "O tipo e a filtragem definem o formato da coluna e não podem ser alterados aqui — mudar qualquer um dos dois reconstrói uma tabela com os dados desta empresa.",
+      "retiredLocale": "Esta empresa não oferece mais este idioma. O nome escrito nele é mantido e continua a ser salvo.",
+      "actions": "Ações",
+      "saved": "Campo salvo.",
+      "retire": "Desativar",
+      "retireTitle": "Desativar este campo?",
+      "retireBody": "“{label}” deixa de aparecer em formulários e listas. Os valores já registrados são mantidos — a coluna é renomeada, nunca removida — então nada se perde e um operador ainda consegue lê-los.",
+      "retireQueued": "Desativando. A coluna é renomeada por uma tarefa em fila.",
+      "retireOnlyLive": "Só é possível desativar um campo que terminou de ser criado.",
+      "options": "Opções",
+      "addOption": "Adicionar opção",
+      "optionsEmpty": "Este campo ainda não tem opções, então a lista aparecerá vazia. Adicione ao menos uma.",
+      "optionLabel": "Opção ({locale})",
+      "optionKey": "Identificador",
+      "optionKeyAuto": "a partir do nome",
+      "optionKeyFrozen": "Fixo — os registros guardam ele",
+      "optionsRemovalNote": "Remover uma opção só faz ela deixar de ser oferecida. Os registros que já a têm continuam com ela, mostrando o identificador.",
+      "filterFrom": "{field} de",
+      "filterTo": "{field} até",
+      "filterStartsWith": "começa com…",
+      "clearFilters": "Limpar {count} filtro(s)",
+      "yes": "Sim",
+      "no": "Não"
     }
   },
   "components": {
@@ -805,5 +836,29 @@
     "defaultHelp": "O idioma em que os ecrãs abrem, e o usado quando falta uma tradução.",
     "disablingIsSafe": "Desativar um idioma esconde o separador. Nunca apaga uma tradução — volte a ativá-lo e o texto continua lá.",
     "saveFailed": "Não foi possível guardar os idiomas."
+  },
+  "agendaVocabulary": {
+    "title": "Vocabulário da agenda",
+    "subtitle": "As palavras que a sua agenda usa. Mude-as para as que o seu negócio usa de facto.",
+    "types": "Tipos",
+    "statuses": "Estados",
+    "addType": "Adicionar tipo",
+    "addStatus": "Adicionar estado",
+    "addNew": "Novo",
+    "label": "Nome",
+    "color": "Cor",
+    "duration": "Duração habitual (minutos)",
+    "blocksTime": "Ocupa o horário",
+    "blocksTimeHelp": "Desligue para coisas que não ocupam a agenda de ninguém, como uma chamada de retorno.",
+    "countsAsConfirmed": "Conta como confirmado",
+    "countsAsConfirmedHelp": "A agenda conta estes como estando a avançar.",
+    "isFinal": "Final",
+    "isFinalHelp": "Daqui não se avança para mais nada.",
+    "hidden": "escondido",
+    "doesNotBlock": "não ocupa horário",
+    "retire": "Esconder",
+    "retireTitle": "Esconder das novas marcações?",
+    "retireBody": "\"{label}\" deixa de ser oferecido. As marcações que já o têm mantêm-no, e pode reativá-lo quando quiser — nada é apagado.",
+    "retired": "Escondido. {count} marcação(ões) mantêm-no e continuam a ler corretamente."
   }
 }

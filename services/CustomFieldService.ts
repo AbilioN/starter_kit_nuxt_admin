@@ -3,6 +3,7 @@ import type {
   CreateCustomFieldRequest,
   CustomFieldCatalogue,
   CustomFieldDefinition,
+  UpdateCustomFieldRequest,
 } from '~/types/custom-fields';
 
 /**
@@ -19,6 +20,14 @@ export class CustomFieldService {
 
   async create(payload: CreateCustomFieldRequest): Promise<CustomFieldDefinition> {
     return this.repository.create(payload);
+  }
+
+  async update(id: string, payload: UpdateCustomFieldRequest): Promise<CustomFieldDefinition> {
+    return this.repository.update(id, payload);
+  }
+
+  async retire(id: string): Promise<CustomFieldDefinition> {
+    return this.repository.retire(id);
   }
 
   async reconcile(host: string): Promise<void> {

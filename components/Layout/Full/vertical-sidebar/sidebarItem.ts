@@ -118,6 +118,11 @@ const sidebarItem: menu[] = [
         to: "/settings/languages",
         permission: "setting-read",
       },
+      {
+        title: "nav.settingsAgendaVocabulary",
+        to: "/settings/agenda-vocabulary",
+        permission: "appointment-read",
+      },
     ],
   },
 ];

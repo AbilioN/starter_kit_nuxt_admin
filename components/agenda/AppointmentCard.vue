@@ -20,10 +20,26 @@ const props = defineProps<{
 /**
  * Values joined to their descriptors. The server already decided which fields
  * this reader may see and formatted each value; nothing here interprets one.
+ *
+ * The payload carries every SLOTTED field, and the card places each one by
+ * reading the descriptor's own `slot`. The agenda used to hardcode
+ * `card.badges` on the server, so the second slot a host declares —
+ * `card.subtitle` — was offered in the configuration dialog and drawn by
+ * nothing at all. Picking it looked exactly like a save that had failed.
  */
-const customChips = computed(() => (props.card.custom ?? [])
+const customPairs = computed(() => (props.card.custom ?? [])
   .map(value => ({ value, descriptor: (props.fields ?? []).find(f => f.field === value.field) }))
   .filter((pair): pair is { value: typeof pair.value; descriptor: CustomFieldDescriptor } => !!pair.descriptor));
+
+const inSlot = (slot: string) => customPairs.value
+  .filter(pair => pair.descriptor.slot === slot)
+  // Position is the tenant's ordering, and it is theirs to change; falling
+  // back to the handle keeps two fields sharing a position from swapping
+  // places between renders for no reason anyone can name.
+  .sort((a, b) => (a.descriptor.position - b.descriptor.position) || (a.value.field - b.value.field));
+
+const subtitleValues = computed(() => inSlot('card.subtitle'));
+const badgeValues = computed(() => inSlot('card.badges'));
 
 const emit = defineEmits<{
   (e: 'toggle', id: string): void;
@@ -163,6 +179,22 @@ const menuGroups = computed(() =>
         <span v-if="card.location.city" class="text-caption text-medium-emphasis">
           {{ card.location.city }}
         </span>
+
+        <!--
+          `card.subtitle` — "beside the title, on the card", which is what the
+          host's own slot label promises. Plain text rather than chips: this
+          row already carries the status chip, and a second chip style beside
+          it reads as a second status.
+        -->
+        <span
+          v-for="pair in subtitleValues"
+          :key="pair.value.field"
+          class="text-caption text-medium-emphasis"
+          :style="pair.descriptor.colour ? { color: pair.descriptor.colour } : {}"
+        >
+          <v-icon v-if="pair.descriptor.icon" :icon="pair.descriptor.icon" size="12" class="mr-1" />
+          {{ pair.value.text }}
+        </span>
       </div>
 
       <!--
@@ -170,12 +202,13 @@ const menuGroups = computed(() =>
         describes ("extra fields a vertical adds — surface areas, product
         strips…"), and the reason appointments was the first host.
 
-        Only fields the tenant placed in the card.badges slot arrive here; one
-        with no slot belongs on the form rather than on every card of the week.
+        Only SLOTTED fields arrive here at all; one with no slot belongs on the
+        form rather than on every card of the week. This block draws the
+        `card.badges` half — `card.subtitle` is placed above, beside the status.
       -->
-      <div v-if="customChips.length" class="d-flex flex-wrap mt-1">
+      <div v-if="badgeValues.length" class="d-flex flex-wrap mt-1">
         <CustomFieldValue
-          v-for="chip in customChips"
+          v-for="chip in badgeValues"
           :key="chip.value.field"
           :descriptor="chip.descriptor"
           :value="chip.value"

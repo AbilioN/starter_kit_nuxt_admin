@@ -3,6 +3,7 @@ import type {
   CreateCustomFieldRequest,
   CustomFieldCatalogue,
   CustomFieldDefinition,
+  UpdateCustomFieldRequest,
 } from '~/types/custom-fields';
 
 interface CatalogueResponse {
@@ -46,6 +47,31 @@ export class CustomFieldRepository {
    */
   async create(payload: CreateCustomFieldRequest): Promise<CustomFieldDefinition> {
     const response = await this.apiClient.post<DefinitionResponse>('/custom-fields', payload);
+    return response.data;
+  }
+
+  /**
+   * Corrects a field that already exists — presentation only.
+   *
+   * Answers 200, not 202: nothing here touches the column, so there is no
+   * queued job to wait for and no `pending` state to report. A typo fixed is
+   * fixed by the time the response lands.
+   */
+  async update(id: string, payload: UpdateCustomFieldRequest): Promise<CustomFieldDefinition> {
+    const response = await this.apiClient.patch<DefinitionResponse>(`/custom-fields/${id}`, payload);
+    return response.data;
+  }
+
+  /**
+   * Retires a field. Not a delete, whatever the verb says.
+   *
+   * The column is RENAMED by the queued reconcile and the data stays where it
+   * is — a value removed by accident has to be recoverable with an UPDATE
+   * rather than a restore. Hence 202 again: the state changes now, the rename
+   * happens on the `schema` queue.
+   */
+  async retire(id: string): Promise<CustomFieldDefinition> {
+    const response = await this.apiClient.delete<DefinitionResponse>(`/custom-fields/${id}`);
     return response.data;
   }
 

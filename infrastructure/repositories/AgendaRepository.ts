@@ -32,8 +32,31 @@ export class AgendaRepository {
     const params = new URLSearchParams({ view, date });
 
     if (groupBy) params.set('group_by', groupBy);
+
     for (const [key, value] of Object.entries(filters)) {
-      if (value) params.set(key, String(value));
+      if (key === 'custom' || !value) continue;
+      params.set(key, String(value));
+    }
+
+    // `custom[cf_3]=x` and `custom[cf_4][from]=…`, the shape Laravel's
+    // `$request->input('custom')` reads back as a nested array. Empty values
+    // are dropped rather than sent: an empty box means "do not narrow by
+    // this", which is the most common state of a filter bar, and sending it
+    // would make the server decide that for every request.
+    for (const [column, filter] of Object.entries(filters.custom ?? {})) {
+      if (filter === null || filter === undefined || filter === '') continue;
+
+      if (typeof filter === 'object') {
+        for (const bound of ['from', 'to'] as const) {
+          const value = filter[bound];
+          if (value === null || value === undefined || value === '') continue;
+          params.set(`custom[${column}][${bound}]`, String(value));
+        }
+
+        continue;
+      }
+
+      params.set(`custom[${column}]`, String(filter));
     }
 
     const response = await this.apiClient.get<AgendaResponse>(`/agenda?${params.toString()}`);

@@ -11,7 +11,12 @@ import FieldBudgetMeter from '~/components/CustomFields/FieldBudgetMeter.vue';
 import FieldDefinitionDialog from '~/components/CustomFields/FieldDefinitionDialog.vue';
 import FieldStateChip from '~/components/CustomFields/FieldStateChip.vue';
 import { ApiError } from '~/infrastructure/http/ApiClient';
-import type { CreateCustomFieldRequest, CustomFieldHost } from '~/types/custom-fields';
+import type {
+  CreateCustomFieldRequest,
+  CustomFieldDefinition,
+  CustomFieldHost,
+  UpdateCustomFieldRequest,
+} from '~/types/custom-fields';
 
 definePageMeta({
   middleware: ['auth', 'permissions'],
@@ -36,12 +41,17 @@ const {
   disabled,
   load,
   create,
+  update,
+  retire,
   reconcile,
 } = useCustomFields();
 
 const dialog = ref(false);
 const dialogRef = ref<{ setFieldErrors: (errors: Record<string, string[]>) => void } | null>(null);
 const activeHost = ref<CustomFieldHost | null>(null);
+/** Null means the dialog is inventing a field; a row means it is correcting one. */
+const editing = ref<CustomFieldDefinition | null>(null);
+const retiring = ref<CustomFieldDefinition | null>(null);
 
 /**
  * Which entities to show.
@@ -142,8 +152,37 @@ onUnmounted(() => {
 
 const openDialog = (host: CustomFieldHost) => {
   activeHost.value = host;
+  editing.value = null;
   dialog.value = true;
 };
+
+const openEdit = (host: CustomFieldHost, definition: CustomFieldDefinition) => {
+  activeHost.value = host;
+  editing.value = definition;
+  dialog.value = true;
+};
+
+/**
+ * Which rows offer an edit.
+ *
+ * A `pending` field has no column yet and a retired one is on its way out;
+ * both are refused by the endpoint with a 409, and offering a button that can
+ * only fail is worse than not offering it.
+ */
+const canEdit = (definition: CustomFieldDefinition) =>
+  definition.state === 'live' || definition.state === 'failed' || definition.state === 'missing';
+
+/**
+ * Which rows offer a retire.
+ *
+ * `failed` and `missing` are here as well as `live`, and that matters: a
+ * definition counts against the plan quota while it is pending, live or
+ * failed, so a field that lost its reconcile was a permanent charge with no
+ * button anywhere to release it. `pending` stays out — its column is still
+ * being made, and the endpoint refuses it with a 409.
+ */
+const canRetire = (definition: CustomFieldDefinition) =>
+  definition.state === 'live' || definition.state === 'failed' || definition.state === 'missing';
 
 const submit = async (payload: CreateCustomFieldRequest) => {
   try {
@@ -159,6 +198,32 @@ const submit = async (payload: CreateCustomFieldRequest) => {
     // The per-field map the server sent, put back on the fields it belongs to.
     if (e instanceof ApiError) dialogRef.value?.setFieldErrors(e.errors);
   }
+};
+
+const submitUpdate = async (id: string, payload: UpdateCustomFieldRequest) => {
+  try {
+    if (await update(id, payload)) {
+      dialog.value = false;
+      editing.value = null;
+      // "Saved", not "queued": nothing here touches the column, so there is
+      // no job to wait for. Saying the same word for both would make the one
+      // that IS queued meaningless.
+      notification.success(t('pages.customFields.saved'));
+    }
+  } catch (e) {
+    if (e instanceof ApiError) dialogRef.value?.setFieldErrors(e.errors);
+  }
+};
+
+const confirmRetire = async () => {
+  if (!retiring.value) return;
+
+  const done = await retire(retiring.value.id);
+  retiring.value = null;
+
+  // 202: the state changed, the rename has not happened yet. The row goes on
+  // showing its state chip until the reconcile lands.
+  if (done) notification.success(t('pages.customFields.retireQueued'));
 };
 
 const localeLabel = (labels: Record<string, { label: string }>) => {
@@ -286,6 +351,9 @@ const localeLabel = (labels: Record<string, { label: string }>) => {
                 <th>{{ $t('pages.customFields.storage') }}</th>
                 <th>{{ $t('pages.customFields.slot') }}</th>
                 <th>{{ $t('pages.customFields.status') }}</th>
+                <th v-if="hasPermission('custom-field-manage')" class="text-right">
+                  {{ $t('pages.customFields.actions') }}
+                </th>
               </tr>
             </thead>
             <tbody>
@@ -331,10 +399,34 @@ const localeLabel = (labels: Record<string, { label: string }>) => {
                 </td>
 
                 <td><FieldStateChip :definition="definition" /></td>
+
+                <td v-if="hasPermission('custom-field-manage')" class="text-right text-no-wrap">
+                  <v-btn
+                    v-if="canEdit(definition)"
+                    icon="mdi-pencil"
+                    size="small"
+                    variant="text"
+                    :title="$t('pages.customFields.editField')"
+                    @click="openEdit(host, definition)"
+                  />
+                  <!--
+                    An eye-off, never a bin. The verb is DELETE and the column
+                    is renamed, so an icon that promises destruction would be
+                    the one wrong thing on this screen.
+                  -->
+                  <v-btn
+                    v-if="canRetire(definition)"
+                    icon="mdi-eye-off"
+                    size="small"
+                    variant="text"
+                    :title="$t('pages.customFields.retire')"
+                    @click="retiring = definition"
+                  />
+                </td>
               </tr>
 
               <tr v-if="definitionsFor(host.key).length === 0">
-                <td colspan="5" class="text-center text-medium-emphasis py-6">
+                <td :colspan="hasPermission('custom-field-manage') ? 6 : 5" class="text-center text-medium-emphasis py-6">
                   {{ $t('pages.customFields.empty') }}
                 </td>
               </tr>
@@ -354,7 +446,35 @@ const localeLabel = (labels: Record<string, { label: string }>) => {
       :locales="locales"
       :default-locale="defaultLocale"
       :saving="saving"
+      :definition="editing"
       @submit="submit"
+      @update="submitUpdate"
     />
+
+    <!--
+      Retiring says what actually happens. "Delete" would be the only sentence
+      on this screen that is not true: the column is renamed and every value
+      recorded in it stays exactly where it is, because a field removed by
+      accident has to be recoverable with an UPDATE rather than a restore.
+    -->
+    <v-dialog :model-value="!!retiring" max-width="520" @update:model-value="retiring = null">
+      <v-card v-if="retiring">
+        <v-card-title class="text-subtitle-1">
+          {{ $t('pages.customFields.retireTitle') }}
+        </v-card-title>
+
+        <v-card-text>
+          {{ $t('pages.customFields.retireBody', { label: localeLabel(retiring.labels) }) }}
+        </v-card-text>
+
+        <v-card-actions>
+          <v-spacer />
+          <v-btn variant="text" @click="retiring = null">{{ $t('common.actions.cancel') }}</v-btn>
+          <v-btn color="warning" variant="flat" :loading="saving" @click="confirmRetire">
+            {{ $t('pages.customFields.retire') }}
+          </v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
   </div>
 </template>

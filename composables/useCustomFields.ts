@@ -5,6 +5,7 @@ import type {
   CustomFieldCatalogue,
   CustomFieldDefinition,
   CustomFieldHost,
+  UpdateCustomFieldRequest,
 } from '~/types/custom-fields';
 
 /**
@@ -59,7 +60,13 @@ export const useCustomFields = () => {
       // code rather than an empty list, so the screen can say "not enabled"
       // instead of "no fields" — the difference between an explanation and a
       // lie, and the lesson features.ai_agent cost three days.
-      if (e?.response?.data?.error === 'feature_disabled') {
+      // `ApiError.code`, not `e.response.data.error`. This layer has no
+      // axios-shaped `response`; ApiClient puts the server's machine code on
+      // `.code` (ApiClient.ts:30). Reading the axios path made this branch
+      // unreachable, so a switched-off feature showed the generic red error
+      // instead of the calm explanation written two lines below — the exact
+      // lie the docblock above says this exists to prevent.
+      if (e instanceof ApiError && e.code === 'feature_disabled') {
         disabled.value = true;
         catalogue.value = null;
       } else {
@@ -123,6 +130,63 @@ export const useCustomFields = () => {
     }
   };
 
+  /**
+   * Correcting a field. Same error contract as `create`.
+   *
+   * The 422 map is rethrown rather than flattened into the snackbar, because
+   * the server said WHICH label is wrong and the dialog is the only thing that
+   * can put that back on the input it belongs to.
+   */
+  const update = async (id: string, payload: UpdateCustomFieldRequest): Promise<boolean> => {
+    saving.value = true;
+    error.value = null;
+
+    try {
+      await service.update(id, payload);
+      await load(true);
+
+      return true;
+    } catch (e: any) {
+      error.value = e?.message ?? 'Could not save the field.';
+
+      if (e instanceof ApiError && Object.keys(e.errors).length > 0) {
+        throw e;
+      }
+
+      notification.error(error.value as string);
+
+      return false;
+    } finally {
+      saving.value = false;
+    }
+  };
+
+  /**
+   * Retiring a field.
+   *
+   * Never a 422, so nothing to place on an input — a refusal here is a 409
+   * about the field's state ("it has not finished being created yet"), which
+   * is a sentence about the whole field and belongs in the snackbar.
+   */
+  const retire = async (id: string): Promise<boolean> => {
+    saving.value = true;
+    error.value = null;
+
+    try {
+      await service.retire(id);
+      await load(true);
+
+      return true;
+    } catch (e: any) {
+      error.value = e?.message ?? 'Could not retire the field.';
+      notification.error(error.value as string);
+
+      return false;
+    } finally {
+      saving.value = false;
+    }
+  };
+
   const reconcile = async (host: string): Promise<void> => {
     try {
       await service.reconcile(host);
@@ -149,6 +213,8 @@ export const useCustomFields = () => {
     disabled,
     load,
     create,
+    update,
+    retire,
     reconcile,
   };
 };

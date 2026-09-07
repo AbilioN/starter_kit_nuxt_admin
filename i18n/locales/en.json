@@ -18,7 +18,8 @@
     "agenda": "Agenda",
     "settingsCustomFields": "Custom fields",
     "settingsAssistant": "AI assistant",
-    "settingsLanguages": "Languages"
+    "settingsLanguages": "Languages",
+    "settingsAgendaVocabulary": "Agenda vocabulary"
   },
   "profileMenu": {
     "myProfile": "My Profile",
@@ -546,7 +547,13 @@
         "users": "Users"
       },
       "types": {
-        "text": "Single-line text"
+        "text": "Text",
+        "textarea": "Long text",
+        "integer": "Whole number",
+        "decimal": "Decimal number",
+        "date": "Date",
+        "checkbox": "Yes / no",
+        "select": "Single choice"
       },
       "rules": {
         "hidden": "Hidden for",
@@ -572,7 +579,31 @@
       },
       "showEntities": "Entities to show",
       "noneSelected": "Pick an entity above to see its fields.",
-      "fieldCount": "{count} field(s)"
+      "fieldCount": "{count} field(s)",
+      "editField": "Edit field",
+      "structureLocked": "The type and filterability decide the shape of the column and cannot be changed here — changing either rebuilds a table holding this workspace’s data.",
+      "retiredLocale": "This workspace no longer offers this language. The name written in it is kept and still saved.",
+      "actions": "Actions",
+      "saved": "Field saved.",
+      "retire": "Retire",
+      "retireTitle": "Retire this field?",
+      "retireBody": "“{label}” stops being offered on forms and lists. The values already recorded are kept — the column is renamed, never dropped — so nothing is lost and an operator can still read them.",
+      "retireQueued": "Retiring. The column is renamed by a queued job.",
+      "retireOnlyLive": "Only a field that has finished being created can be retired.",
+      "options": "Choices",
+      "addOption": "Add a choice",
+      "optionsEmpty": "This field has no choices yet, so its dropdown will be empty. Add at least one.",
+      "optionLabel": "Choice ({locale})",
+      "optionKey": "Handle",
+      "optionKeyAuto": "from the name",
+      "optionKeyFrozen": "Fixed — records hold it",
+      "optionsRemovalNote": "Removing a choice stops it being offered. Records that already hold it keep it, and show its handle.",
+      "filterFrom": "{field} from",
+      "filterTo": "{field} to",
+      "filterStartsWith": "starts with…",
+      "clearFilters": "Clear {count} filter(s)",
+      "yes": "Yes",
+      "no": "No"
     }
   },
   "components": {
@@ -805,5 +836,29 @@
     "defaultHelp": "The language screens open in, and the one used when a translation is missing.",
     "disablingIsSafe": "Turning a language off hides its tab. It never deletes a translation — turn it back on and the text is still there.",
     "saveFailed": "Could not save the languages."
+  },
+  "agendaVocabulary": {
+    "title": "Agenda vocabulary",
+    "subtitle": "The words your agenda uses. Rename them to match how your business actually talks.",
+    "types": "Types",
+    "statuses": "Statuses",
+    "addType": "Add type",
+    "addStatus": "Add status",
+    "addNew": "New",
+    "label": "Name",
+    "color": "Colour",
+    "duration": "Usual length (minutes)",
+    "blocksTime": "Takes up the slot",
+    "blocksTimeHelp": "Off for things that do not occupy anyone's diary, like a call back.",
+    "countsAsConfirmed": "Counts as confirmed",
+    "countsAsConfirmedHelp": "The agenda counts these as going ahead.",
+    "isFinal": "Final",
+    "isFinalHelp": "Nothing moves on from here.",
+    "hidden": "hidden",
+    "doesNotBlock": "does not take a slot",
+    "retire": "Hide it",
+    "retireTitle": "Hide this from new appointments?",
+    "retireBody": "\"{label}\" stops being offered. Appointments that already have it keep it, and you can bring it back at any time — nothing is deleted.",
+    "retired": "Hidden. {count} appointment(s) keep it and still read correctly."
   }
 }

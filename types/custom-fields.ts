@@ -10,6 +10,15 @@
 
 /** How the tenant named and dressed one field, for the current reader. */
 export interface CustomFieldDescriptor {
+  /**
+   * The definition's `items`, as the backend already sends it — not a
+   * separate `options` key. Only meaningful on a `select`.
+   *
+   * Sent with the descriptor rather than fetched per control, for the same
+   * reason the label is: a field cell is the highest-frequency render-path
+   * caller in the app.
+   */
+  items?: { options?: CustomFieldOption[] } | null;
   /** The definition's stable handle. What a value joins on. */
   field: number;
   /** The storage column, `cf_7`. What a write submits under. */
@@ -47,7 +56,15 @@ export interface CustomFieldDescriptor {
   required: boolean;
   /** False when a `readonly` rule applies to this reader. */
   editable: boolean;
-  items: unknown[] | null;
+  /**
+   * Whether a LIST may be narrowed by this field.
+   *
+   * Both halves of the server's own answer: the tenant asked for an index AND
+   * the type can carry one (`textarea` is `MEDIUMTEXT`, which MySQL refuses to
+   * index at all). Re-deriving it here from `type` alone would disagree with
+   * the server the first time a tenant left the switch off.
+   */
+  filterable: boolean;
 }
 
 /** One record's value for one field. */
@@ -68,7 +85,20 @@ export interface CustomFieldValue {
  * without teaching this panel to draw it is a build error rather than an
  * empty box on someone's screen.
  */
-export type CustomFieldType = 'text';
+export type CustomFieldType =
+  | 'text'
+  | 'textarea'
+  | 'integer'
+  | 'decimal'
+  | 'date'
+  | 'checkbox'
+  | 'select';
+
+/** One choice on a `select` field. The KEY is stored; labels are only drawn. */
+export interface CustomFieldOption {
+  key: string;
+  labels?: Record<string, string>;
+}
 
 /** A definition as the CONFIGURATION screen sees it — not the reading path. */
 export interface CustomFieldDefinition {
@@ -87,6 +117,12 @@ export interface CustomFieldDefinition {
   font_size: number;
   is_required: boolean;
   pattern: string | null;
+  /**
+   * The tenant's option list, for `select`. Present on the configuration
+   * shape so the editor can reopen and amend it; the READING path gets the
+   * same thing on the descriptor instead.
+   */
+  items: { options?: CustomFieldOption[] } | null;
   /**
    * pending → live, or failed / missing.
    *
@@ -174,4 +210,36 @@ export interface CreateCustomFieldRequest {
   pattern?: string | null;
   labels: Record<string, { label: string; help_text?: string | null }>;
   role_rules?: Partial<Record<'hidden' | 'readonly' | 'required', string[]>>;
+  /** Only meaningful on `select`; `null` clears the list. */
+  items?: { options: CustomFieldOption[] } | null;
+}
+
+/**
+ * Correcting a field that already exists.
+ *
+ * Deliberately NOT `Partial<CreateCustomFieldRequest>`. The two payloads
+ * differ in the one way that matters: `host`, `field_type` and `is_filterable`
+ * are absent here, because changing either of the last two is a rebuild of the
+ * column — a different reconciler mode with its own pre-check — and a type
+ * that allowed them would invite a screen to send them and be silently
+ * ignored.
+ *
+ * `labels` is required and merged server-side; `role_rules` is replaced. A
+ * role missing from the matrix means the tenant unticked it.
+ *
+ * `items` IS here, unlike the type and filterability: adding a room or
+ * retiring a service is ordinary business change, not a rebuild — the column
+ * is a VARCHAR(64) of option keys whatever the list says.
+ */
+export interface UpdateCustomFieldRequest {
+  labels: Record<string, { label: string; help_text?: string | null }>;
+  role_rules?: Partial<Record<'hidden' | 'readonly' | 'required', string[]>>;
+  section?: string | null;
+  slot?: string | null;
+  position?: number;
+  icon?: string | null;
+  colour?: string | null;
+  colour_dark?: string | null;
+  is_required?: boolean;
+  items?: { options: CustomFieldOption[] } | null;
 }

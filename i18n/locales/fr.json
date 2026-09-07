@@ -18,7 +18,8 @@
     "agenda": "Agenda",
     "settingsCustomFields": "Custom fields",
     "settingsAssistant": "AI assistant",
-    "settingsLanguages": "Languages"
+    "settingsLanguages": "Languages",
+    "settingsAgendaVocabulary": "Agenda vocabulary"
   },
   "profileMenu": {
     "myProfile": "Mon Profil",
@@ -546,7 +547,13 @@
         "users": "Users"
       },
       "types": {
-        "text": "Single-line text"
+        "text": "Texte",
+        "textarea": "Texte long",
+        "integer": "Nombre entier",
+        "decimal": "Nombre décimal",
+        "date": "Date",
+        "checkbox": "Oui / non",
+        "select": "Choix unique"
       },
       "rules": {
         "hidden": "Hidden for",
@@ -572,7 +579,31 @@
       },
       "showEntities": "Entities to show",
       "noneSelected": "Pick an entity above to see its fields.",
-      "fieldCount": "{count} field(s)"
+      "fieldCount": "{count} field(s)",
+      "editField": "Modifier le champ",
+      "structureLocked": "Le type et la possibilité de filtrer déterminent la forme de la colonne et ne peuvent pas être changés ici — modifier l’un des deux reconstruit une table contenant les données de cette entreprise.",
+      "retiredLocale": "Cette entreprise ne propose plus cette langue. Le nom qui y a été écrit est conservé et reste enregistré.",
+      "actions": "Actions",
+      "saved": "Champ enregistré.",
+      "retire": "Retirer",
+      "retireTitle": "Retirer ce champ ?",
+      "retireBody": "« {label} » n’est plus proposé dans les formulaires ni les listes. Les valeurs déjà enregistrées sont conservées — la colonne est renommée, jamais supprimée — donc rien n’est perdu et un opérateur peut encore les lire.",
+      "retireQueued": "Retrait en cours. La colonne est renommée par une tâche en file.",
+      "retireOnlyLive": "Seul un champ dont la création est terminée peut être retiré.",
+      "options": "Choix",
+      "addOption": "Ajouter un choix",
+      "optionsEmpty": "Ce champ n’a pas encore de choix, sa liste sera donc vide. Ajoutez-en au moins un.",
+      "optionLabel": "Choix ({locale})",
+      "optionKey": "Identifiant",
+      "optionKeyAuto": "à partir du nom",
+      "optionKeyFrozen": "Figé — les enregistrements le conservent",
+      "optionsRemovalNote": "Retirer un choix le rend simplement indisponible. Les enregistrements qui le portent le gardent et affichent son identifiant.",
+      "filterFrom": "{field} à partir de",
+      "filterTo": "{field} jusqu’à",
+      "filterStartsWith": "commence par…",
+      "clearFilters": "Effacer {count} filtre(s)",
+      "yes": "Oui",
+      "no": "Non"
     }
   },
   "components": {
@@ -805,5 +836,29 @@
     "defaultHelp": "The language screens open in, and the one used when a translation is missing.",
     "disablingIsSafe": "Turning a language off hides its tab. It never deletes a translation — turn it back on and the text is still there.",
     "saveFailed": "Could not save the languages."
+  },
+  "agendaVocabulary": {
+    "title": "Agenda vocabulary",
+    "subtitle": "The words your agenda uses. Rename them to match how your business actually talks.",
+    "types": "Types",
+    "statuses": "Statuses",
+    "addType": "Add type",
+    "addStatus": "Add status",
+    "addNew": "New",
+    "label": "Name",
+    "color": "Colour",
+    "duration": "Usual length (minutes)",
+    "blocksTime": "Takes up the slot",
+    "blocksTimeHelp": "Off for things that do not occupy anyone's diary, like a call back.",
+    "countsAsConfirmed": "Counts as confirmed",
+    "countsAsConfirmedHelp": "The agenda counts these as going ahead.",
+    "isFinal": "Final",
+    "isFinalHelp": "Nothing moves on from here.",
+    "hidden": "hidden",
+    "doesNotBlock": "does not take a slot",
+    "retire": "Hide it",
+    "retireTitle": "Hide this from new appointments?",
+    "retireBody": "\"{label}\" stops being offered. Appointments that already have it keep it, and you can bring it back at any time — nothing is deleted.",
+    "retired": "Hidden. {count} appointment(s) keep it and still read correctly."
   }
 }

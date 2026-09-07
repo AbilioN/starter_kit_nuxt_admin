@@ -1,3 +1,4 @@
+import { ApiError } from '~/infrastructure/http/ApiClient';
 import { RouteService } from '~/services/RouteService';
 import type { OptimizedRoute, OptimizeRouteRequest } from '~/types/agenda';
 
@@ -27,7 +28,13 @@ export const useRouteOptimizer = () => {
       route.value = await routeService.optimize(request);
       return route.value;
     } catch (e: any) {
-      if (e?.response?.data?.error === 'feature_disabled') {
+      // `ApiError.code`, not `e.response.data.error`. This layer has no
+      // axios-shaped `response`; ApiClient puts the server's machine code on
+      // `.code` (ApiClient.ts:30). Reading the axios path made this branch
+      // unreachable, so a switched-off feature showed the generic red error
+      // instead of the calm explanation written two lines below — the exact
+      // lie the docblock above says this exists to prevent.
+      if (e instanceof ApiError && e.code === 'feature_disabled') {
         notIncluded.value = true;
       } else {
         // Caps come back as plain messages telling the person what to change,

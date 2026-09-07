@@ -110,10 +110,23 @@ export interface AgendaGroup {
 export type AgendaView = 'day' | 'week' | 'month';
 export type AgendaGroupBy = 'assigned_admin' | 'type' | 'status' | 'city';
 
+/** A tenant field's filter: a scalar, or a range for dates and numbers. */
+export type CustomFieldFilter = string | number | boolean | null | { from?: string | number | null; to?: string | number | null };
+
 export interface AgendaFilters {
   type_id?: string | null;
   status_id?: string | null;
   assigned_admin_id?: string | null;
+  /**
+   * The tenant's own fields, keyed by storage column (`cf_3`).
+   *
+   * Kept in its own namespace rather than flattened alongside the core keys,
+   * so a tenant who invents a field called `status_id` cannot shadow one. The
+   * server decides WHICH keys are allowed, per reader — a key this admin may
+   * not see is refused exactly as an invented one is, because a filter that
+   * narrows results reads a hidden value without ever returning it.
+   */
+  custom?: Record<string, CustomFieldFilter>;
 }
 
 export interface Agenda {
