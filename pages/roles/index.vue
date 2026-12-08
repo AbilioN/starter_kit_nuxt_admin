@@ -110,6 +110,10 @@ const editRole = async (role: any) => {
   }
 };
 
+// The server refuses deleting or renaming this role: the product finds it by
+// its slug, which follows the name. Its description can still change.
+const SUPER_ADMIN_SLUG = 'super-admin';
+
 const deleteRole = (role: any) => {
   if (hasPermission('role-delete')) {
     selectedRole.value = role;
@@ -422,7 +426,7 @@ onMounted(() => {
                       <v-icon>{{ role.status === 'Ativo' ? 'mdi-toggle-switch-off' : 'mdi-toggle-switch' }}</v-icon>
                     </v-btn>
                     <v-btn
-                      v-if="hasPermission('role-delete')"
+                      v-if="hasPermission('role-delete') && role.slug !== SUPER_ADMIN_SLUG"
                       icon
                       size="small"
                       variant="text"
@@ -522,6 +526,9 @@ onMounted(() => {
                   :label="t('pages.roles.roleNameLabel')"
                   variant="outlined"
                   required
+                  :disabled="selectedRole?.slug === SUPER_ADMIN_SLUG"
+                  :hint="selectedRole?.slug === SUPER_ADMIN_SLUG ? t('pages.roles.superAdminNameLocked') : undefined"
+                  :persistent-hint="selectedRole?.slug === SUPER_ADMIN_SLUG"
                 />
               </v-col>
 

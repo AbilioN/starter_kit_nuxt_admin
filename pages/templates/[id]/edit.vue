@@ -37,6 +37,9 @@ const form = ref<TemplateFormData>({
 // a sibling translation without the new row starting a group of its own.
 const currentLocale = ref<string | null>(null);
 const translationGroupId = ref<string | null>(null);
+// A system e-mail (it has a key) cannot be deleted, only deactivated: the
+// server refuses, so the button is not offered.
+const isSystem = ref(false);
 
 const notFound = ref(false);
 const saveError = ref<string | null>(null);
@@ -51,6 +54,7 @@ const load = async () => {
   }
   currentLocale.value = tpl.locale;
   translationGroupId.value = tpl.translation_group_id;
+  isSystem.value = !!tpl.key;
   form.value = {
     name: tpl.name,
     type: tpl.type,
@@ -239,7 +243,7 @@ watch(templateId, () => {
               {{ t('pages.templates.previewButton') }}
             </v-btn>
             <v-spacer />
-            <v-btn v-if="hasPermission('template-delete')" color="error" variant="text" prepend-icon="mdi-delete-outline" @click="showDeleteDialog = true">
+            <v-btn v-if="hasPermission('template-delete') && !isSystem" color="error" variant="text" prepend-icon="mdi-delete-outline" @click="showDeleteDialog = true">
               {{ t('common.actions.delete') }}
             </v-btn>
           </div>

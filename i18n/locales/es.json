@@ -228,7 +228,8 @@
       "permissionsDialogDescription": "Descripción:",
       "permissionsDialogTotal": "Total de Permisos:",
       "permissionsListTitle": "Lista de Permisos:",
-      "noPermissionsFound": "No se encontraron permisos para este rol."
+      "noPermissionsFound": "No se encontraron permisos para este rol.",
+      "superAdminNameLocked": "El rol super-admin conserva su nombre: el sistema lo encuentra por él. Su descripción puede cambiar."
     },
     "audit": {
       "title": "Auditoría",

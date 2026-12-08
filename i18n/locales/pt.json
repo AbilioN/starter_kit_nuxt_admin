@@ -228,7 +228,8 @@
       "permissionsDialogDescription": "Descrição:",
       "permissionsDialogTotal": "Total de Permissões:",
       "permissionsListTitle": "Lista de Permissões:",
-      "noPermissionsFound": "Nenhuma permissão encontrada para este papel."
+      "noPermissionsFound": "Nenhuma permissão encontrada para este papel.",
+      "superAdminNameLocked": "O papel super-admin mantém o nome: o sistema o encontra por ele. A descrição pode mudar."
     },
     "audit": {
       "title": "Auditoria",

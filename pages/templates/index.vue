@@ -267,7 +267,7 @@ onMounted(() => fetchWithFilters());
                         <v-icon>mdi-pencil</v-icon>
                       </v-btn>
                       <v-btn
-                        v-if="hasPermission('template-delete')"
+                        v-if="hasPermission('template-delete') && !tpl.key"
                         icon
                         size="small"
                         variant="text"

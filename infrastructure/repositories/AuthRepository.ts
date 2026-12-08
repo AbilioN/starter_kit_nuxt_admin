@@ -115,7 +115,8 @@ export class AuthRepository implements IAuthRepository {
       return response;
     } catch (error) {
       console.error('Update role failed:', error);
-      throw new Error('Failed to update role');
+      // Keep the server's message: a refusal (the super-admin role) says why.
+      throw error instanceof Error ? error : new Error('Failed to update role');
     }
   }
 
@@ -125,7 +126,7 @@ export class AuthRepository implements IAuthRepository {
       return response;
     } catch (error) {
       console.error('Delete role failed:', error);
-      throw new Error('Failed to delete role');
+      throw error instanceof Error ? error : new Error('Failed to delete role');
     }
   }
 

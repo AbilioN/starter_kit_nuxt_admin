@@ -228,7 +228,8 @@
       "permissionsDialogDescription": "Description:",
       "permissionsDialogTotal": "Total Permissions:",
       "permissionsListTitle": "Permissions List:",
-      "noPermissionsFound": "No permissions found for this role."
+      "noPermissionsFound": "No permissions found for this role.",
+      "superAdminNameLocked": "The super-admin role keeps its name: the system finds it by it. Its description can change."
     },
     "audit": {
       "title": "Audit",
