@@ -176,14 +176,14 @@ export interface AdminsListResponse {
 
 // Tipos para Auditoria
 export interface AuditLogUser {
-  id: number;
+  id: string;
   type: 'Admin' | 'User';
   name: string;
 }
 
 export interface AuditLogModel {
   type: string; // Ex: "App\\Models\\User"
-  id: number | null;
+  id: string | null;
 }
 
 export interface AuditLogChanges {
@@ -199,7 +199,7 @@ export interface AuditLogContext {
 }
 
 export interface AuditLog {
-  id: number;
+  id: string;
   user: AuditLogUser;
   action: 'created' | 'updated' | 'deleted' | 'viewed' | 'login' | string;
   model: AuditLogModel;

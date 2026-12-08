@@ -5,7 +5,7 @@ import UiChildCard from '@/components/shared/UiChildCard.vue';
 
 interface Props {
   modelType: string;
-  modelId: number;
+  modelId: string;
 }
 
 const props = defineProps<Props>();

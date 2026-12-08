@@ -39,7 +39,7 @@ export class AuditService {
   /**
    * Retorna um log de auditoria específico por ID
    */
-  async getLogById(id: number): Promise<ApiResponse<AuditLog>> {
+  async getLogById(id: string): Promise<ApiResponse<AuditLog>> {
     try {
       const response = await this.auditRepository.getLogById(id);
       
@@ -61,7 +61,7 @@ export class AuditService {
   /**
    * Retorna todo o histórico de mudanças de um modelo específico
    */
-  async getModelHistory(modelType: string, modelId: number): Promise<ApiResponse<AuditLog[]>> {
+  async getModelHistory(modelType: string, modelId: string): Promise<ApiResponse<AuditLog[]>> {
     try {
       const response = await this.auditRepository.getModelHistory(modelType, modelId);
       
@@ -85,7 +85,7 @@ export class AuditService {
    */
   async getUserActivity(
     userType: 'Admin' | 'User', 
-    userId: number, 
+    userId: string,
     page: number = 1, 
     perPage: number = 50
   ): Promise<ApiResponse<AuditLogsResponse>> {

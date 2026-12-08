@@ -42,7 +42,7 @@ export class AuditRepository {
   /**
    * Retorna um log de auditoria específico por ID
    */
-  async getLogById(id: number): Promise<AuditLogResponse> {
+  async getLogById(id: string): Promise<AuditLogResponse> {
     try {
       const response = await this.apiClient.get<AuditLogResponse>(`${this.basePath}/${id}`);
       return response;
@@ -55,7 +55,7 @@ export class AuditRepository {
   /**
    * Retorna todo o histórico de mudanças de um modelo específico
    */
-  async getModelHistory(modelType: string, modelId: number): Promise<AuditLogsResponse> {
+  async getModelHistory(modelType: string, modelId: string): Promise<AuditLogsResponse> {
     try {
       // Escapar barras invertidas para URL
       const encodedType = encodeURIComponent(modelType);
@@ -72,7 +72,7 @@ export class AuditRepository {
   /**
    * Retorna todas as ações realizadas por um usuário específico
    */
-  async getUserActivity(userType: 'Admin' | 'User', userId: number, page: number = 1, perPage: number = 50): Promise<AuditLogsResponse> {
+  async getUserActivity(userType: 'Admin' | 'User', userId: string, page: number = 1, perPage: number = 50): Promise<AuditLogsResponse> {
     try {
       const params = new URLSearchParams();
       if (page) params.append('page', String(page));

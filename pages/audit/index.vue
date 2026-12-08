@@ -45,7 +45,7 @@ const filters = ref<AuditLogFilters>({
 
 // Estados para diálogos
 const showLogDetailsDialog = ref(false);
-const selectedLogId = ref<number | null>(null);
+const selectedLogId = ref<string | null>(null);
 const selectedLogDetails = ref<any>(null);
 
 // Opções de filtros
@@ -94,7 +94,7 @@ const clearFilters = () => {
 };
 
 // Função para ver detalhes de um log
-const viewLogDetails = async (logId: number) => {
+const viewLogDetails = async (logId: string) => {
   selectedLogId.value = logId;
   showLogDetailsDialog.value = true;
   

@@ -34,7 +34,7 @@ export const useAudit = () => {
   };
 
   // Função para carregar um log específico
-  const loadLogById = async (id: number) => {
+  const loadLogById = async (id: string) => {
     loading.value = true;
     error.value = null;
     
@@ -57,7 +57,7 @@ export const useAudit = () => {
   };
 
   // Função para carregar histórico de um modelo
-  const loadModelHistory = async (modelType: string, modelId: number) => {
+  const loadModelHistory = async (modelType: string, modelId: string) => {
     loading.value = true;
     error.value = null;
     
@@ -82,7 +82,7 @@ export const useAudit = () => {
   // Função para carregar atividade de um usuário
   const loadUserActivity = async (
     userType: 'Admin' | 'User',
-    userId: number,
+    userId: string,
     page: number = 1,
     perPage: number = 50
   ) => {

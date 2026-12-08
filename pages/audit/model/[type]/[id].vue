@@ -11,7 +11,8 @@ const { t } = useI18n();
 // Obter parâmetros da rota
 const route = useRoute();
 const modelType = decodeURIComponent(route.params.type as string);
-const modelId = Number(route.params.id);
+// A UUID: `Number()` turned it into NaN, so this page asked for history of "NaN".
+const modelId = route.params.id as string;
 </script>
 
 <template>
