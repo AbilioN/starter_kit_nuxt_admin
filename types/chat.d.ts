@@ -22,11 +22,15 @@ export interface Assistant {
   description: string | null;
   avatar: string | null;
   is_active: boolean;
+  /** Opened from the top bar's AI helper button instead of the chat widget. */
+  is_panel_helper?: boolean;
 }
 
 export interface AssistantsResponse {
   success: boolean;
   data: Assistant[];
+  /** Whether this workspace has `features.ai_agent` on, readable without setting-read. */
+  ai_agent_enabled?: boolean;
 }
 
 export interface UserSearchResult {

@@ -8,8 +8,8 @@ import type { Assistant, AssistantsResponse } from '~/types/chat';
 export class AssistantRepository {
   private apiClient = new ApiClient();
 
-  async getAssistants(): Promise<Assistant[]> {
+  async getAssistants(): Promise<{ assistants: Assistant[]; aiAgentEnabled: boolean }> {
     const response = await this.apiClient.get<AssistantsResponse>('/assistants');
-    return response.data;
+    return { assistants: response.data, aiAgentEnabled: response.ai_agent_enabled ?? false };
   }
 }

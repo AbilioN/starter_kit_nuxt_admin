@@ -921,5 +921,48 @@
     "retireTitle": "Esconder das novas marcações?",
     "retireBody": "\"{label}\" deixa de ser oferecido. As marcações que já o têm mantêm-no, e pode reativá-lo quando quiser — nada é apagado.",
     "retired": "Escondido. {count} marcação(ões) mantêm-no e continuam a ler corretamente."
+  },
+  "aiHelper": {
+    "title": "Assistente de IA",
+    "subtitle": "Conhece o painel e prepara tarefas para você confirmar",
+    "newConversation": "Nova conversa",
+    "close": "Fechar",
+    "send": "Enviar",
+    "attachImage": "Anexar uma imagem (ex.: um logo)",
+    "placeholder": "Pergunte como fazer algo, ou peça para ele fazer…",
+    "intro": "Eu conheço este painel. Pergunte onde fica algo ou como funciona, ou peça para eu criar um administrador, um papel, um compromisso ou um template de PDF — eu preparo e você confirma.",
+    "unavailable": "O assistente de IA não está disponível para esta organização.",
+    "thinking": "Pensando…",
+    "slowHint": "Rodando em um modelo local: a primeira resposta pode levar alguns minutos.",
+    "suggestions": {
+      "role": "Como crio um papel e dou permissões a ele?",
+      "appointment": "Agende uma visita para mim amanhã às 10h",
+      "pdf": "Me ajude a criar um template de PDF de relatório de visita"
+    },
+    "card": {
+      "loadFailed": "Não foi possível carregar esta proposta.",
+      "preview": "Pré-visualizar",
+      "previewTitle": "Pré-visualização do PDF",
+      "open": "Abrir",
+      "confirm": "Confirmar",
+      "cancel": "Cancelar",
+      "secretHint": "Só você vê isto; não é enviado ao assistente.",
+      "secrets": {
+        "password": "Senha do novo administrador"
+      },
+      "tools": {
+        "create_admin": "Novo administrador",
+        "create_role": "Novo papel",
+        "create_appointment": "Novo compromisso",
+        "create_pdf_template": "Novo template de PDF"
+      },
+      "status": {
+        "pending": "Aguardando sua confirmação",
+        "confirmed": "Feito",
+        "cancelled": "Cancelado",
+        "failed": "Falhou",
+        "expired": "Expirado"
+      }
+    }
   }
 }

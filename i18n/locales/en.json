@@ -921,5 +921,48 @@
     "retireTitle": "Hide this from new appointments?",
     "retireBody": "\"{label}\" stops being offered. Appointments that already have it keep it, and you can bring it back at any time — nothing is deleted.",
     "retired": "Hidden. {count} appointment(s) keep it and still read correctly."
+  },
+  "aiHelper": {
+    "title": "AI assistant",
+    "subtitle": "Knows this panel and prepares things for you to confirm",
+    "newConversation": "New conversation",
+    "close": "Close",
+    "send": "Send",
+    "attachImage": "Attach an image (e.g. a logo)",
+    "placeholder": "Ask how to do something, or ask it to do it…",
+    "intro": "I know this panel. Ask me where something is or how it works, or ask me to create an administrator, a role, an appointment or a PDF template — I prepare it, and you confirm.",
+    "unavailable": "The AI assistant is not available for this workspace.",
+    "thinking": "Thinking…",
+    "slowHint": "Running on a local model: the first answer can take a few minutes.",
+    "suggestions": {
+      "role": "How do I create a role and give it permissions?",
+      "appointment": "Schedule a visit for me tomorrow at 10:00",
+      "pdf": "Help me create a PDF template for a visit report"
+    },
+    "card": {
+      "loadFailed": "Could not load this proposal.",
+      "preview": "Preview",
+      "previewTitle": "PDF preview",
+      "open": "Open",
+      "confirm": "Confirm",
+      "cancel": "Cancel",
+      "secretHint": "Only you see this; it is not sent to the assistant.",
+      "secrets": {
+        "password": "Password for the new administrator"
+      },
+      "tools": {
+        "create_admin": "New administrator",
+        "create_role": "New role",
+        "create_appointment": "New appointment",
+        "create_pdf_template": "New PDF template"
+      },
+      "status": {
+        "pending": "Awaiting your confirmation",
+        "confirmed": "Done",
+        "cancelled": "Cancelled",
+        "failed": "Failed",
+        "expired": "Expired"
+      }
+    }
   }
 }

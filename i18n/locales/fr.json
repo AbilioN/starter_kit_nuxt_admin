@@ -921,5 +921,48 @@
     "retireTitle": "Hide this from new appointments?",
     "retireBody": "\"{label}\" stops being offered. Appointments that already have it keep it, and you can bring it back at any time — nothing is deleted.",
     "retired": "Hidden. {count} appointment(s) keep it and still read correctly."
+  },
+  "aiHelper": {
+    "title": "Assistant IA",
+    "subtitle": "Connaît ce panneau et prépare des tâches que vous confirmez",
+    "newConversation": "Nouvelle conversation",
+    "close": "Fermer",
+    "send": "Envoyer",
+    "attachImage": "Joindre une image (ex. un logo)",
+    "placeholder": "Demandez comment faire quelque chose, ou demandez-lui de le faire…",
+    "intro": "Je connais ce panneau. Demandez-moi où se trouve quelque chose ou comment cela fonctionne, ou demandez-moi de créer un administrateur, un rôle, un rendez-vous ou un modèle PDF : je le prépare, vous confirmez.",
+    "unavailable": "L'assistant IA n'est pas disponible pour cette organisation.",
+    "thinking": "Réflexion…",
+    "slowHint": "Modèle local : la première réponse peut prendre quelques minutes.",
+    "suggestions": {
+      "role": "Comment créer un rôle et lui donner des permissions ?",
+      "appointment": "Planifie-moi une visite demain à 10h00",
+      "pdf": "Aide-moi à créer un modèle PDF de compte rendu de visite"
+    },
+    "card": {
+      "loadFailed": "Impossible de charger cette proposition.",
+      "preview": "Aperçu",
+      "previewTitle": "Aperçu du PDF",
+      "open": "Ouvrir",
+      "confirm": "Confirmer",
+      "cancel": "Annuler",
+      "secretHint": "Vous seul le voyez ; il n'est pas envoyé à l'assistant.",
+      "secrets": {
+        "password": "Mot de passe du nouvel administrateur"
+      },
+      "tools": {
+        "create_admin": "Nouvel administrateur",
+        "create_role": "Nouveau rôle",
+        "create_appointment": "Nouveau rendez-vous",
+        "create_pdf_template": "Nouveau modèle PDF"
+      },
+      "status": {
+        "pending": "En attente de votre confirmation",
+        "confirmed": "Fait",
+        "cancelled": "Annulé",
+        "failed": "Échec",
+        "expired": "Expiré"
+      }
+    }
   }
 }

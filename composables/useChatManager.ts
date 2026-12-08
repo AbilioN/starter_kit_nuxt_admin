@@ -13,6 +13,8 @@ export const useChatManager = () => {
   // ChatInterface list, personal-channel callback) always sees the same state.
   const chats = useState<Chat[]>('chat_manager_chats', () => []);
   const currentChat = useState<Chat | null>('chat_manager_current_chat', () => null);
+  // Written by useAiHelper; read here so the helper's replies stay in its drawer.
+  const aiHelperChatIds = useState<string[]>('ai_helper_chat_ids', () => []);
   const messages = useState<ChatMessage[]>('chat_manager_messages', () => []);
 
   const loading = ref(false);
@@ -59,6 +61,10 @@ export const useChatManager = () => {
       })
       .listen(`.${PUSHER_EVENTS.MESSAGE_SENT}`, async (event: PusherMessageSentEvent) => {
         console.log('🔔 MessageSent on personal channel:', event);
+
+        // The AI helper's conversations belong to its drawer (useAiHelper):
+        // no toast, no unread count, no list refresh here.
+        if (aiHelperChatIds.value.includes(event.chat_id)) return;
 
         // Deduplicate: ignore if message already in the active view
         if (messages.value.some(m => m.id === event.id)) return;

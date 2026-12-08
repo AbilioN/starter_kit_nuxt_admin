@@ -8,7 +8,7 @@ export class AssistantService {
     this.repository = new AssistantRepository();
   }
 
-  async getAssistants(): Promise<Assistant[]> {
+  async getAssistants(): Promise<{ assistants: Assistant[]; aiAgentEnabled: boolean }> {
     return this.repository.getAssistants();
   }
 }

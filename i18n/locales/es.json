@@ -921,5 +921,48 @@
     "retireTitle": "Hide this from new appointments?",
     "retireBody": "\"{label}\" stops being offered. Appointments that already have it keep it, and you can bring it back at any time — nothing is deleted.",
     "retired": "Hidden. {count} appointment(s) keep it and still read correctly."
+  },
+  "aiHelper": {
+    "title": "Asistente de IA",
+    "subtitle": "Conoce el panel y prepara tareas para que usted las confirme",
+    "newConversation": "Nueva conversación",
+    "close": "Cerrar",
+    "send": "Enviar",
+    "attachImage": "Adjuntar una imagen (p. ej. un logo)",
+    "placeholder": "Pregunte cómo hacer algo, o pídale que lo haga…",
+    "intro": "Conozco este panel. Pregúnteme dónde está algo o cómo funciona, o pídame crear un administrador, un rol, una cita o una plantilla PDF: yo lo preparo y usted confirma.",
+    "unavailable": "El asistente de IA no está disponible para esta organización.",
+    "thinking": "Pensando…",
+    "slowHint": "Funciona con un modelo local: la primera respuesta puede tardar unos minutos.",
+    "suggestions": {
+      "role": "¿Cómo creo un rol y le doy permisos?",
+      "appointment": "Prográmame una visita mañana a las 10:00",
+      "pdf": "Ayúdame a crear una plantilla PDF de informe de visita"
+    },
+    "card": {
+      "loadFailed": "No se pudo cargar esta propuesta.",
+      "preview": "Vista previa",
+      "previewTitle": "Vista previa del PDF",
+      "open": "Abrir",
+      "confirm": "Confirmar",
+      "cancel": "Cancelar",
+      "secretHint": "Solo usted lo ve; no se envía al asistente.",
+      "secrets": {
+        "password": "Contraseña del nuevo administrador"
+      },
+      "tools": {
+        "create_admin": "Nuevo administrador",
+        "create_role": "Nuevo rol",
+        "create_appointment": "Nueva cita",
+        "create_pdf_template": "Nueva plantilla PDF"
+      },
+      "status": {
+        "pending": "Esperando su confirmación",
+        "confirmed": "Hecho",
+        "cancelled": "Cancelado",
+        "failed": "Falló",
+        "expired": "Caducado"
+      }
+    }
   }
 }

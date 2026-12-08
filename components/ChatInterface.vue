@@ -85,7 +85,7 @@
       <div v-if="showAiAgents" class="pa-2 pt-0">
         <div class="text-caption text-grey font-weight-medium mb-1">{{ t('components.chatInterface.aiAgentsTitle') }}</div>
         <div
-          v-for="assistant in assistants"
+          v-for="assistant in chatAgents"
           :key="assistant.id"
           class="user-search-item agent-item"
           @click="startChatWithAgent(assistant)"
@@ -110,7 +110,7 @@
         <v-alert type="error" variant="tonal">{{ error }}</v-alert>
       </div>
 
-      <div v-else-if="chats.length === 0" class="text-center pa-8">
+      <div v-else-if="visibleChats.length === 0" class="text-center pa-8">
         <v-icon size="64" color="grey" class="mb-4">mdi-chat-outline</v-icon>
         <h3 class="text-h6 mb-2">{{ t('components.chatInterface.noChats') }}</h3>
         <p class="text-body-2 text-grey">{{ t('components.chatInterface.noChatsHint') }}</p>
@@ -118,7 +118,7 @@
 
       <div v-else class="chats">
         <div
-          v-for="chat in (chats as any[])"
+          v-for="chat in (visibleChats as any[])"
           :key="chat.id"
           @click="selectChat(chat)"
           class="conversation-item"
@@ -356,9 +356,18 @@ const {
   sendTypingIndicator,
 } = useChatManager();
 
-const { assistants, loadAssistants } = useAssistants();
+const { assistants, chatAgents, loadAssistants } = useAssistants();
+const { helperChatIds, helper } = useAiHelper();
 const { isFeatureEnabled, featureFlags, loadSettings } = useSettings();
-const showAiAgents = computed(() => isFeatureEnabled('ai_agent') && assistants.value.length > 0);
+const showAiAgents = computed(() => isFeatureEnabled('ai_agent') && chatAgents.value.length > 0);
+
+// Conversations with the panel helper live in the top bar's drawer. Matched by
+// the ids the drawer opened and, for older ones, by name — the same way
+// currentChatAssistant below tells an agent chat apart.
+const visibleChats = computed(() => chats.value.filter(chat =>
+  !helperChatIds.value.includes(chat.id)
+  && !(chat.type === 'private' && helper.value && chat.name === helper.value.name),
+));
 
 const startChatWithAgent = async (assistant: { id: string; name: string; description: string | null }) => {
   await startChatWithUser(assistant.id, 'assistant');
