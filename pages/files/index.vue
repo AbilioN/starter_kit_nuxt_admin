@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, onMounted } from 'vue';
+import { ref, watch, onMounted, onBeforeUnmount } from 'vue';
 import UiChildCard from '@/components/shared/UiChildCard.vue';
 import type { FileItem } from '~/composables/useFiles';
 
@@ -37,10 +37,59 @@ const resolvePreviewType = (mime: string): PreviewType => {
   return 'none';
 };
 
+// Only this API's own serve route gets the session token. A file on S3 has
+// the storage provider's URL, and sending the token there would hand an
+// admin's session to a third party.
+const isServedByApi = (url: string): boolean => url.includes('/api/files/serve/');
+
 const fetchWithAuth = (url: string): Promise<Response> => {
-  const token = process.client ? localStorage.getItem('auth_token') : null;
+  const token = process.client && isServedByApi(url) ? localStorage.getItem('auth_token') : null;
   return fetch(url, { headers: token ? { Authorization: `Bearer ${token}` } : {} });
 };
+
+// ── Thumbnails ───────────────────────────────────────────────────────────────
+// An <img> cannot send an Authorization header, and the serve route requires
+// one, so a bare `:src="file.url"` never loaded: every image card showed a
+// blank box. Each image on the page is fetched with the token instead and
+// shown from a blob URL, which is released when it leaves the page.
+
+const thumbnails = ref<Record<string, string>>({});
+
+const releaseThumbnail = (id: string) => {
+  const url = thumbnails.value[id];
+  if (url?.startsWith('blob:')) URL.revokeObjectURL(url);
+  delete thumbnails.value[id];
+};
+
+const isListed = (id: string) => files.value.some(f => f.id === id);
+
+const loadThumbnails = async (list: readonly FileItem[]) => {
+  const images = list.filter(f => f.mime_type.startsWith('image/'));
+  const wanted = new Set(images.map(f => f.id));
+
+  Object.keys(thumbnails.value).filter(id => !wanted.has(id)).forEach(releaseThumbnail);
+
+  await Promise.all(images.filter(f => !thumbnails.value[f.id]).map(async (file) => {
+    if (!isServedByApi(file.url)) {
+      thumbnails.value[file.id] = file.url;
+      return;
+    }
+    try {
+      const res = await fetchWithAuth(file.url);
+      if (!res.ok) return;
+      const url = URL.createObjectURL(await res.blob());
+      // The page may have moved on while this was in flight.
+      if (isListed(file.id)) thumbnails.value[file.id] = url;
+      else URL.revokeObjectURL(url);
+    } catch {
+      // No thumbnail: the card falls back to the file-type icon.
+    }
+  }));
+};
+
+// Deep: an upload `unshift`s into the same array rather than replacing it.
+watch(files, list => loadThumbnails(list), { deep: true });
+onBeforeUnmount(() => Object.keys(thumbnails.value).forEach(releaseThumbnail));
 
 const openPreview = async (file: FileItem) => {
   const type = resolvePreviewType(file.mime_type);
@@ -194,8 +243,8 @@ const handleDelete = async () => {
             <!-- Thumbnail -->
             <div class="d-flex align-center justify-center bg-grey-lighten-4" style="height:140px; overflow:hidden">
               <v-img
-                v-if="file.mime_type.startsWith('image/')"
-                :src="file.url"
+                v-if="file.mime_type.startsWith('image/') && thumbnails[file.id]"
+                :src="thumbnails[file.id]"
                 :alt="file.original_name"
                 cover
                 height="140"

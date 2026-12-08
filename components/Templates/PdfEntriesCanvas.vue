@@ -66,8 +66,14 @@ const renderPage = async (pageNum: number) => {
 };
 
 const loadPdf = async (url: string) => {
-  const pdfjsLib = await import('pdfjs-dist');
-  const workerUrl = (await import('pdfjs-dist/build/pdf.worker.min.mjs?url')).default;
+  // The LEGACY build, deliberately. The modern one assumes a browser from the
+  // last few months: its worker calls `Uint8Array.prototype.toHex` (Chrome
+  // 140+, Firefox 133+, Safari 18.2+), and anything older failed with
+  // "UnknownErrorException: n.toHex is not a function" and a blank canvas.
+  // The legacy build ships the polyfills. Library and worker must come from
+  // the same build, or the worker rejects the main thread's messages.
+  const pdfjsLib = await import('pdfjs-dist/legacy/build/pdf.mjs');
+  const workerUrl = (await import('pdfjs-dist/legacy/build/pdf.worker.min.mjs?url')).default;
   pdfjsLib.GlobalWorkerOptions.workerSrc = workerUrl;
 
   // { url }, not the bare string: pdf.js v6 removed the string overload and
