@@ -20,9 +20,10 @@ jobs:
 
       - run: npm ci
 
-      # There is no test suite in this repo yet (roadmap: no e2e/browser tests),
-      # so the build IS the gate: it catches broken imports, missing components
-      # and template syntax errors, which is most of what breaks here in practice.
+      # The build is the gate here: it catches broken imports, missing
+      # components and template syntax errors. The browser tests (tests/e2e,
+      # `npm run test:e2e`) need the backend running, so they run locally for
+      # now; see tests/e2e/README.md.
       - run: npx nuxt build
         env:
           NUXT_PUBLIC_TENANT_MODE: query

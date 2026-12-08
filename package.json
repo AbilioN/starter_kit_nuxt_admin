@@ -8,9 +8,11 @@
     "dev": "nuxt dev",
     "generate": "nuxt generate",
     "preview": "nuxt preview",
-    "postinstall": "nuxt prepare"
+    "postinstall": "nuxt prepare",
+    "test:e2e": "bash scripts/e2e.sh"
   },
   "devDependencies": {
+    "@playwright/test": "1.62.1",
     "@types/node": "^24.13.3",
     "nuxt": "^3.21.2"
   },

@@ -192,7 +192,13 @@ Recomendação prática ao mexer:
 npm install
 npm run dev
 npm run build
+npm run test:e2e   # browser tests against the real backend (tests/e2e/README.md)
 ```
+
+The end-to-end tests run in a tenant of their own, `e2e`, which the backend
+rebuilds on every run (`php artisan e2e:reset-tenant`). Never point the suite
+at another tenant. When you change a screen, run its tests. A screen added to
+the menu is opened by `navigation.spec.ts` with no change there.
 
 ---
 
