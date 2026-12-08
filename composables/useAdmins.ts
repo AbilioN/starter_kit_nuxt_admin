@@ -1,4 +1,4 @@
-import type { Admin, AdminsResponse, Pagination } from '~/types/api';
+import type { Admin, AdminsResponse, Pagination, ListQuery } from '~/types/api';
 import { AdminService } from '~/services/AdminService';
 
 export const useAdmins = () => {
@@ -11,13 +11,20 @@ export const useAdmins = () => {
   // Instância do serviço
   const adminService = new AdminService();
 
+  /**
+   * Search, filters and order — sent to the server with every page (CRM
+   * roadmap 2.3). The list used to be filtered here, over the one page
+   * already loaded, so a search for someone on page three said "0 found".
+   */
+  const query = ref<ListQuery>({ sort: 'created_at', direction: 'desc' });
+
   // Função para carregar administradores
-  const loadAdmins = async (page: number = 1, perPage: number = 15) => {
+  const loadAdmins = async (page: number = 1, perPage: number = pagination.value?.per_page ?? 15) => {
     loading.value = true;
     error.value = null;
     
     try {
-      const result = await adminService.getAdmins(page, perPage);
+      const result = await adminService.getAdmins(page, perPage, query.value);
       
       if (result.success && result.data) {
         // A API retorna { success: true, data: [...], pagination: {...} }
@@ -56,6 +63,12 @@ export const useAdmins = () => {
     }
   };
 
+
+  /** Changes the search, a filter or the order, and starts again from page one. */
+  const setQuery = (patch: Partial<ListQuery>) => {
+    query.value = { ...query.value, ...patch };
+    return loadAdmins(1, pagination.value?.per_page ?? 15);
+  };
   // Função para alterar itens por página
   const changePerPage = (perPage: number) => {
     loadAdmins(1, perPage);
@@ -163,6 +176,8 @@ export const useAdmins = () => {
 
   return {
     // Estados
+    query: readonly(query),
+    setQuery,
     admins: readonly(admins),
     pagination: readonly(pagination),
     loading: readonly(loading),

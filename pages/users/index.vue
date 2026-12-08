@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
 import UiChildCard from '@/components/shared/UiChildCard.vue';
 import UserAvatar from '@/components/shared/UserAvatar.vue';
 // Explicit, not auto-imported: Nuxt derives the auto-import name from the
@@ -7,6 +7,8 @@ import UserAvatar from '@/components/shared/UserAvatar.vue';
 // `CustomFieldsCustomFieldFormSection`. A name that does not resolve renders
 // nothing at all — no error, and `nuxt build` still passes.
 import CustomFieldFormSection from '~/components/CustomFields/CustomFieldFormSection.vue';
+import CustomFieldValue from '~/components/CustomFields/CustomFieldValue.vue';
+import SortableHeader from '~/components/shared/SortableHeader.vue';
 
 // Definir middleware de autenticação
 definePageMeta({
@@ -34,6 +36,8 @@ const {
   customValues,
   fetchUser,
   updateUser,
+  query,
+  setQuery,
 } = useUsers();
 
 const notification = useNotification();
@@ -43,11 +47,13 @@ const editName = ref('');
 const customDraft = ref<Record<string, unknown>>({});
 const loadingUser = ref(false);
 
-// Estados reativos para filtros
+// Filters — every one applied by the SERVER, over all users (CRM roadmap 2.3).
+// This page used to filter the fifteen rows it had loaded, so a search for
+// someone on page three answered "0 found". The role and department filters
+// went with it: both compared against constants this page invented ('User',
+// 'TI'), and a filter on a value nobody stored is not a filter.
 const search = ref('');
-const selectedStatus = ref('all');
-const selectedRole = ref('all');
-const selectedDepartment = ref('all');
+const selectedStatus = ref<'all' | 'verified' | 'pending'>('all');
 const showAddDialog = ref(false);
 const showEditDialog = ref(false);
 const showDeleteDialog = ref(false);
@@ -57,35 +63,33 @@ const selectedUser = ref<any>(null);
 const showChatDialog = ref(false);
 const selectedChatUser = ref<any>(null);
 
-// Filtros disponíveis
 const statusOptions = computed(() => [
   { value: 'all', label: t('pages.users.allStatuses') },
-  { value: 'Ativo', label: t('pages.users.statusActive') },
-  { value: 'Pendente', label: t('pages.users.statusPending') }
+  { value: 'verified', label: t('pages.users.statusActive') },
+  { value: 'pending', label: t('pages.users.statusPending') }
 ]);
 
-const roleOptions = computed(() => [
-  { value: 'all', label: t('pages.users.allRoles') },
-  { value: 'User', label: 'User' }
-]);
-
-const departmentOptions = computed(() => [
-  { value: 'all', label: t('pages.users.allDepartments') },
-  { value: 'TI', label: 'TI' }
-]);
-
-// Computed para filtrar usuários
-const filteredUsers = computed(() => {
-  return formattedUsers.value.filter(user => {
-    const matchesSearch = user.name.toLowerCase().includes(search.value.toLowerCase()) ||
-                         user.email.toLowerCase().includes(search.value.toLowerCase());
-    const matchesStatus = selectedStatus.value === 'all' || user.status === selectedStatus.value;
-    const matchesRole = selectedRole.value === 'all' || user.role === selectedRole.value;
-    const matchesDepartment = selectedDepartment.value === 'all' || user.department === selectedDepartment.value;
-    
-    return matchesSearch && matchesStatus && matchesRole && matchesDepartment;
-  });
+// Typed into, so it waits for a pause instead of querying on every key.
+let searchTimer: ReturnType<typeof setTimeout> | null = null;
+watch(search, (next) => {
+  if (searchTimer) clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => setQuery({ search: (next ?? '').trim() }), 350);
 });
+
+watch(selectedStatus, (next) => {
+  setQuery({ verified: next === 'all' ? null : next === 'verified' });
+});
+
+const onSort = ({ sort, direction }: { sort: string; direction: 'asc' | 'desc' }) => setQuery({ sort, direction });
+
+/**
+ * The tenant's own values for the row's one slot, joined to their
+ * descriptors. `row.secondary` was declared by the users host since custom
+ * fields shipped and drawn by nothing (CRM roadmap 2.4).
+ */
+const rowValues = (user: any) => ((user.custom ?? []) as any[])
+  .map(value => ({ value, descriptor: customFields.value.find(f => f.field === value.field) }))
+  .filter(pair => !!pair.descriptor && pair.value.text);
 
 // Funções de ação
 const addUser = () => {
@@ -165,8 +169,6 @@ const startChat = async (user: any) => {
 const clearFilters = () => {
   search.value = '';
   selectedStatus.value = 'all';
-  selectedRole.value = 'all';
-  selectedDepartment.value = 'all';
 };
 
 // Carregar usuários quando a página for montada
@@ -204,7 +206,7 @@ onMounted(() => {
       <v-col cols="12">
         <UiChildCard :title="t('pages.users.filters')">
           <v-row>
-            <v-col cols="12" md="3">
+            <v-col cols="12" md="6">
               <v-text-field
                 v-model="search"
                 :label="t('pages.users.searchPlaceholder')"
@@ -225,28 +227,6 @@ onMounted(() => {
                 density="compact"
               />
             </v-col>
-            <v-col cols="12" md="3">
-              <v-select
-                v-model="selectedRole"
-                :items="roleOptions"
-                item-title="label"
-                item-value="value"
-                :label="t('common.labels.role')"
-                variant="outlined"
-                density="compact"
-              />
-            </v-col>
-            <v-col cols="12" md="3">
-              <v-select
-                v-model="selectedDepartment"
-                :items="departmentOptions"
-                item-title="label"
-                item-value="value"
-                :label="t('pages.users.tableDepartment')"
-                variant="outlined"
-                density="compact"
-              />
-            </v-col>
           </v-row>
           <v-row>
             <v-col cols="12">
@@ -263,7 +243,7 @@ onMounted(() => {
                   variant="tonal"
                   class="ml-auto"
                 >
-                  {{ t('pages.users.usersFound', { count: filteredUsers.length }) }}
+                  {{ t('pages.users.usersFound', { count: pagination?.total ?? 0 }) }}
                 </v-chip>
               </div>
             </v-col>
@@ -301,37 +281,41 @@ onMounted(() => {
           <v-table fixed-header height="600px">
             <thead>
               <tr>
-                <th class="text-left">{{ t('pages.users.tableUser') }}</th>
-                <th class="text-left">{{ t('common.labels.email') }}</th>
-                <th class="text-left">{{ t('common.labels.role') }}</th>
-                <th class="text-left">{{ t('pages.users.tableDepartment') }}</th>
+                <th class="text-left">
+                  <SortableHeader :label="t('pages.users.tableUser')" column="name" :sort="query.sort" :direction="query.direction" @sort="onSort" />
+                </th>
+                <th class="text-left">
+                  <SortableHeader :label="t('common.labels.email')" column="email" :sort="query.sort" :direction="query.direction" @sort="onSort" />
+                </th>
                 <th class="text-left">{{ t('common.labels.status') }}</th>
                 <th class="text-left">{{ t('common.labels.lastLogin') }}</th>
-                <th class="text-left">{{ t('common.labels.createdAt') }}</th>
+                <th class="text-left">
+                  <SortableHeader :label="t('common.labels.createdAt')" column="created_at" :sort="query.sort" :direction="query.direction" @sort="onSort" />
+                </th>
                 <th class="text-center">{{ t('common.labels.actions') }}</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="user in filteredUsers" :key="user.id">
+              <tr v-for="user in formattedUsers" :key="user.id">
                 <td>
                   <div class="d-flex align-center">
                     <UserAvatar :name="user.name" :size="40" class="mr-3" />
                     <div>
                       <div class="font-weight-medium">{{ user.name }}</div>
+                      <!-- `row.secondary`: under the name, which is what the
+                           slot's own label promises the tenant. -->
+                      <div v-if="rowValues(user).length" class="d-flex flex-wrap mt-1">
+                        <CustomFieldValue
+                          v-for="pair in rowValues(user)"
+                          :key="pair.value.field"
+                          :descriptor="pair.descriptor!"
+                          :value="pair.value"
+                        />
+                      </div>
                     </div>
                   </div>
                 </td>
                 <td>{{ user.email }}</td>
-                <td>
-                  <v-chip
-                    :color="user.role === 'Admin' ? 'error' : user.role === 'Manager' ? 'warning' : user.role === 'Editor' ? 'info' : 'default'"
-                    variant="tonal"
-                    size="small"
-                  >
-                    {{ user.role }}
-                  </v-chip>
-                </td>
-                <td>{{ user.department }}</td>
                 <td>
                   <v-chip
                     :color="user.statusColor"

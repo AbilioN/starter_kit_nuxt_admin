@@ -660,7 +660,10 @@
       "role": "Roles",
       "audit": "Audit",
       "setting": "Settings",
-      "file": "Files"
+      "file": "Files",
+      "appointment": "Agenda",
+      "route": "Routes",
+      "filter-preset": "Saved filters"
     },
     "items": {
       "admin-create": {
@@ -758,6 +761,38 @@
       "file-delete": {
         "name": "Delete Files",
         "description": "Allows deleting files"
+      },
+      "appointment-read": {
+        "name": "View Agenda",
+        "description": "Allows viewing the agenda and its appointments"
+      },
+      "appointment-read-all": {
+        "name": "View Everyone's Appointments",
+        "description": "Allows reading every appointment in full. Without it, an admin reads the appointments they are responsible for, and sees the others with their details hidden"
+      },
+      "appointment-create": {
+        "name": "Create Appointments",
+        "description": "Allows creating appointments"
+      },
+      "appointment-update": {
+        "name": "Update Appointments",
+        "description": "Allows editing appointments and changing their status"
+      },
+      "appointment-delete": {
+        "name": "Delete Appointments",
+        "description": "Allows deleting appointments"
+      },
+      "appointment-manage": {
+        "name": "Manage Agenda Vocabulary",
+        "description": "Allows creating and renaming appointment types and statuses"
+      },
+      "route-optimize": {
+        "name": "Optimise Routes",
+        "description": "Allows computing an optimised route through a set of appointments"
+      },
+      "filter-preset-manage": {
+        "name": "Publish Shared Filters",
+        "description": "Allows publishing a saved filter to everyone, and editing or removing the shared ones"
       }
     }
   },
@@ -789,7 +824,33 @@
     "editAppointment": "Edit appointment",
     "noCustomFields": "This workspace has not defined any custom fields for appointments yet.",
     "loadFailed": "Could not load the appointment.",
-    "saveFailed": "Could not save the appointment."
+    "saveFailed": "Could not save the appointment.",
+    "private": "Private",
+    "renameInline": "Rename here",
+    "quickEdit": "Quick edit",
+    "changeType": "Change type",
+    "reassign": "Reassign",
+    "unassign": "Leave unassigned",
+    "me": "Me",
+    "search": "Search title, notes or address",
+    "presets": {
+      "save": "Save filter",
+      "saveTitle": "Save this filter",
+      "saveHelp": "Saves the filters, the view and the grouping on screen now, so they become one click.",
+      "name": "Name",
+      "namePlaceholder": "e.g. Today's no-shows",
+      "shareWithEveryone": "Publish as a button for everyone",
+      "overwrite": "Replace with what is on screen",
+      "rename": "Rename",
+      "publish": "Publish for everyone",
+      "unpublish": "Keep for me only",
+      "remove": "Remove",
+      "removeTitle": "Remove saved filter?",
+      "removeBody": "\"{name}\" will be removed. The appointments it showed are not affected.",
+      "removeSharedBody": "\"{name}\" will be removed for everyone. The appointments it showed are not affected.",
+      "saved": "Filter saved",
+      "failed": "Could not save the filter."
+    }
   },
   "assistant": {
     "title": "AI assistant",

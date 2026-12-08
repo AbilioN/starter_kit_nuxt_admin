@@ -1,9 +1,11 @@
 import type { IAuthRepository } from '~/types/domain';
+import { listParams } from '~/infrastructure/http/listParams';
 import type { 
   LoginRequest, 
   LoginResponse, 
   Admin, 
   UsersResponse, 
+  ListQuery,
   AdminsResponse, 
   RolesResponse, 
   PermissionsResponse,
@@ -67,9 +69,9 @@ export class AuthRepository implements IAuthRepository {
     }
   }
 
-  async getUsers(page: number = 1, perPage: number = 15): Promise<UsersResponse> {
+  async getUsers(page: number = 1, perPage: number = 15, query: ListQuery = {}): Promise<UsersResponse> {
     try {
-      const response = await this.apiClient.get<UsersResponse>(`/users?page=${page}&per_page=${perPage}`);
+      const response = await this.apiClient.get<UsersResponse>(`/users?${listParams(page, perPage, query)}`);
       return response;
     } catch (error) {
       console.error('Get users failed:', error);

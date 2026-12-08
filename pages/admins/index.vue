@@ -1,5 +1,6 @@
 <script setup lang="ts">
-import { ref, computed, onMounted } from 'vue';
+import { ref, computed, onMounted, watch } from 'vue';
+import SortableHeader from '~/components/shared/SortableHeader.vue';
 import UiChildCard from '@/components/shared/UiChildCard.vue';
 import UserAvatar from '@/components/shared/UserAvatar.vue';
 
@@ -26,7 +27,9 @@ const {
   pageNumbers,
   createAdmin,
   updateAdmin,
-  deleteAdmin
+  deleteAdmin,
+  query,
+  setQuery,
 } = useAdmins();
 
 // Usar composable de roles para seleção
@@ -78,17 +81,24 @@ const roleOptions = computed(() => [
   { value: 'Admin', label: 'Admin' }
 ]);
 
-// Computed para filtrar administradores
-const filteredAdmins = computed(() => {
-  return formattedAdmins.value.filter(admin => {
-    const matchesSearch = admin.name.toLowerCase().includes(search.value.toLowerCase()) ||
-                         admin.email.toLowerCase().includes(search.value.toLowerCase());
-    const matchesStatus = selectedStatus.value === 'all' || admin.status === selectedStatus.value;
-    const matchesRole = selectedRole.value === 'all' || admin.role === selectedRole.value;
-    
-    return matchesSearch && matchesStatus && matchesRole;
-  });
+// Every filter is applied by the SERVER, over all admins (CRM roadmap 2.3) —
+// this page used to filter the one page it had loaded. The role filter is
+// what the list can actually tell apart: super admin or not.
+let searchTimer: ReturnType<typeof setTimeout> | null = null;
+watch(search, (next) => {
+  if (searchTimer) clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => setQuery({ search: (next ?? '').trim() }), 350);
 });
+
+watch(selectedStatus, (next) => {
+  setQuery({ is_active: next === 'all' ? null : next === 'Ativo' });
+});
+
+watch(selectedRole, (next) => {
+  setQuery({ is_super_admin: next === 'all' ? null : next === 'Super Admin' });
+});
+
+const onSort = ({ sort, direction }: { sort: string; direction: 'asc' | 'desc' }) => setQuery({ sort, direction });
 
 // Funções de ação
 const addAdmin = async () => {
@@ -325,7 +335,7 @@ onMounted(() => {
                   variant="tonal"
                   class="ml-auto"
                 >
-                  {{ t('pages.admins.adminsFound', { count: filteredAdmins.length }) }}
+                  {{ t('pages.admins.adminsFound', { count: pagination?.total ?? 0 }) }}
                 </v-chip>
               </div>
             </v-col>
@@ -363,16 +373,22 @@ onMounted(() => {
           <v-table fixed-header height="600px">
             <thead>
               <tr>
-                <th class="text-left">{{ t('pages.admins.tableAdministrator') }}</th>
-                <th class="text-left">{{ t('common.labels.email') }}</th>
+                <th class="text-left">
+                  <SortableHeader :label="t('pages.admins.tableAdministrator')" column="name" :sort="query.sort" :direction="query.direction" @sort="onSort" />
+                </th>
+                <th class="text-left">
+                  <SortableHeader :label="t('common.labels.email')" column="email" :sort="query.sort" :direction="query.direction" @sort="onSort" />
+                </th>
                 <th class="text-left">{{ t('common.labels.role') }}</th>
                 <th class="text-left">{{ t('common.labels.status') }}</th>
-                <th class="text-left">{{ t('common.labels.lastLogin') }}</th>
+                <th class="text-left">
+                  <SortableHeader :label="t('common.labels.lastLogin')" column="last_login_at" :sort="query.sort" :direction="query.direction" @sort="onSort" />
+                </th>
                 <th class="text-center">{{ t('common.labels.actions') }}</th>
               </tr>
             </thead>
             <tbody>
-              <tr v-for="admin in filteredAdmins" :key="admin.id">
+              <tr v-for="admin in formattedAdmins" :key="admin.id">
                 <td>
                   <div class="d-flex align-center">
                     <UserAvatar :src="admin.avatar_url" :name="admin.name" :size="40" class="mr-3" />

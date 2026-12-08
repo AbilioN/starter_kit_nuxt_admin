@@ -660,7 +660,10 @@
       "role": "Roles",
       "audit": "Auditoría",
       "setting": "Configuración",
-      "file": "Archivos"
+      "file": "Archivos",
+      "appointment": "Agenda",
+      "route": "Rutas",
+      "filter-preset": "Filtros guardados"
     },
     "items": {
       "admin-create": {
@@ -758,6 +761,38 @@
       "file-delete": {
         "name": "Eliminar Archivos",
         "description": "Permite eliminar archivos"
+      },
+      "appointment-read": {
+        "name": "Ver agenda",
+        "description": "Permite ver la agenda y sus citas"
+      },
+      "appointment-read-all": {
+        "name": "Ver las citas de todos",
+        "description": "Permite leer todas las citas completas. Sin él, el admin lee las citas de las que es responsable y ve las demás con los detalles ocultos"
+      },
+      "appointment-create": {
+        "name": "Crear citas",
+        "description": "Permite crear citas"
+      },
+      "appointment-update": {
+        "name": "Editar citas",
+        "description": "Permite editar citas y cambiar su estado"
+      },
+      "appointment-delete": {
+        "name": "Eliminar citas",
+        "description": "Permite eliminar citas"
+      },
+      "appointment-manage": {
+        "name": "Gestionar vocabulario de la agenda",
+        "description": "Permite crear y renombrar tipos y estados de cita"
+      },
+      "route-optimize": {
+        "name": "Optimizar rutas",
+        "description": "Permite calcular una ruta optimizada por un conjunto de citas"
+      },
+      "filter-preset-manage": {
+        "name": "Publicar filtros compartidos",
+        "description": "Permite publicar un filtro guardado para todos y editar o eliminar los compartidos"
       }
     }
   },
@@ -789,7 +824,33 @@
     "editAppointment": "Edit appointment",
     "noCustomFields": "This workspace has not defined any custom fields for appointments yet.",
     "loadFailed": "Could not load the appointment.",
-    "saveFailed": "Could not save the appointment."
+    "saveFailed": "Could not save the appointment.",
+    "private": "Privado",
+    "renameInline": "Renombrar aquí",
+    "quickEdit": "Edición rápida",
+    "changeType": "Cambiar tipo",
+    "reassign": "Cambiar responsable",
+    "unassign": "Dejar sin responsable",
+    "me": "Yo",
+    "search": "Buscar título, notas o dirección",
+    "presets": {
+      "save": "Guardar filtro",
+      "saveTitle": "Guardar este filtro",
+      "saveHelp": "Guarda los filtros, la vista y la agrupación que hay en pantalla, para que sean un clic.",
+      "name": "Nombre",
+      "namePlaceholder": "p. ej.: Ausencias de hoy",
+      "shareWithEveryone": "Publicar como botón para todos",
+      "overwrite": "Sustituir por lo que hay en pantalla",
+      "rename": "Renombrar",
+      "publish": "Publicar para todos",
+      "unpublish": "Solo para mí",
+      "remove": "Eliminar",
+      "removeTitle": "¿Eliminar filtro guardado?",
+      "removeBody": "\"{name}\" se eliminará. Las citas que mostraba no se ven afectadas.",
+      "removeSharedBody": "\"{name}\" se eliminará para todos. Las citas que mostraba no se ven afectadas.",
+      "saved": "Filtro guardado",
+      "failed": "No se pudo guardar el filtro."
+    }
   },
   "assistant": {
     "title": "AI assistant",

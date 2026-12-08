@@ -660,7 +660,10 @@
       "role": "Papéis",
       "audit": "Auditoria",
       "setting": "Configurações",
-      "file": "Ficheiros"
+      "file": "Ficheiros",
+      "appointment": "Agenda",
+      "route": "Rotas",
+      "filter-preset": "Filtros salvos"
     },
     "items": {
       "admin-create": {
@@ -758,6 +761,38 @@
       "file-delete": {
         "name": "Eliminar Ficheiros",
         "description": "Permite eliminar ficheiros"
+      },
+      "appointment-read": {
+        "name": "Ver agenda",
+        "description": "Permite ver a agenda e seus compromissos"
+      },
+      "appointment-read-all": {
+        "name": "Ver compromissos de todos",
+        "description": "Permite ler todos os compromissos por completo. Sem ela, o admin lê os compromissos pelos quais é responsável e vê os demais com os detalhes ocultos"
+      },
+      "appointment-create": {
+        "name": "Criar compromissos",
+        "description": "Permite criar compromissos"
+      },
+      "appointment-update": {
+        "name": "Editar compromissos",
+        "description": "Permite editar compromissos e mudar seu status"
+      },
+      "appointment-delete": {
+        "name": "Excluir compromissos",
+        "description": "Permite excluir compromissos"
+      },
+      "appointment-manage": {
+        "name": "Gerenciar vocabulário da agenda",
+        "description": "Permite criar e renomear tipos e status de compromisso"
+      },
+      "route-optimize": {
+        "name": "Otimizar rotas",
+        "description": "Permite calcular uma rota otimizada por um conjunto de compromissos"
+      },
+      "filter-preset-manage": {
+        "name": "Publicar filtros compartilhados",
+        "description": "Permite publicar um filtro salvo para todos e editar ou remover os compartilhados"
       }
     }
   },
@@ -789,7 +824,33 @@
     "editAppointment": "Editar compromisso",
     "noCustomFields": "Esta área de trabalho ainda não definiu campos personalizados para compromissos.",
     "loadFailed": "Não foi possível carregar o compromisso.",
-    "saveFailed": "Não foi possível guardar o compromisso."
+    "saveFailed": "Não foi possível guardar o compromisso.",
+    "private": "Privado",
+    "renameInline": "Renomear aqui",
+    "quickEdit": "Edição rápida",
+    "changeType": "Mudar tipo",
+    "reassign": "Mudar responsável",
+    "unassign": "Deixar sem responsável",
+    "me": "Eu",
+    "search": "Buscar título, notas ou endereço",
+    "presets": {
+      "save": "Salvar filtro",
+      "saveTitle": "Salvar este filtro",
+      "saveHelp": "Guarda os filtros, a visão e o agrupamento que estão na tela agora, para virarem um clique.",
+      "name": "Nome",
+      "namePlaceholder": "ex.: Faltas de hoje",
+      "shareWithEveryone": "Publicar como botão para todos",
+      "overwrite": "Substituir pelo que está na tela",
+      "rename": "Renomear",
+      "publish": "Publicar para todos",
+      "unpublish": "Manter só para mim",
+      "remove": "Remover",
+      "removeTitle": "Remover filtro salvo?",
+      "removeBody": "\"{name}\" será removido. Os compromissos que ele mostrava não são afetados.",
+      "removeSharedBody": "\"{name}\" será removido para todos. Os compromissos que ele mostrava não são afetados.",
+      "saved": "Filtro salvo",
+      "failed": "Não foi possível salvar o filtro."
+    }
   },
   "assistant": {
     "title": "Assistente de IA",

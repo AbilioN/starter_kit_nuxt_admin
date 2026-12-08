@@ -1,7 +1,7 @@
 import { ApiError } from '~/infrastructure/http/ApiClient';
 import { AgendaService } from '~/services/AgendaService';
 import type {
-  Agenda, AgendaFilters, AgendaGroupBy, AgendaView, AppointmentCard,
+  Agenda, AgendaFilters, AgendaGroupBy, AgendaPresetFilters, AgendaView, AppointmentCard,
 } from '~/types/agenda';
 import type { CustomFieldValue } from '~/types/custom-fields';
 
@@ -64,6 +64,32 @@ export const useAgenda = () => {
   const setGroupBy = async (next: AgendaGroupBy | null) => { groupBy.value = next; await load(); };
   const setFilters = async (next: AgendaFilters) => { filters.value = next; await load(); };
 
+  /**
+   * Applies a saved filter: its filters, and — when it carries them — how to
+   * look at them. One request, not three: setting the view, the grouping and
+   * the filters one after another would load the screen three times and show
+   * two states nobody asked for.
+   */
+  const applyPreset = async (preset: AgendaPresetFilters) => {
+    const { view: presetView, group_by: presetGroupBy, ...presetFilters } = preset;
+
+    filters.value = { ...presetFilters };
+    if (presetView) view.value = presetView;
+    groupBy.value = presetGroupBy ?? null;
+
+    await load();
+  };
+
+  /**
+   * What a saved filter would hold right now: the filters on screen plus the
+   * view and grouping, so "Today's no-shows" can mean the day view.
+   */
+  const currentPresetFilters = (): AgendaPresetFilters => ({
+    ...filters.value,
+    view: view.value,
+    ...(groupBy.value ? { group_by: groupBy.value } : {}),
+  });
+
   /** Step one window in either direction, in the unit the current view uses. */
   const shift = async (direction: -1 | 1) => {
     const current = new Date(date.value);
@@ -87,6 +113,25 @@ export const useAgenda = () => {
   const changeStatus = async (appointmentId: string, statusId: string): Promise<void> => {
     await agendaService.changeStatus(appointmentId, statusId);
     await load();
+  };
+
+  /**
+   * An edit made on the card itself — title, type, assignee (CRM roadmap 2.4).
+   * Then a reload, for the same reason as a status change: grouping, counts
+   * and the masking of a row handed to someone else are all decided by the
+   * server, and a locally patched card would disagree with them.
+   *
+   * @returns null on success, or the message to show.
+   */
+  const patchAppointment = async (appointmentId: string, payload: Record<string, unknown>): Promise<string | null> => {
+    try {
+      await agendaService.update(appointmentId, payload);
+      await load();
+
+      return null;
+    } catch (e: any) {
+      return e instanceof ApiError ? e.message : (e?.message ?? 'Could not save the appointment.');
+    }
   };
 
   /** Every card on screen, whatever view or grouping produced it. */
@@ -170,7 +215,10 @@ export const useAgenda = () => {
     setDate,
     setGroupBy,
     setFilters,
+    applyPreset,
+    currentPresetFilters,
     shift,
     changeStatus,
+    patchAppointment,
   };
 };

@@ -4,9 +4,11 @@ import type {
   UpdateAdminRequest,
   DeleteAdminRequest,
   AdminResponse,
-  AdminsListResponse
+  AdminsListResponse,
+  ListQuery
 } from '~/types/api';
 import { ApiClient } from '../http/ApiClient';
+import { listParams } from '../http/listParams';
 
 export class AdminRepository {
   private apiClient: ApiClient;
@@ -15,9 +17,9 @@ export class AdminRepository {
     this.apiClient = new ApiClient();
   }
 
-  async getAdmins(page: number = 1, perPage: number = 15): Promise<AdminsListResponse> {
+  async getAdmins(page: number = 1, perPage: number = 15, query: ListQuery = {}): Promise<AdminsListResponse> {
     try {
-      const response = await this.apiClient.get<AdminsListResponse>(`/admins?page=${page}&per_page=${perPage}`);
+      const response = await this.apiClient.get<AdminsListResponse>(`/admins?${listParams(page, perPage, query)}`);
       return response;
     } catch (error) {
       console.error('Get admins failed:', error);

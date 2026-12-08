@@ -76,6 +76,20 @@ export interface AppointmentCard {
   subject: { type: string; id: string } | null;
   actions: AppointmentActions;
   /**
+   * True when this appointment sits in a colleague's agenda and the reader
+   * may not read it (CRM roadmap 2.1). The server has already replaced its
+   * contents — title, description, location, subject, custom values, menu —
+   * with null or an empty list; what survives is the time, the type, the
+   * status and the assignee. Draw the dots because this says so, never by
+   * guessing from a missing title.
+   */
+  masked: boolean;
+  /**
+   * Whether the card may offer its inline controls — title, type, assignee.
+   * Null on a masked card.
+   */
+  editable: boolean | null;
+  /**
    * The tenant's own values for this appointment — compact on purpose.
    *
    * What each field LOOKS like travels once, in `Agenda.custom_fields`, and is
@@ -118,6 +132,18 @@ export interface AgendaFilters {
   status_id?: string | null;
   assigned_admin_id?: string | null;
   /**
+   * Several assignees — "my team". `me` stands for whoever is asking, which
+   * is what lets one shared "Mine" filter mean something different to each
+   * person who opens it.
+   */
+  assigned_admin_ids?: string[];
+  /**
+   * Free text over title, description and address. Matches only rows this
+   * reader may read: a search that kept a colleague's hidden row on screen
+   * would say what it contains.
+   */
+  q?: string | null;
+  /**
    * The tenant's own fields, keyed by storage column (`cf_3`).
    *
    * Kept in its own namespace rather than flattened alongside the core keys,
@@ -127,6 +153,13 @@ export interface AgendaFilters {
    * narrows results reads a hidden value without ever returning it.
    */
   custom?: Record<string, CustomFieldFilter>;
+}
+
+/** The tenant's vocabulary and people, sent once per screen. */
+export interface AgendaLookups {
+  types: Array<{ id: string; label: string; color: string; icon: string | null }>;
+  statuses: Array<{ id: string; label: string; color: string }>;
+  assignees: Array<{ id: string; name: string }>;
 }
 
 export interface Agenda {
@@ -149,6 +182,12 @@ export interface Agenda {
    * either.
    */
   custom_fields: CustomFieldDescriptor[];
+  /**
+   * What the filter bar and the cards' inline controls offer — sent once, not
+   * on every card: the same twenty names on a hundred cards would be most of
+   * the payload.
+   */
+  lookups: AgendaLookups;
 }
 
 export interface AgendaResponse {
@@ -198,4 +237,35 @@ export interface OptimizeRouteRequest {
 export interface OptimizedRouteResponse {
   success: boolean;
   data: OptimizedRoute;
+}
+
+// --- Saved filters --------------------------------------------------------
+
+/** What a saved agenda filter holds: the filters, plus how to look at them. */
+export interface AgendaPresetFilters extends AgendaFilters {
+  view?: AgendaView;
+  group_by?: AgendaGroupBy;
+}
+
+/**
+ * A screen's filter under a name (CRM roadmap 2.2) — kept for one admin, or
+ * published as a button for everyone.
+ */
+export interface FilterPreset {
+  id: string;
+  screen: 'agenda';
+  name: string;
+  filters: AgendaPresetFilters;
+  is_shared: boolean;
+  /** Saved by the person reading this. */
+  mine: boolean;
+  /** Decided by the server: a published preset is the team's. */
+  can_edit: boolean;
+}
+
+export interface FilterPresetListResponse {
+  success: boolean;
+  data: FilterPreset[];
+  /** Whether this admin may publish a filter for everyone. */
+  can_manage_shared: boolean;
 }

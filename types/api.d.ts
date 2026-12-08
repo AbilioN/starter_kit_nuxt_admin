@@ -63,6 +63,25 @@ export interface User {
   email_verified_at: string | null;
   created_at: string;
   updated_at: string;
+  /**
+   * The tenant's own values for the `row.secondary` slot — "under the name,
+   * in the user list". Compact, joined to `custom_fields` by `field`.
+   */
+  custom?: import('./custom-fields').CustomFieldValue[];
+}
+
+/**
+ * What a list screen asks the server for beyond the page (CRM roadmap 2.3).
+ * Applied by the query over every row — never by the panel over the one page
+ * it has loaded, which is how a search used to answer "0 found" for someone
+ * on page three.
+ */
+export interface ListQuery {
+  search?: string;
+  sort?: string;
+  direction?: 'asc' | 'desc';
+  /** Screen-specific narrowing: `verified` on users, `is_active` on admins… */
+  [filter: string]: string | number | boolean | undefined | null;
 }
 
 export interface Pagination {

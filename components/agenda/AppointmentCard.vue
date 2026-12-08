@@ -1,12 +1,18 @@
 <script setup lang="ts">
 import CustomFieldValue from '~/components/CustomFields/CustomFieldValue.vue';
-import type { AppointmentCard } from '~/types/agenda';
+import type { AgendaLookups, AppointmentCard } from '~/types/agenda';
 import type { CustomFieldDescriptor } from '~/types/custom-fields';
 
 const props = defineProps<{
   card: AppointmentCard;
   selectable?: boolean;
   selected?: boolean;
+  /**
+   * Types and people, sent once with the agenda rather than on every card.
+   * Optional: without them the card simply offers no inline type or assignee
+   * change.
+   */
+  lookups?: AgendaLookups | null;
   /**
    * The tenant's field descriptors, passed down from the screen rather than
    * fetched here. A card renders once per appointment per week, so a component
@@ -45,7 +51,45 @@ const emit = defineEmits<{
   (e: 'toggle', id: string): void;
   (e: 'status', payload: { id: string; statusId: string }): void;
   (e: 'edit', id: string): void;
+  /** An inline edit — title, type or assignee — without opening the record. */
+  (e: 'patch', payload: { id: string; changes: Record<string, unknown> }): void;
 }>();
+
+const { t } = useI18n();
+
+/**
+ * Inline controls are offered only where the server said so: `editable` is
+ * decided per card from the viewer's permissions, and is null on a masked one.
+ */
+const canEdit = computed(() => !props.card.masked && props.card.editable === true);
+
+const assigneeName = computed(() => {
+  const id = props.card.assigned_admin_id;
+  if (!id) return null;
+
+  return props.lookups?.assignees.find(a => a.id === id)?.name ?? null;
+});
+
+// --- Inline title -----------------------------------------------------------
+
+const editingTitle = ref(false);
+const titleDraft = ref('');
+
+const startTitleEdit = () => {
+  titleDraft.value = props.card.title ?? '';
+  editingTitle.value = true;
+};
+
+const commitTitle = () => {
+  const next = titleDraft.value.trim();
+  editingTitle.value = false;
+
+  // An unchanged or emptied title is not a save: the server would refuse the
+  // empty one, and the unchanged one would reload the agenda for nothing.
+  if (next === '' || next === props.card.title) return;
+
+  emit('patch', { id: props.card.id, changes: { title: next } });
+};
 
 // 24-hour, and not only for brevity: "09:00 AM" wraps onto two lines in a
 // column this narrow, which pushed the title out of the card entirely.
@@ -58,7 +102,10 @@ const time = computed(() => new Date(props.card.starts_at)
  * nothing to filter here.
  */
 const menuGroups = computed(() =>
-  Object.entries(props.card.actions).map(([group, actions]) => ({ group, actions })));
+  Object.entries(props.card.actions ?? {}).map(([group, actions]) => ({ group, actions })));
+
+/** The menu is drawn when it has server actions or inline edits to offer. */
+const hasMenu = computed(() => menuGroups.value.length > 0 || (canEdit.value && !!props.lookups));
 </script>
 
 <template>
@@ -75,13 +122,15 @@ const menuGroups = computed(() =>
         "Visita …", which tells a reader nothing.
       -->
       <div class="d-flex align-center ga-1 agenda-card__head">
+        <!-- A colleague's stop cannot join a route — the server refuses it,
+             since a route prints every stop's title and address. -->
         <v-checkbox-btn
-          v-if="selectable"
+          v-if="selectable && !card.masked"
           :model-value="selected"
           density="compact"
           hide-details
           class="flex-grow-0 pa-0 agenda-card__check"
-          :disabled="!card.location.geocoded"
+          :disabled="!card.location?.geocoded"
           @update:model-value="emit('toggle', card.id)"
         />
 
@@ -94,14 +143,23 @@ const menuGroups = computed(() =>
         <!-- Says plainly that this stop cannot join a route yet, instead of
              letting someone select it and wonder why the route ignores it. -->
         <v-icon
-          v-if="!card.location.geocoded"
+          v-if="!card.masked && !card.location?.geocoded"
           size="13" icon="mdi-map-marker-off-outline"
           class="text-medium-emphasis"
         />
 
         <v-spacer />
 
-        <v-menu v-if="menuGroups.length">
+        <!-- Rename in place: the commonest correction should not cost
+             opening the whole record. -->
+        <v-btn
+          v-if="canEdit && !editingTitle"
+          icon="mdi-pencil-outline" size="x-small" variant="text" density="compact"
+          :title="t('agenda.renameInline')"
+          @click="startTitleEdit"
+        />
+
+        <v-menu v-if="hasMenu">
           <template #activator="{ props: menu }">
             <v-btn
               v-bind="menu" icon="mdi-dots-vertical"
@@ -146,6 +204,52 @@ const menuGroups = computed(() =>
                 <v-list-item v-else :title="action.label" disabled />
               </template>
             </template>
+
+            <!-- Inline edits. Not server-registered actions: they are the
+                 record's own fields, governed by `editable`, and they save
+                 through the same PATCH the edit dialog uses. -->
+            <template v-if="canEdit && lookups">
+              <v-divider v-if="menuGroups.length" />
+              <v-list-subheader class="text-uppercase text-caption">{{ t('agenda.quickEdit') }}</v-list-subheader>
+
+              <v-menu location="start">
+                <template #activator="{ props: sub }">
+                  <v-list-item v-bind="sub" :title="t('agenda.changeType')" append-icon="mdi-chevron-right" />
+                </template>
+                <v-list density="compact">
+                  <v-list-item
+                    v-for="type in lookups.types" :key="type.id"
+                    :title="type.label"
+                    :active="type.label === card.type?.label"
+                    @click="emit('patch', { id: card.id, changes: { appointment_type_id: type.id } })"
+                  >
+                    <template #prepend>
+                      <v-avatar :color="type.color" size="10" class="mr-2" />
+                    </template>
+                  </v-list-item>
+                </v-list>
+              </v-menu>
+
+              <v-menu location="start">
+                <template #activator="{ props: sub }">
+                  <v-list-item v-bind="sub" :title="t('agenda.reassign')" append-icon="mdi-chevron-right" />
+                </template>
+                <v-list density="compact" max-height="320">
+                  <v-list-item
+                    v-for="person in lookups.assignees" :key="person.id"
+                    :title="person.name"
+                    :active="person.id === card.assigned_admin_id"
+                    @click="emit('patch', { id: card.id, changes: { assigned_admin_id: person.id } })"
+                  />
+                  <v-divider />
+                  <v-list-item
+                    :title="t('agenda.unassign')"
+                    :disabled="!card.assigned_admin_id"
+                    @click="emit('patch', { id: card.id, changes: { assigned_admin_id: null } })"
+                  />
+                </v-list>
+              </v-menu>
+            </template>
           </v-list>
         </v-menu>
       </div>
@@ -158,7 +262,28 @@ const menuGroups = computed(() =>
         row should not be "find the menu" — the MADCRM study's own point about
         one-click editing, applied to the one action that needs a form.
       -->
+      <!--
+        A colleague's appointment (CRM roadmap 2.1): it stays on the grid —
+        the slot is genuinely taken, and the counts include it — but what it
+        is about is theirs. Not clickable: the server refuses to open it.
+      -->
+      <div v-if="card.masked" class="text-body-2 text-medium-emphasis d-flex align-center ga-1">
+        <v-icon icon="mdi-lock-outline" size="14" />
+        <span>{{ t('agenda.private') }}</span>
+      </div>
+
+      <v-text-field
+        v-else-if="editingTitle"
+        v-model="titleDraft"
+        density="compact" variant="outlined" hide-details autofocus
+        class="agenda-card__title-input"
+        @keydown.enter.prevent="commitTitle"
+        @keydown.esc.prevent="editingTitle = false"
+        @blur="commitTitle"
+      />
+
       <div
+        v-else
         class="text-body-2 font-weight-medium agenda-card__title agenda-card__title--clickable"
         role="button"
         tabindex="0"
@@ -176,7 +301,7 @@ const menuGroups = computed(() =>
           {{ card.status.label }}
         </v-chip>
 
-        <span v-if="card.location.city" class="text-caption text-medium-emphasis">
+        <span v-if="card.location?.city" class="text-caption text-medium-emphasis">
           {{ card.location.city }}
         </span>
 
@@ -206,6 +331,13 @@ const menuGroups = computed(() =>
         form rather than on every card of the week. This block draws the
         `card.badges` half — `card.subtitle` is placed above, beside the status.
       -->
+      <!-- Whose agenda this sits in. On a masked card it is most of what
+           there is to say; on any card it is what a supervisor scans for. -->
+      <div v-if="assigneeName" class="text-caption text-medium-emphasis mt-1 d-flex align-center ga-1">
+        <v-icon icon="mdi-account-outline" size="12" />
+        <span class="text-truncate">{{ assigneeName }}</span>
+      </div>
+
       <div v-if="badgeValues.length" class="d-flex flex-wrap mt-1">
         <CustomFieldValue
           v-for="chip in badgeValues"
@@ -227,6 +359,8 @@ const menuGroups = computed(() =>
 .agenda-card__title--clickable { cursor: pointer; }
 .agenda-card__title--clickable:hover { text-decoration: underline; }
 .agenda-card__check { min-width: 24px; }
+
+.agenda-card__title-input :deep(input) { font-size: 0.875rem; padding-top: 2px; padding-bottom: 2px; min-height: 0; }
 
 .agenda-card__title {
   display: -webkit-box;

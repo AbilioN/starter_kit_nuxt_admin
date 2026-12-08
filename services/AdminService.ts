@@ -5,7 +5,8 @@ import type {
   ApiResponse,
   CreateAdminRequest,
   UpdateAdminRequest,
-  DeleteAdminRequest
+  DeleteAdminRequest,
+  ListQuery
 } from '~/types/api';
 import { AdminRepository } from '~/infrastructure/repositories/AdminRepository';
 
@@ -16,9 +17,9 @@ export class AdminService {
     this.adminRepository = new AdminRepository();
   }
 
-  async getAdmins(page: number = 1, perPage: number = 15): Promise<ApiResponse<AdminsListResponse>> {
+  async getAdmins(page: number = 1, perPage: number = 15, query: ListQuery = {}): Promise<ApiResponse<AdminsListResponse>> {
     try {
-      const response = await this.adminRepository.getAdmins(page, perPage);
+      const response = await this.adminRepository.getAdmins(page, perPage, query);
       
       // A API retorna { success: true, data: [...], pagination: {...} }
       return {

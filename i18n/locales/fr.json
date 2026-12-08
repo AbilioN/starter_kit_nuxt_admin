@@ -660,7 +660,10 @@
       "role": "Rôles",
       "audit": "Audit",
       "setting": "Paramètres",
-      "file": "Fichiers"
+      "file": "Fichiers",
+      "appointment": "Agenda",
+      "route": "Itinéraires",
+      "filter-preset": "Filtres enregistrés"
     },
     "items": {
       "admin-create": {
@@ -758,6 +761,38 @@
       "file-delete": {
         "name": "Supprimer des fichiers",
         "description": "Permet de supprimer des fichiers"
+      },
+      "appointment-read": {
+        "name": "Voir l'agenda",
+        "description": "Permet de voir l'agenda et ses rendez-vous"
+      },
+      "appointment-read-all": {
+        "name": "Voir les rendez-vous de tous",
+        "description": "Permet de lire tous les rendez-vous en entier. Sans elle, l'admin lit les rendez-vous dont il est responsable et voit les autres avec leurs détails masqués"
+      },
+      "appointment-create": {
+        "name": "Créer des rendez-vous",
+        "description": "Permet de créer des rendez-vous"
+      },
+      "appointment-update": {
+        "name": "Modifier les rendez-vous",
+        "description": "Permet de modifier les rendez-vous et de changer leur statut"
+      },
+      "appointment-delete": {
+        "name": "Supprimer des rendez-vous",
+        "description": "Permet de supprimer des rendez-vous"
+      },
+      "appointment-manage": {
+        "name": "Gérer le vocabulaire de l'agenda",
+        "description": "Permet de créer et renommer les types et statuts de rendez-vous"
+      },
+      "route-optimize": {
+        "name": "Optimiser les itinéraires",
+        "description": "Permet de calculer un itinéraire optimisé pour un ensemble de rendez-vous"
+      },
+      "filter-preset-manage": {
+        "name": "Publier des filtres partagés",
+        "description": "Permet de publier un filtre enregistré pour tous et de modifier ou supprimer les filtres partagés"
       }
     }
   },
@@ -789,7 +824,33 @@
     "editAppointment": "Edit appointment",
     "noCustomFields": "This workspace has not defined any custom fields for appointments yet.",
     "loadFailed": "Could not load the appointment.",
-    "saveFailed": "Could not save the appointment."
+    "saveFailed": "Could not save the appointment.",
+    "private": "Privé",
+    "renameInline": "Renommer ici",
+    "quickEdit": "Modification rapide",
+    "changeType": "Changer le type",
+    "reassign": "Changer de responsable",
+    "unassign": "Laisser sans responsable",
+    "me": "Moi",
+    "search": "Rechercher titre, notes ou adresse",
+    "presets": {
+      "save": "Enregistrer le filtre",
+      "saveTitle": "Enregistrer ce filtre",
+      "saveHelp": "Enregistre les filtres, la vue et le regroupement affichés, pour qu'ils deviennent un clic.",
+      "name": "Nom",
+      "namePlaceholder": "ex. : Absences d'aujourd'hui",
+      "shareWithEveryone": "Publier comme bouton pour tous",
+      "overwrite": "Remplacer par ce qui est à l'écran",
+      "rename": "Renommer",
+      "publish": "Publier pour tous",
+      "unpublish": "Garder pour moi",
+      "remove": "Supprimer",
+      "removeTitle": "Supprimer le filtre enregistré ?",
+      "removeBody": "« {name} » sera supprimé. Les rendez-vous qu’il affichait ne sont pas touchés.",
+      "removeSharedBody": "« {name} » sera supprimé pour tous. Les rendez-vous qu’il affichait ne sont pas touchés.",
+      "saved": "Filtre enregistré",
+      "failed": "Impossible d'enregistrer le filtre."
+    }
   },
   "assistant": {
     "title": "AI assistant",

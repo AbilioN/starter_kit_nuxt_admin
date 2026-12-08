@@ -12,7 +12,8 @@ import type {
   DeleteRoleRequest,
   UpdateRolePermissionsRequest,
   RoleResponse,
-  Role
+  Role,
+  ListQuery
 } from '~/types/api';
 import { AuthRepository } from '~/infrastructure/repositories/AuthRepository';
 
@@ -86,9 +87,9 @@ export class AuthService implements IAuthService {
     return await this.authRepository.getCurrentUser();
   }
 
-  async getUsers(page: number = 1, perPage: number = 15): Promise<ApiResponse<UsersResponse>> {
+  async getUsers(page: number = 1, perPage: number = 15, query: ListQuery = {}): Promise<ApiResponse<UsersResponse>> {
     try {
-      const response = await this.authRepository.getUsers(page, perPage);
+      const response = await this.authRepository.getUsers(page, perPage, query);
       
       return {
         success: true,

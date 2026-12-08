@@ -1,4 +1,4 @@
-import type { User, UsersResponse, Pagination } from '~/types/api';
+import type { User, UsersResponse, Pagination, ListQuery } from '~/types/api';
 import { AuthService } from '~/services/AuthService';
 import { UserService } from '~/services/UserService';
 import { ApiError } from '~/infrastructure/http/ApiClient';
@@ -31,13 +31,20 @@ export const useUsers = () => {
   /** One user's values, loaded when a form opens. */
   const customValues = ref<CustomFieldValue[]>([]);
 
+  /**
+   * Search, filters and order — sent to the server with every page (CRM
+   * roadmap 2.3). The list used to be filtered here, over the one page
+   * already loaded, so a search for someone on page three said "0 found".
+   */
+  const query = ref<ListQuery>({ sort: 'created_at', direction: 'desc' });
+
   // Função para carregar usuários
-  const loadUsers = async (page: number = 1, perPage: number = 15) => {
+  const loadUsers = async (page: number = 1, perPage: number = pagination.value?.per_page ?? 15) => {
     loading.value = true;
     error.value = null;
     
     try {
-      const result = await authService.getUsers(page, perPage);
+      const result = await authService.getUsers(page, perPage, query.value);
       
       if (result.success && result.data) {
         users.value = result.data.users;
@@ -53,6 +60,12 @@ export const useUsers = () => {
     }
   };
 
+
+  /** Changes the search, a filter or the order, and starts again from page one. */
+  const setQuery = (patch: Partial<ListQuery>) => {
+    query.value = { ...query.value, ...patch };
+    return loadUsers(1, pagination.value?.per_page ?? 15);
+  };
   // Função para ir para próxima página
   const nextPage = () => {
     if (pagination.value && pagination.value.current_page < pagination.value.last_page) {
@@ -189,6 +202,8 @@ export const useUsers = () => {
 
   return {
     // Estados
+    query: readonly(query),
+    setQuery,
     users: readonly(users),
     saving: readonly(saving),
     customFields: readonly(customFields),

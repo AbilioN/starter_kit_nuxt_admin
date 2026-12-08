@@ -6,8 +6,10 @@ import AppointmentCard from '~/components/agenda/AppointmentCard.vue';
 import AppointmentEditDialog from '~/components/agenda/AppointmentEditDialog.vue';
 // Same reason: this one would auto-import as `CustomFieldsCustomFieldFilterBar`.
 import CustomFieldFilterBar from '~/components/CustomFields/CustomFieldFilterBar.vue';
+// And this one as `AgendaFilterPresetBar`.
+import FilterPresetBar from '~/components/agenda/FilterPresetBar.vue';
 import { ApiError } from '~/infrastructure/http/ApiClient';
-import type { AgendaGroupBy, AgendaView, CustomFieldFilter } from '~/types/agenda';
+import type { AgendaGroupBy, AgendaView, CustomFieldFilter, FilterPreset } from '~/types/agenda';
 
 definePageMeta({ middleware: 'auth' });
 
@@ -17,8 +19,11 @@ const {
   saving, appointmentValues, fetchAppointment, saveAppointment,
   agenda, view, date, groupBy, loading, error, disabled,
   routableCards, load, setView, setGroupBy, setDate, shift, changeStatus,
-  filters, setFilters,
+  filters, setFilters, applyPreset, currentPresetFilters, patchAppointment,
 } = useAgenda();
+
+const presetStore = useFilterPresets('agenda');
+const { presets, canManageShared } = presetStore;
 
 /**
  * The tenant's own filters, in their own namespace.
@@ -31,8 +36,118 @@ const {
  */
 const customFilters = computed<Record<string, CustomFieldFilter>>(() => filters.value.custom ?? {});
 
-const setCustomFilters = (next: Record<string, CustomFieldFilter>) =>
-  setFilters({ ...filters.value, custom: next });
+const setCustomFilters = (next: Record<string, CustomFieldFilter>) => {
+  activePresetId.value = null;
+  return setFilters({ ...filters.value, custom: next });
+};
+
+// --- The core filters (CRM roadmap 2.3) -------------------------------------
+//
+// Every one of these is applied by the server, over the whole window — never
+// by this page over what it already holds. Changing any of them by hand means
+// the screen no longer shows a saved filter, so the active chip is cleared.
+
+const setCoreFilter = (key: 'type_id' | 'status_id' | 'assigned_admin_ids' | 'q', value: unknown) => {
+  activePresetId.value = null;
+  const next: Record<string, unknown> = { ...filters.value, [key]: value };
+
+  if (value === null || value === '' || (Array.isArray(value) && value.length === 0)) delete next[key];
+
+  return setFilters(next as any);
+};
+
+/** "Me" first, then everyone, so the commonest choice is the first one. */
+const assigneeItems = computed(() => [
+  { title: t('agenda.me'), value: 'me' },
+  ...(agenda.value?.lookups?.assignees ?? []).map(a => ({ title: a.name, value: a.id })),
+]);
+
+// Typed into, so it waits for a pause rather than querying on every key.
+const searchDraft = ref<string>(String(filters.value.q ?? ''));
+let searchTimer: ReturnType<typeof setTimeout> | null = null;
+
+/**
+ * Set when the box is filled by the page rather than typed into — applying a
+ * saved filter, clearing everything. Without it the watcher would treat that
+ * as typing: a second request, and the saved filter's chip switched off a
+ * moment after it was switched on.
+ */
+let searchSetByPage = false;
+
+const setSearchFromPage = (value: string) => {
+  if (searchTimer) clearTimeout(searchTimer);
+  if (searchDraft.value === value) return;
+  searchSetByPage = true;
+  searchDraft.value = value;
+};
+
+watch(searchDraft, (next) => {
+  if (searchSetByPage) {
+    searchSetByPage = false;
+    return;
+  }
+  if (searchTimer) clearTimeout(searchTimer);
+  searchTimer = setTimeout(() => setCoreFilter('q', (next ?? '').trim()), 350);
+});
+
+const hasFilters = computed(() => Object.keys(filters.value).some((key) => {
+  const value = (filters.value as Record<string, unknown>)[key];
+  if (value === null || value === undefined || value === '') return false;
+  if (Array.isArray(value)) return value.length > 0;
+  if (typeof value === 'object') return Object.keys(value as object).length > 0;
+  return true;
+}));
+
+const clearFilters = async () => {
+  activePresetId.value = null;
+  setSearchFromPage('');
+  await setFilters({});
+};
+
+// --- Saved filters (CRM roadmap 2.2) ----------------------------------------
+
+const activePresetId = ref<string | null>(null);
+const presetSaving = ref(false);
+
+const onApplyPreset = async (preset: FilterPreset) => {
+  activePresetId.value = preset.id;
+  setSearchFromPage(String(preset.filters.q ?? ''));
+  await applyPreset(preset.filters);
+};
+
+/** Every preset action reports its own failure, and none of them throws past here. */
+const presetAction = async (run: () => Promise<unknown>, done?: string) => {
+  presetSaving.value = true;
+  try {
+    await run();
+    if (done) notification.success(done);
+  } catch (e: any) {
+    notification.error(e instanceof ApiError ? e.message : (e?.message ?? t('agenda.presets.failed')));
+  } finally {
+    presetSaving.value = false;
+  }
+};
+
+const onSavePreset = ({ name, shared }: { name: string; shared: boolean }) => presetAction(async () => {
+  const preset = await presetStore.create(name, currentPresetFilters(), shared);
+  activePresetId.value = preset.id;
+}, t('agenda.presets.saved'));
+
+const onOverwritePreset = (preset: FilterPreset) => presetAction(
+  () => presetStore.update(preset.id, { filters: currentPresetFilters() }),
+  t('agenda.presets.saved'),
+);
+
+const onRenamePreset = ({ preset, name }: { preset: FilterPreset; name: string }) =>
+  presetAction(() => presetStore.update(preset.id, { name }));
+
+const onSharePreset = ({ preset, shared }: { preset: FilterPreset; shared: boolean }) =>
+  presetAction(() => presetStore.update(preset.id, { is_shared: shared }));
+
+const onRemovePreset = (preset: FilterPreset) => presetAction(async () => {
+  await presetStore.remove(preset.id);
+  if (activePresetId.value === preset.id) activePresetId.value = null;
+});
 
 const {
   route, loading: routing, error: routeError, notIncluded,
@@ -42,7 +157,11 @@ const {
 const selected = ref<string[]>([]);
 const routeOpen = ref(false);
 
-onMounted(load);
+onMounted(() => {
+  load();
+  // Its own request: a failure to list saved filters must not cost the agenda.
+  presetStore.load();
+});
 
 const label = computed(() => {
   if (!agenda.value) return '';
@@ -120,6 +239,13 @@ const onEditSubmit = async (payload: { title: string; custom: Record<string, unk
 
 const onStatus = async ({ id, statusId }: { id: string; statusId: string }) => {
   await changeStatus(id, statusId);
+};
+
+/** An edit made on the card itself (CRM roadmap 2.4). */
+const onPatch = async ({ id, changes }: { id: string; changes: Record<string, unknown> }) => {
+  const failure = await patchAppointment(id, changes);
+
+  if (failure) notification.error(failure);
 };
 
 /** A day in the month view drills into that day rather than expanding in place. */
@@ -219,6 +345,69 @@ const legBefore = (stopId: string, index: number) => {
             <span v-if="selected.length" class="ml-1">({{ selected.length }})</span>
           </v-btn>
         </v-card-text>
+
+        <!--
+          Filters, all applied by the server over the whole window (CRM
+          roadmap 2.3), and the saved ones beneath them (2.2).
+        -->
+        <v-card-text class="d-flex flex-wrap align-center ga-3 pt-0">
+          <v-text-field
+            v-model="searchDraft"
+            :placeholder="t('agenda.search')"
+            prepend-inner-icon="mdi-magnify"
+            density="compact" hide-details variant="outlined" clearable
+            style="max-width: 260px; min-width: 200px"
+          />
+
+          <v-select
+            :model-value="filters.type_id ?? null"
+            :items="agenda?.lookups?.types ?? []"
+            item-title="label" item-value="id"
+            :label="t('agenda.byType')"
+            density="compact" hide-details variant="outlined" clearable
+            style="max-width: 180px"
+            @update:model-value="(v: string | null) => setCoreFilter('type_id', v)"
+          />
+
+          <v-select
+            :model-value="filters.status_id ?? null"
+            :items="agenda?.lookups?.statuses ?? []"
+            item-title="label" item-value="id"
+            :label="t('agenda.byStatus')"
+            density="compact" hide-details variant="outlined" clearable
+            style="max-width: 180px"
+            @update:model-value="(v: string | null) => setCoreFilter('status_id', v)"
+          />
+
+          <v-autocomplete
+            :model-value="filters.assigned_admin_ids ?? []"
+            :items="assigneeItems"
+            :label="t('agenda.byAssignee')"
+            multiple chips closable-chips
+            density="compact" hide-details variant="outlined" clearable
+            style="max-width: 360px; min-width: 200px"
+            @update:model-value="(v: string[]) => setCoreFilter('assigned_admin_ids', v ?? [])"
+          />
+
+          <v-btn v-if="hasFilters" size="small" variant="text" prepend-icon="mdi-filter-remove-outline" @click="clearFilters">
+            {{ t('common.actions.clearFilters') }}
+          </v-btn>
+        </v-card-text>
+
+        <v-card-text class="pt-0">
+          <FilterPresetBar
+            :presets="presets"
+            :active-id="activePresetId"
+            :can-manage-shared="canManageShared"
+            :saving="presetSaving"
+            @apply="onApplyPreset"
+            @save="onSavePreset"
+            @overwrite="onOverwritePreset"
+            @rename="onRenamePreset"
+            @share="onSharePreset"
+            @remove="onRemovePreset"
+          />
+        </v-card-text>
       </v-card>
 
       <v-alert v-if="error" type="error" variant="tonal" class="mb-4">{{ error }}</v-alert>
@@ -255,7 +444,8 @@ const legBefore = (stopId: string, index: number) => {
                 v-for="card in day.appointments ?? []" :key="card.id"
                 :card="card" selectable :selected="selected.includes(card.id)"
                 :fields="agenda?.custom_fields"
-                @toggle="toggle" @status="onStatus" @edit="onEdit"
+                :lookups="agenda?.lookups"
+                @toggle="toggle" @status="onStatus" @edit="onEdit" @patch="onPatch"
               />
               <div v-if="!day.count" class="text-caption text-disabled pa-2">
                 {{ t('agenda.empty') }}
@@ -273,7 +463,8 @@ const legBefore = (stopId: string, index: number) => {
                 v-for="card in hour.appointments" :key="card.id"
                 :card="card" selectable :selected="selected.includes(card.id)"
                 :fields="agenda?.custom_fields"
-                @toggle="toggle" @status="onStatus" @edit="onEdit"
+                :lookups="agenda?.lookups"
+                @toggle="toggle" @status="onStatus" @edit="onEdit" @patch="onPatch"
               />
             </div>
           </div>

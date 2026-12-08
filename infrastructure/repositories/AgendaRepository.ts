@@ -35,7 +35,16 @@ export class AgendaRepository {
 
     for (const [key, value] of Object.entries(filters)) {
       if (key === 'custom' || !value) continue;
-      params.set(key, String(value));
+
+      // `assigned_admin_ids[]=a&assigned_admin_ids[]=b`, which Laravel reads
+      // back as a list. An empty list is the same as no filter.
+      if (Array.isArray(value)) {
+        for (const item of value) params.append(`${key}[]`, String(item));
+        continue;
+      }
+
+      const text = String(value).trim();
+      if (text !== '') params.set(key, text);
     }
 
     // `custom[cf_3]=x` and `custom[cf_4][from]=…`, the shape Laravel's
