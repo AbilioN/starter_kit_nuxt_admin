@@ -978,5 +978,12 @@
       "apply": "Appliquer les modifications",
       "delete": "Supprimer"
     }
+  },
+  "errorPage": {
+    "forbiddenTitle": "Accès refusé",
+    "forbidden": "Votre rôle ne vous permet pas d’ouvrir cette page. Si vous en avez besoin, demandez-le à un administrateur.",
+    "notFoundTitle": "Oups !",
+    "notFound": "La page que vous cherchez est introuvable.",
+    "backHome": "Retour à l’accueil"
   }
 }

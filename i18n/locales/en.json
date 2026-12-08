@@ -978,5 +978,12 @@
       "apply": "Apply changes",
       "delete": "Delete"
     }
+  },
+  "errorPage": {
+    "forbiddenTitle": "Access denied",
+    "forbidden": "Your role does not allow you to open this page. If you need it, ask an administrator.",
+    "notFoundTitle": "Oops!",
+    "notFound": "This page you are looking for could not be found.",
+    "backHome": "Go Back to Home"
   }
 }

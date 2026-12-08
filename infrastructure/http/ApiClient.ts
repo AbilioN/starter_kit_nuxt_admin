@@ -112,7 +112,12 @@ export class ApiClient implements IHttpClient {
       const isJson = contentType && contentType.includes('application/json');
       
       if (!response.ok) {
-        if (response.status === 401) {
+        // A 401 means "your session is over" only when a session token was
+        // sent. Without one (the login request itself) it is the answer to
+        // this request: a wrong password. Treating that as a lost session
+        // reloaded the login page and replaced "Invalid credentials" with
+        // "Signed out: a request to POST .../login returned 401".
+        if (response.status === 401 && token) {
           if (process.client) {
             // The redirect below is a hard reload, which wipes the console
             // before a plain console.error would be readable — stash it in

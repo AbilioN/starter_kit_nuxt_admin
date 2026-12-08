@@ -978,5 +978,12 @@
       "apply": "Aplicar cambios",
       "delete": "Eliminar"
     }
+  },
+  "errorPage": {
+    "forbiddenTitle": "Acceso denegado",
+    "forbidden": "Tu rol no te permite abrir esta página. Si la necesitas, pídeselo a un administrador.",
+    "notFoundTitle": "¡Vaya!",
+    "notFound": "No se encontró la página que buscas.",
+    "backHome": "Volver al inicio"
   }
 }

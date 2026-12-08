@@ -978,5 +978,12 @@
       "apply": "Aplicar alterações",
       "delete": "Excluir"
     }
+  },
+  "errorPage": {
+    "forbiddenTitle": "Acesso negado",
+    "forbidden": "O seu papel não permite abrir esta página. Se precisar dela, peça a um administrador.",
+    "notFoundTitle": "Ops!",
+    "notFound": "A página que você procura não foi encontrada.",
+    "backHome": "Voltar ao início"
   }
 }
