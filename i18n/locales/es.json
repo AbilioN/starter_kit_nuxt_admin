@@ -954,7 +954,15 @@
         "create_admin": "Nuevo administrador",
         "create_role": "Nuevo rol",
         "create_appointment": "Nueva cita",
-        "create_pdf_template": "Nueva plantilla PDF"
+        "create_pdf_template": "Nueva plantilla PDF",
+        "update_admin": "Modificar administrador",
+        "delete_admin": "Eliminar administrador",
+        "update_role": "Modificar rol",
+        "delete_role": "Eliminar rol",
+        "update_appointment": "Modificar cita",
+        "delete_appointment": "Eliminar cita",
+        "update_pdf_template": "Modificar plantilla PDF",
+        "delete_pdf_template": "Eliminar plantilla PDF"
       },
       "status": {
         "pending": "Esperando su confirmación",
@@ -962,7 +970,12 @@
         "cancelled": "Cancelado",
         "failed": "Falló",
         "expired": "Caducado"
-      }
+      },
+      "irreversibleUpdate": "Este cambio no se puede deshacer. Revise cada valor antes de aplicarlo.",
+      "irreversibleDelete": "Esto no se puede deshacer. Una vez eliminado, no se puede recuperar desde aquí.",
+      "acknowledge": "Entiendo que esto no se puede deshacer",
+      "apply": "Aplicar cambios",
+      "delete": "Eliminar"
     }
   }
 }

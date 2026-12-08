@@ -14,8 +14,12 @@ export class AgentActionRepository {
     return response.data;
   }
 
-  async confirm(id: string, secrets: Record<string, string>): Promise<AgentAction> {
-    const response = await this.apiClient.post<{ success: boolean; data: AgentAction }>(`/agent-actions/${id}/confirm`, { secrets });
+  /** `acknowledged`: the person ticked "this cannot be undone". The server refuses an update or a delete without it. */
+  async confirm(id: string, secrets: Record<string, string>, acknowledged = false): Promise<AgentAction> {
+    const response = await this.apiClient.post<{ success: boolean; data: AgentAction }>(`/agent-actions/${id}/confirm`, {
+      secrets,
+      acknowledge_irreversible: acknowledged,
+    });
     return response.data;
   }
 

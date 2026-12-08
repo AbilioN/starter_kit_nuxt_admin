@@ -954,7 +954,15 @@
         "create_admin": "Novo administrador",
         "create_role": "Novo papel",
         "create_appointment": "Novo compromisso",
-        "create_pdf_template": "Novo template de PDF"
+        "create_pdf_template": "Novo template de PDF",
+        "update_admin": "Alterar administrador",
+        "delete_admin": "Excluir administrador",
+        "update_role": "Alterar papel",
+        "delete_role": "Excluir papel",
+        "update_appointment": "Alterar compromisso",
+        "delete_appointment": "Excluir compromisso",
+        "update_pdf_template": "Alterar template de PDF",
+        "delete_pdf_template": "Excluir template de PDF"
       },
       "status": {
         "pending": "Aguardando sua confirmação",
@@ -962,7 +970,12 @@
         "cancelled": "Cancelado",
         "failed": "Falhou",
         "expired": "Expirado"
-      }
+      },
+      "irreversibleUpdate": "Esta alteração não pode ser desfeita. Confira cada valor acima antes de aplicar.",
+      "irreversibleDelete": "Isto não pode ser desfeito. Depois de excluído, não há como recuperar por aqui.",
+      "acknowledge": "Entendo que isto não pode ser desfeito",
+      "apply": "Aplicar alterações",
+      "delete": "Excluir"
     }
   }
 }

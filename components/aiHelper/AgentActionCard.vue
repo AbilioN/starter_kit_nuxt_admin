@@ -10,6 +10,11 @@ import type { AgentAction } from '~/types/agent-actions';
  * that carried it, so a card confirmed in another tab, or one that expired,
  * says so. A secret (a new admin's password) is typed here and sent with the
  * confirmation only; the AI never sees it.
+ *
+ * A change or a delete cannot be undone, so its card says that in red and the
+ * button stays disabled until the person ticks that they understand. The
+ * server refuses such a confirmation without that tick, so this checkbox is
+ * how the card asks, not what enforces it.
  */
 const props = defineProps<{ actionId: string }>();
 const emit = defineEmits<{ decided: [action: AgentAction] }>();
@@ -25,12 +30,21 @@ const secrets = ref<Record<string, string>>({});
 const reveal = ref(false);
 const previewUrl = ref<string | null>(null);
 const previewOpen = ref(false);
+const acknowledged = ref(false);
 
 const icon = computed(() => ({
   create_admin: 'mdi-account-plus-outline',
   create_role: 'mdi-shield-account-outline',
   create_appointment: 'mdi-calendar-plus',
   create_pdf_template: 'mdi-file-pdf-box',
+  update_admin: 'mdi-account-edit-outline',
+  delete_admin: 'mdi-account-remove-outline',
+  update_role: 'mdi-shield-edit-outline',
+  delete_role: 'mdi-shield-remove-outline',
+  update_appointment: 'mdi-calendar-edit',
+  delete_appointment: 'mdi-calendar-remove',
+  update_pdf_template: 'mdi-file-document-edit-outline',
+  delete_pdf_template: 'mdi-file-remove-outline',
 } as Record<string, string>)[action.value?.tool ?? ''] ?? 'mdi-flash-outline');
 
 const statusColor = computed(() => ({
@@ -40,6 +54,14 @@ const statusColor = computed(() => ({
 const missingSecret = computed(() =>
   (action.value?.secret_fields ?? []).some(field => !(secrets.value[field.key] ?? '').trim()),
 );
+
+const irreversible = computed(() => !!action.value?.irreversible);
+const confirmLabel = computed(() => {
+  if (action.value?.effect === 'delete') return t('aiHelper.card.delete');
+  if (action.value?.effect === 'update') return t('aiHelper.card.apply');
+  return t('aiHelper.card.confirm');
+});
+const confirmColor = computed(() => (irreversible.value ? 'error' : 'primary'));
 
 const load = async () => {
   try {
@@ -55,7 +77,7 @@ const decide = async (kind: 'confirm' | 'cancel') => {
   actionError.value = null;
   try {
     action.value = kind === 'confirm'
-      ? await repository.confirm(action.value.id, secrets.value)
+      ? await repository.confirm(action.value.id, secrets.value, acknowledged.value)
       : await repository.cancel(action.value.id);
     secrets.value = {};
     emit('decided', action.value);
@@ -131,8 +153,22 @@ onBeforeUnmount(() => {
           />
         </template>
 
+        <template v-if="action.status === 'pending' && irreversible">
+          <v-alert type="error" variant="tonal" density="compact" icon="mdi-alert-octagon-outline" class="mt-3 irreversible-warning">
+            {{ t(action.effect === 'delete' ? 'aiHelper.card.irreversibleDelete' : 'aiHelper.card.irreversibleUpdate') }}
+          </v-alert>
+          <v-checkbox
+            v-model="acknowledged"
+            :label="t('aiHelper.card.acknowledge')"
+            color="error"
+            density="compact"
+            hide-details
+            class="mt-1 acknowledge"
+          />
+        </template>
+
         <v-alert v-if="action.status === 'failed' && action.error" type="error" variant="tonal" density="compact" class="mt-2">
-          {{ action.error }}
+          <div class="first-cap">{{ action.error }}</div>
         </v-alert>
         <v-alert v-if="actionError" type="error" variant="tonal" density="compact" class="mt-2">
           {{ actionError }}
@@ -162,12 +198,13 @@ onBeforeUnmount(() => {
           </v-btn>
           <v-btn
             size="small"
-            color="primary"
+            :color="confirmColor"
             variant="flat"
-            :disabled="!!busy || missingSecret"
+            class="confirm-button"
+            :disabled="!!busy || missingSecret || (irreversible && !acknowledged)"
             :loading="busy === 'confirm'"
             @click="decide('confirm')"
-          >{{ t('aiHelper.card.confirm') }}</v-btn>
+          >{{ confirmLabel }}</v-btn>
         </template>
       </v-card-actions>
     </template>
@@ -193,4 +230,5 @@ onBeforeUnmount(() => {
 .agent-action-card.status-expired { opacity: 0.75; }
 .summary-line { line-height: 1.5; word-break: break-word; }
 .preview-frame { width: 100%; height: 75vh; border: 0; }
+.first-cap::first-letter { text-transform: uppercase; }
 </style>

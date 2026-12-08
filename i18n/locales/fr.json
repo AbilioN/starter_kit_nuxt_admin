@@ -954,7 +954,15 @@
         "create_admin": "Nouvel administrateur",
         "create_role": "Nouveau rôle",
         "create_appointment": "Nouveau rendez-vous",
-        "create_pdf_template": "Nouveau modèle PDF"
+        "create_pdf_template": "Nouveau modèle PDF",
+        "update_admin": "Modifier l’administrateur",
+        "delete_admin": "Supprimer l’administrateur",
+        "update_role": "Modifier le rôle",
+        "delete_role": "Supprimer le rôle",
+        "update_appointment": "Modifier le rendez-vous",
+        "delete_appointment": "Supprimer le rendez-vous",
+        "update_pdf_template": "Modifier le modèle PDF",
+        "delete_pdf_template": "Supprimer le modèle PDF"
       },
       "status": {
         "pending": "En attente de votre confirmation",
@@ -962,7 +970,12 @@
         "cancelled": "Annulé",
         "failed": "Échec",
         "expired": "Expiré"
-      }
+      },
+      "irreversibleUpdate": "Cette modification est irréversible. Vérifiez chaque valeur avant de l’appliquer.",
+      "irreversibleDelete": "Cette action est irréversible. Une fois supprimé, il ne peut pas être restauré d’ici.",
+      "acknowledge": "Je comprends que cette action est irréversible",
+      "apply": "Appliquer les modifications",
+      "delete": "Supprimer"
     }
   }
 }

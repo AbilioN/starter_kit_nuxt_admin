@@ -954,7 +954,15 @@
         "create_admin": "New administrator",
         "create_role": "New role",
         "create_appointment": "New appointment",
-        "create_pdf_template": "New PDF template"
+        "create_pdf_template": "New PDF template",
+        "update_admin": "Change administrator",
+        "delete_admin": "Delete administrator",
+        "update_role": "Change role",
+        "delete_role": "Delete role",
+        "update_appointment": "Change appointment",
+        "delete_appointment": "Delete appointment",
+        "update_pdf_template": "Change PDF template",
+        "delete_pdf_template": "Delete PDF template"
       },
       "status": {
         "pending": "Awaiting your confirmation",
@@ -962,7 +970,12 @@
         "cancelled": "Cancelled",
         "failed": "Failed",
         "expired": "Expired"
-      }
+      },
+      "irreversibleUpdate": "This change cannot be undone. Check each value above before applying it.",
+      "irreversibleDelete": "This cannot be undone. Once deleted, it cannot be restored from here.",
+      "acknowledge": "I understand this cannot be undone",
+      "apply": "Apply changes",
+      "delete": "Delete"
     }
   }
 }
