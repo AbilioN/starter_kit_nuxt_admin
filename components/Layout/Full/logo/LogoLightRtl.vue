@@ -5,7 +5,7 @@ import logolightrtl from '/images/logos/logo-light-rtl.svg';
 </script>
 <template>
     <div class="logo">
-        <NuxtLink to="/">
+        <NuxtLink to="/dashboard">
             <img :src="logolightrtl" alt="home" />
         </NuxtLink>
     </div>

@@ -23,14 +23,8 @@ export const getTenantSubdomain = (): string | null => {
     return null;
   }
 
-  const hostname = window.location.hostname;
-  const labels = hostname.split('.');
-  const firstLabel = labels[0] ?? '';
-  const isIpOctet = /^\d+$/.test(firstLabel);
-  const hasRealSubdomain = labels.length >= 2 && !RESERVED_HOSTS.has(firstLabel) && !isIpOctet;
-
-  if (hasRealSubdomain) {
-    return firstLabel;
+  if (hostNamesTenant()) {
+    return window.location.hostname.split('.')[0];
   }
 
   const queryTenant = new URLSearchParams(window.location.search).get('tenant');
@@ -40,6 +34,37 @@ export const getTenantSubdomain = (): string | null => {
   }
 
   return window.localStorage.getItem(DEV_TENANT_STORAGE_KEY);
+};
+
+/**
+ * Whether the page is served from a real tenant subdomain
+ * ("tenant-a.starterkit.test"), so the host itself names the tenant. False on
+ * plain localhost and on an IP, where the ?tenant= fallback has to.
+ */
+const hostNamesTenant = (): boolean => {
+  const labels = window.location.hostname.split('.');
+  const firstLabel = labels[0] ?? '';
+
+  return labels.length >= 2 && !RESERVED_HOSTS.has(firstLabel) && !/^\d+$/.test(firstLabel);
+};
+
+/**
+ * The login page of the tenant the person is on: where logging out, an
+ * expired session and every "back to login" link send them.
+ *
+ * On a tenant subdomain the path is enough, since the host names the tenant.
+ * On plain localhost the query has to: a bare "/auth/login" dropped the
+ * tenant from the address bar, so the page no longer said whose login it was,
+ * and only a value left in localStorage kept it working.
+ */
+export const tenantLoginPath = (): string => {
+  const tenant = getTenantSubdomain();
+
+  if (!tenant || hostNamesTenant()) {
+    return '/auth/login';
+  }
+
+  return `/auth/login?tenant=${encodeURIComponent(tenant)}`;
 };
 
 // The resolved tenant is always attached to the API as either a subdomain

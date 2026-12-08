@@ -1,10 +1,12 @@
+import { tenantLoginPath } from '~/utils/tenant'
+
 export default defineNuxtRouteMiddleware((to) => {
   const { isAuthenticated } = useAuth()
   const { hasPermission, isSuperAdmin } = usePermissions()
 
   // Verificar se o usuário está autenticado
   if (!isAuthenticated.value) {
-    return navigateTo('/auth/login')
+    return navigateTo(tenantLoginPath())
   }
 
   // Definir permissões necessárias para cada rota

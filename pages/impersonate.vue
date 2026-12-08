@@ -1,6 +1,9 @@
 <script setup lang="ts">
 import { AuthService } from '~/services/AuthService';
-import { getTenantSubdomain } from '~/utils/tenant';
+import { getTenantSubdomain, tenantLoginPath } from '~/utils/tenant';
+
+// Back to THIS tenant's login, with the tenant kept in the address.
+const loginPath = tenantLoginPath();
 
 /**
  * Handover point for a GodAdmin support session.
@@ -60,7 +63,7 @@ onMounted(async () => {
     <v-card v-if="error" max-width="420" class="pa-6 text-center">
       <h2 class="text-h6 mb-2">Support session</h2>
       <p class="text-body-2 mb-4">{{ error }}</p>
-      <v-btn color="primary" variant="flat" to="/auth/login">Go to login</v-btn>
+      <v-btn color="primary" variant="flat" :to="loginPath">Go to login</v-btn>
     </v-card>
 
     <div v-else class="text-center">

@@ -26,8 +26,21 @@ for (const route of routes) {
   });
 }
 
-test('an address that does not exist says so', async ({ page }) => {
+test('an address that does not exist says so, and leads back to the panel', async ({ page }) => {
   await page.goto('/no-such-page');
-
   await expect(page.locator('h1')).toHaveText('Oops!');
+
+  // Not to "/", which is the public marketing page.
+  await page.locator('.v-btn', { hasText: 'Go Back to Home' }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.locator('nav.leftSidebar')).toBeVisible();
+});
+
+test('the logo leads to the dashboard, not to the public site', async ({ page }) => {
+  await page.goto('/roles');
+
+  await page.locator('nav.leftSidebar a').first().click();
+
+  await expect(page).toHaveURL(/\/dashboard$/);
+  await expect(page.locator('nav.leftSidebar')).toBeVisible();
 });

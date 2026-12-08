@@ -1,7 +1,10 @@
 <script setup lang="ts">
 import { ref, onMounted } from 'vue';
 import { getApiConfig } from '~/config/api';
-import { appendTenantQueryParam } from '~/utils/tenant';
+import { appendTenantQueryParam, tenantLoginPath } from '~/utils/tenant';
+
+// Back to THIS tenant's login, with the tenant kept in the address.
+const loginPath = tenantLoginPath();
 
 definePageMeta({ layout: 'blank' });
 
@@ -67,7 +70,7 @@ const submit = async () => {
                   <v-alert type="success" variant="tonal" class="mb-4">
                     {{ t('auth.resetPassword.successMessage') }}
                   </v-alert>
-                  <v-btn block color="primary" to="/auth/login">{{ t('auth.resetPassword.goToLogin') }}</v-btn>
+                  <v-btn block color="primary" :to="loginPath">{{ t('auth.resetPassword.goToLogin') }}</v-btn>
                 </div>
 
                 <v-form v-else @submit.prevent="submit">

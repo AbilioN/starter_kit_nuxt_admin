@@ -1,4 +1,8 @@
 <script setup lang="ts">
+import { tenantLoginPath } from '~/utils/tenant';
+
+// Back to THIS tenant's login, with the tenant kept in the address.
+const loginPath = tenantLoginPath();
 /*-For Set Blank Layout-*/
 definePageMeta({
   layout: "blank",
@@ -20,7 +24,7 @@ const { t } = useI18n();
                                 <AuthRegisterForm />
                                 <h6 class="text-subtitle-1  text-grey100 d-flex justify-center align-center mt-3">
                                     {{ t('auth.register.alreadyHaveAccount') }}
-                                    <v-btn variant="plain" to="/auth/login"
+                                    <v-btn variant="plain" :to="loginPath"
                                         class="text-primary text-body-1 opacity-1 font-weight-medium pl-2">{{ t('auth.register.signIn') }}</v-btn>
                                 </h6>
                             </v-card-item>

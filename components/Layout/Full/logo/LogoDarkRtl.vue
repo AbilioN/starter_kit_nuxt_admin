@@ -4,7 +4,7 @@ import logortldark from '/images/logos/logo-dark-rtl.svg';
 </script>
 <template>
     <div class="logo">
-        <NuxtLink to="/">
+        <NuxtLink to="/dashboard">
             <img :src="logortldark" alt="home" />
         </NuxtLink>
     </div>

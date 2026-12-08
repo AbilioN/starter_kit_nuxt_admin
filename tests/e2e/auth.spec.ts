@@ -22,8 +22,24 @@ test('a wrong password keeps you on the login page and says so', async ({ page }
   await expect(page).toHaveURL(/\/auth\/login/);
 });
 
-test('a page behind the login sends you to it', async ({ page }) => {
+test('a page behind the login sends you to this tenant\'s login', async ({ page }) => {
   await page.goto(withTenant('/roles'));
 
-  await expect(page).toHaveURL(/\/auth\/login/);
+  await expect(page).toHaveURL(/\/auth\/login\?tenant=e2e$/);
+});
+
+test('logging out returns to this tenant\'s login page', async ({ page }) => {
+  await logIn(page, OWNER.email, OWNER.password);
+
+  await page.locator('header button:has(.v-avatar)').click();
+  await page.locator('.v-overlay--active .v-sheet .v-btn').click();
+
+  // The tenant stays in the address, and the page is its login (its name
+  // is the heading beside the form).
+  await expect(page).toHaveURL(/\/auth\/login\?tenant=e2e$/);
+  await expect(page.locator('h1')).toHaveText('E2E');
+
+  // And the session is over.
+  await page.goto('/dashboard');
+  await expect(page).toHaveURL(/\/auth\/login\?tenant=e2e$/);
 });

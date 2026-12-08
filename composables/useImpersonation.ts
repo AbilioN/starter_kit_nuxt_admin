@@ -1,5 +1,6 @@
 import type { ImpersonationState } from '~/types/api';
 import { ImpersonationService } from '~/services/ImpersonationService';
+import { tenantLoginPath } from '~/utils/tenant';
 
 /**
  * Whether this panel session belongs to a GodAdmin support session, and how to
@@ -52,7 +53,7 @@ export const useImpersonation = () => {
         localStorage.removeItem('permissions');
       }
 
-      await navigateTo('/auth/login');
+      await navigateTo(tenantLoginPath());
     }
   };
 

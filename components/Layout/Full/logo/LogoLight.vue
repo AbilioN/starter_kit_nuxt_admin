@@ -6,7 +6,7 @@ const { tenantTheme } = useTenantTheme();
 </script>
 <template>
     <div class="logo">
-        <NuxtLink to="/">
+        <NuxtLink to="/dashboard">
             <img v-if="tenantTheme?.logo_url" :src="tenantTheme.logo_url" :alt="tenantTheme.name" class="tenant-logo" />
             <img v-else :src="logolight" alt="home" />
         </NuxtLink>

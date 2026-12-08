@@ -47,6 +47,9 @@ test('opening a screen the role does not allow is refused', async ({ page }) => 
   await expect(page.locator('tbody tr')).toHaveCount(0);
   // Said as a refusal, not as a page that does not exist.
   await expect(page.locator('h1')).toHaveText('Access denied');
+
+  await page.locator('.v-btn', { hasText: 'Go Back to Home' }).click();
+  await expect(page).toHaveURL(/\/dashboard$/);
 });
 
 test('a colleague\'s appointment shows as private, without its title', async ({ page }) => {

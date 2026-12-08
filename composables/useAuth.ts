@@ -1,5 +1,6 @@
 import type { Admin, LoginResponse } from '~/types/api';
 import { AuthService } from '~/services/AuthService';
+import { tenantLoginPath } from '~/utils/tenant';
 
 export const useAuth = () => {
   // Estado reativo do usuário
@@ -82,7 +83,7 @@ export const useAuth = () => {
         localStorage.removeItem('user');
         localStorage.removeItem('auth_token');
       }
-      navigateTo('/auth/login');
+      navigateTo(tenantLoginPath());
     }
   }
 

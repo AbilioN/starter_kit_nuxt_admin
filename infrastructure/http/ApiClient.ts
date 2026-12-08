@@ -1,6 +1,6 @@
 import type { IHttpClient, RequestConfig } from '~/types/domain';
 import { getApiConfig } from '~/config/api';
-import { appendTenantQueryParam, getTenantSubdomain, isTenantSuspendedError, redirectToSuspendedPage } from '~/utils/tenant';
+import { appendTenantQueryParam, isTenantSuspendedError, redirectToSuspendedPage, tenantLoginPath } from '~/utils/tenant';
 
 interface ApiErrorResponse {
   message: string;
@@ -129,13 +129,7 @@ export class ApiClient implements IHttpClient {
             }));
             localStorage.removeItem('auth_token');
             localStorage.removeItem('user');
-            // Preserve which tenant we were on — a plain "/auth/login" would
-            // otherwise drop it from the URL, making it look like the app
-            // forgot the tenant (it doesn't; dev_tenant_override in
-            // localStorage still has it), but it's confusing to lose it from
-            // the address bar right when you're trying to debug a failure.
-            const tenant = getTenantSubdomain();
-            window.location.href = tenant ? `/auth/login?tenant=${encodeURIComponent(tenant)}` : '/auth/login';
+            window.location.href = tenantLoginPath();
           }
           throw new Error('Unauthenticated');
         }
