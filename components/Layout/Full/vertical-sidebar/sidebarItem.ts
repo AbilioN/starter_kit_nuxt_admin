@@ -14,7 +14,8 @@ export interface menu {
   type?: string;
   subCaption?: string;
   external?: boolean;
-  permission?: string;
+  /** One slug, or several of which any one is enough. */
+  permission?: string | string[];
 }
 
 // title/header hold i18n keys (resolved via $t() in NavItem/NavGroup/NavCollapse),
@@ -65,6 +66,13 @@ const sidebarItem: menu[] = [
     // matter and is handled on the page: an admin whose workspace has the
     // agenda switched off should be told so, not silently shown nothing.
     permission: "appointment-read",
+  },
+  {
+    title: "nav.dataTransfer",
+    icon: "transfer-vertical-line-duotone",
+    to: "/data",
+    // Either half of the screen is enough to open it; each tab checks its own.
+    permission: ["data-import", "data-export"],
   },
   {
     title: "nav.chats",

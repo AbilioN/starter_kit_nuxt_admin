@@ -20,6 +20,8 @@ export interface RequestConfig {
   // carry a leftover token from a previous (possibly different-tenant)
   // session, e.g. login itself.
   skipAuth?: boolean;
+  /** 'blob' returns `{ blob, filename }` instead of parsing the body. */
+  responseType?: 'blob';
 }
 
 export interface IAuthService {

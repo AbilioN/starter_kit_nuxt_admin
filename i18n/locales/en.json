@@ -19,7 +19,8 @@
     "settingsCustomFields": "Custom fields",
     "settingsAssistant": "AI assistant",
     "settingsLanguages": "Languages",
-    "settingsAgendaVocabulary": "Agenda vocabulary"
+    "settingsAgendaVocabulary": "Agenda vocabulary",
+    "dataTransfer": "Import & export"
   },
   "profileMenu": {
     "myProfile": "My Profile",
@@ -664,7 +665,8 @@
       "file": "Files",
       "appointment": "Agenda",
       "route": "Routes",
-      "filter-preset": "Saved filters"
+      "filter-preset": "Saved filters",
+      "data": "Data"
     },
     "items": {
       "admin-create": {
@@ -794,6 +796,14 @@
       "filter-preset-manage": {
         "name": "Publish Shared Filters",
         "description": "Allows publishing a saved filter to everyone, and editing or removing the shared ones"
+      },
+      "data-import": {
+        "name": "Import Data",
+        "description": "Allows importing records from a spreadsheet, and undoing an import"
+      },
+      "data-export": {
+        "name": "Export Data",
+        "description": "Allows exporting records to a password-protected file"
       }
     }
   },
@@ -985,5 +995,143 @@
     "notFoundTitle": "Oops!",
     "notFound": "This page you are looking for could not be found.",
     "backHome": "Go Back to Home"
+  },
+  "dataTransfer": {
+    "title": "Import & export",
+    "subtitle": "Bring records in from a spreadsheet, or take them out in a protected file.",
+    "noAccess": "You do not have permission to import or export.",
+    "tabs": {
+      "import": "Import",
+      "export": "Export"
+    },
+    "hosts": {
+      "users": "Users",
+      "appointments": "Appointments"
+    },
+    "states": {
+      "analysing": "Reading",
+      "mapping": "Matching",
+      "validating": "Checking",
+      "validated": "Checked",
+      "importing": "Importing",
+      "completed": "Imported",
+      "undoing": "Undoing",
+      "undone": "Undone",
+      "failed": "Failed",
+      "expired": "Expired",
+      "queued": "Queued",
+      "building": "Building",
+      "ready": "Ready"
+    },
+    "import": {
+      "newTitle": "New import",
+      "entity": "What are you importing?",
+      "file": "Spreadsheet",
+      "fileHint": "CSV or Excel (.xlsx), up to 20 MB and 50,000 rows. Only the first sheet is read, and its first row must hold the column names.",
+      "upload": "Read the file",
+      "analysing": "Reading the file…",
+      "mappingTitle": "Match the columns",
+      "mappingHint": "Each column of your file goes into one field. Columns left on “Ignore” are not imported.",
+      "suggestion": "The matches below were suggested from the column names. Check them before going on.",
+      "fileColumn": "Column in the file",
+      "sample": "Example values",
+      "target": "Field",
+      "ignore": "Ignore",
+      "required": "required",
+      "missingRequired": "Still to match: {fields}",
+      "defaultsTitle": "Values for every row",
+      "defaultHint": "Not in your file? Choose one value for every row.",
+      "dateOrder": "Dates in the file are written as",
+      "dateOrders": {
+        "dmy": "day/month/year (31/12/2026)",
+        "mdy": "month/day/year (12/31/2026)",
+        "ymd": "year/month/day (2026/12/31)"
+      },
+      "decimal": "Decimal separator",
+      "decimals": {
+        "comma": "comma (1.234,56)",
+        "dot": "dot (1,234.56)"
+      },
+      "check": "Check the file",
+      "checking": "Checking {done} of {total} rows…",
+      "checkedTitle": "Result of the check",
+      "readyRows": "{count} row ready to import | {count} rows ready to import",
+      "errorRows": "{count} row with problems will be skipped | {count} rows with problems will be skipped",
+      "nothingWritten": "Nothing has been written yet.",
+      "line": "Line {line}",
+      "moreErrors": "Showing the first {shown} problems.",
+      "fixHint": "Fix them in the spreadsheet and start a new import, or go ahead with the rows that are ready.",
+      "backToMapping": "Change the matching",
+      "importRows": "Import {count} row | Import {count} rows",
+      "importing": "Importing {done} of {total} rows…",
+      "completedTitle": "Import finished",
+      "created": "{count} record created | {count} records created",
+      "skipped": "{count} row skipped | {count} rows skipped",
+      "undo": "Undo this import",
+      "undoTitle": "Undo this import?",
+      "undoBody": "The records this import created are removed, unless someone has changed or used them since: those are kept, and counted as kept.",
+      "undoUsersNote": "Removed users are deleted for good, so the same e-mail addresses can be imported again.",
+      "undoConfirm": "Undo",
+      "undoing": "Undoing…",
+      "undoneTitle": "Import undone",
+      "undoSummary": "{removed} removed · {kept} kept because they were changed · {gone} already gone",
+      "failedTitle": "The import stopped",
+      "expiredTitle": "This import expired before it was finished.",
+      "startOver": "New import",
+      "historyTitle": "Import history",
+      "historyEmpty": "No imports yet.",
+      "viaSupport": "support session",
+      "open": "Open",
+      "cols": {
+        "when": "When",
+        "file": "File",
+        "entity": "Records",
+        "by": "By",
+        "state": "State",
+        "result": "Result",
+        "actions": ""
+      },
+      "resultCreated": "{count} created",
+      "resultChecked": "{valid} ready · {errors} with problems"
+    },
+    "export": {
+      "newTitle": "New export",
+      "entity": "What are you exporting?",
+      "columns": "Columns",
+      "selectAll": "All",
+      "selectNone": "None",
+      "filters": "Filters",
+      "search": "Name or e-mail contains",
+      "verified": "E-mail verified",
+      "any": "Any",
+      "yes": "Yes",
+      "no": "No",
+      "from": "From",
+      "to": "To",
+      "type": "Type",
+      "status": "Status",
+      "onlyMine": "Only appointments assigned to me",
+      "format": "Format",
+      "formats": {
+        "xlsx": "Excel (.xlsx)",
+        "csv": "CSV"
+      },
+      "password": "Password for the file",
+      "passwordConfirm": "Type the password again",
+      "passwordHint": "At least 8 characters. It is not stored anywhere: if it is lost, export again.",
+      "passwordMismatch": "The passwords do not match.",
+      "zipHint": "The file is a .zip with AES-256 encryption. Open it with 7-Zip, PeaZip or WinRAR on Windows, or Keka on macOS. Windows Explorer and the macOS Archive Utility cannot open it.",
+      "auditNote": "Every export and every download is recorded in the audit log.",
+      "submit": "Create export",
+      "started": "Export started. It appears below when it is ready.",
+      "listTitle": "My exports",
+      "listEmpty": "You have no exports.",
+      "rows": "{count} row | {count} rows",
+      "withheld": "{count} row left out because you cannot read it | {count} rows left out because you cannot read them",
+      "building": "Building {done} of {total}…",
+      "expires": "Available until {date}",
+      "download": "Download",
+      "downloads": "Downloaded {count} time | Downloaded {count} times"
+    }
   }
 }

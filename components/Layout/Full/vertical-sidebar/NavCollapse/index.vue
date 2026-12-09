@@ -18,8 +18,9 @@ const shouldShowItem = computed(() => {
     return true;
   }
   
-  // Verificar permissão específica
-  return hasPermission(props.item.permission);
+  // Verificar permissão específica (ou qualquer uma de uma lista)
+  const required = Array.isArray(props.item.permission) ? props.item.permission : [props.item.permission];
+  return required.some((slug) => hasPermission(slug));
 });
 </script>
 

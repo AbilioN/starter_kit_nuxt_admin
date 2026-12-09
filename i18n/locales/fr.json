@@ -19,7 +19,8 @@
     "settingsCustomFields": "Custom fields",
     "settingsAssistant": "AI assistant",
     "settingsLanguages": "Languages",
-    "settingsAgendaVocabulary": "Agenda vocabulary"
+    "settingsAgendaVocabulary": "Agenda vocabulary",
+    "dataTransfer": "Importer et exporter"
   },
   "profileMenu": {
     "myProfile": "Mon Profil",
@@ -664,7 +665,8 @@
       "file": "Fichiers",
       "appointment": "Agenda",
       "route": "Itinéraires",
-      "filter-preset": "Filtres enregistrés"
+      "filter-preset": "Filtres enregistrés",
+      "data": "Données"
     },
     "items": {
       "admin-create": {
@@ -794,6 +796,14 @@
       "filter-preset-manage": {
         "name": "Publier des filtres partagés",
         "description": "Permet de publier un filtre enregistré pour tous et de modifier ou supprimer les filtres partagés"
+      },
+      "data-import": {
+        "name": "Importer des données",
+        "description": "Permet d'importer des enregistrements depuis un tableur et d'annuler une importation"
+      },
+      "data-export": {
+        "name": "Exporter des données",
+        "description": "Permet d'exporter des enregistrements dans un fichier protégé par mot de passe"
       }
     }
   },
@@ -985,5 +995,143 @@
     "notFoundTitle": "Oups !",
     "notFound": "La page que vous cherchez est introuvable.",
     "backHome": "Retour à l’accueil"
+  },
+  "dataTransfer": {
+    "title": "Importer et exporter",
+    "subtitle": "Faites entrer des enregistrements depuis un tableur, ou sortez-les dans un fichier protégé.",
+    "noAccess": "Vous n'avez pas la permission d'importer ni d'exporter.",
+    "tabs": {
+      "import": "Importer",
+      "export": "Exporter"
+    },
+    "hosts": {
+      "users": "Utilisateurs",
+      "appointments": "Rendez-vous"
+    },
+    "states": {
+      "analysing": "Lecture",
+      "mapping": "Correspondance",
+      "validating": "Vérification",
+      "validated": "Vérifiée",
+      "importing": "Importation",
+      "completed": "Importée",
+      "undoing": "Annulation",
+      "undone": "Annulée",
+      "failed": "Échec",
+      "expired": "Expirée",
+      "queued": "En attente",
+      "building": "En cours",
+      "ready": "Prête"
+    },
+    "import": {
+      "newTitle": "Nouvelle importation",
+      "entity": "Qu'importez-vous ?",
+      "file": "Tableur",
+      "fileHint": "CSV ou Excel (.xlsx), jusqu'à 20 Mo et 50 000 lignes. Seule la première feuille est lue, et sa première ligne doit contenir les noms des colonnes.",
+      "upload": "Lire le fichier",
+      "analysing": "Lecture du fichier…",
+      "mappingTitle": "Faites correspondre les colonnes",
+      "mappingHint": "Chaque colonne du fichier va dans un champ. Les colonnes laissées sur « Ignorer » ne sont pas importées.",
+      "suggestion": "Les correspondances ci-dessous ont été suggérées à partir des noms des colonnes. Vérifiez-les avant de continuer.",
+      "fileColumn": "Colonne du fichier",
+      "sample": "Valeurs d'exemple",
+      "target": "Champ",
+      "ignore": "Ignorer",
+      "required": "obligatoire",
+      "missingRequired": "Reste à faire correspondre : {fields}",
+      "defaultsTitle": "Valeurs pour toutes les lignes",
+      "defaultHint": "Absent du fichier ? Choisissez une valeur pour toutes les lignes.",
+      "dateOrder": "Les dates du fichier sont écrites sous la forme",
+      "dateOrders": {
+        "dmy": "jour/mois/année (31/12/2026)",
+        "mdy": "mois/jour/année (12/31/2026)",
+        "ymd": "année/mois/jour (2026/12/31)"
+      },
+      "decimal": "Séparateur décimal",
+      "decimals": {
+        "comma": "virgule (1.234,56)",
+        "dot": "point (1,234.56)"
+      },
+      "check": "Vérifier le fichier",
+      "checking": "Vérification de {done} lignes sur {total}…",
+      "checkedTitle": "Résultat de la vérification",
+      "readyRows": "{count} ligne prête à importer | {count} lignes prêtes à importer",
+      "errorRows": "{count} ligne avec des problèmes sera ignorée | {count} lignes avec des problèmes seront ignorées",
+      "nothingWritten": "Rien n'a encore été écrit.",
+      "line": "Ligne {line}",
+      "moreErrors": "Affichage des {shown} premiers problèmes.",
+      "fixHint": "Corrigez-les dans le tableur et lancez une nouvelle importation, ou continuez avec les lignes prêtes.",
+      "backToMapping": "Modifier les correspondances",
+      "importRows": "Importer {count} ligne | Importer {count} lignes",
+      "importing": "Importation de {done} lignes sur {total}…",
+      "completedTitle": "Importation terminée",
+      "created": "{count} enregistrement créé | {count} enregistrements créés",
+      "skipped": "{count} ligne ignorée | {count} lignes ignorées",
+      "undo": "Annuler cette importation",
+      "undoTitle": "Annuler cette importation ?",
+      "undoBody": "Les enregistrements créés par cette importation sont supprimés, sauf si quelqu'un les a modifiés ou utilisés depuis : ceux-là sont conservés, et comptés comme conservés.",
+      "undoUsersNote": "Les utilisateurs supprimés le sont définitivement, pour que les mêmes adresses e-mail puissent être importées à nouveau.",
+      "undoConfirm": "Annuler",
+      "undoing": "Annulation…",
+      "undoneTitle": "Importation annulée",
+      "undoSummary": "{removed} supprimés · {kept} conservés car modifiés · {gone} déjà disparus",
+      "failedTitle": "L'importation s'est arrêtée",
+      "expiredTitle": "Cette importation a expiré avant d'être terminée.",
+      "startOver": "Nouvelle importation",
+      "historyTitle": "Historique des importations",
+      "historyEmpty": "Aucune importation pour l'instant.",
+      "viaSupport": "session de support",
+      "open": "Ouvrir",
+      "cols": {
+        "when": "Quand",
+        "file": "Fichier",
+        "entity": "Enregistrements",
+        "by": "Par",
+        "state": "État",
+        "result": "Résultat",
+        "actions": ""
+      },
+      "resultCreated": "{count} créés",
+      "resultChecked": "{valid} prêtes · {errors} avec des problèmes"
+    },
+    "export": {
+      "newTitle": "Nouvelle exportation",
+      "entity": "Qu'exportez-vous ?",
+      "columns": "Colonnes",
+      "selectAll": "Toutes",
+      "selectNone": "Aucune",
+      "filters": "Filtres",
+      "search": "Le nom ou l'e-mail contient",
+      "verified": "E-mail vérifié",
+      "any": "Tous",
+      "yes": "Oui",
+      "no": "Non",
+      "from": "Du",
+      "to": "Au",
+      "type": "Type",
+      "status": "Statut",
+      "onlyMine": "Seulement les rendez-vous qui me sont attribués",
+      "format": "Format",
+      "formats": {
+        "xlsx": "Excel (.xlsx)",
+        "csv": "CSV"
+      },
+      "password": "Mot de passe du fichier",
+      "passwordConfirm": "Saisissez à nouveau le mot de passe",
+      "passwordHint": "Au moins 8 caractères. Il n'est conservé nulle part : s'il est perdu, exportez à nouveau.",
+      "passwordMismatch": "Les mots de passe ne correspondent pas.",
+      "zipHint": "Le fichier est un .zip chiffré en AES-256. Ouvrez-le avec 7-Zip, PeaZip ou WinRAR sous Windows, ou Keka sous macOS. L'Explorateur Windows et l'Utilitaire d'archive de macOS ne peuvent pas l'ouvrir.",
+      "auditNote": "Chaque exportation et chaque téléchargement sont enregistrés dans le journal d'audit.",
+      "submit": "Créer l'exportation",
+      "started": "Exportation lancée. Elle apparaît ci-dessous quand elle est prête.",
+      "listTitle": "Mes exportations",
+      "listEmpty": "Vous n'avez aucune exportation.",
+      "rows": "{count} ligne | {count} lignes",
+      "withheld": "{count} ligne laissée de côté car vous ne pouvez pas la lire | {count} lignes laissées de côté car vous ne pouvez pas les lire",
+      "building": "Génération de {done} sur {total}…",
+      "expires": "Disponible jusqu'au {date}",
+      "download": "Télécharger",
+      "downloads": "Téléchargée {count} fois | Téléchargée {count} fois"
+    }
   }
 }

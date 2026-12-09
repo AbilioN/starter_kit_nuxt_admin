@@ -19,7 +19,8 @@
     "settingsCustomFields": "Custom fields",
     "settingsAssistant": "AI assistant",
     "settingsLanguages": "Languages",
-    "settingsAgendaVocabulary": "Agenda vocabulary"
+    "settingsAgendaVocabulary": "Agenda vocabulary",
+    "dataTransfer": "Importar y exportar"
   },
   "profileMenu": {
     "myProfile": "Mi Perfil",
@@ -664,7 +665,8 @@
       "file": "Archivos",
       "appointment": "Agenda",
       "route": "Rutas",
-      "filter-preset": "Filtros guardados"
+      "filter-preset": "Filtros guardados",
+      "data": "Datos"
     },
     "items": {
       "admin-create": {
@@ -794,6 +796,14 @@
       "filter-preset-manage": {
         "name": "Publicar filtros compartidos",
         "description": "Permite publicar un filtro guardado para todos y editar o eliminar los compartidos"
+      },
+      "data-import": {
+        "name": "Importar datos",
+        "description": "Permite importar registros desde una hoja de cálculo y deshacer una importación"
+      },
+      "data-export": {
+        "name": "Exportar datos",
+        "description": "Permite exportar registros a un archivo protegido con contraseña"
       }
     }
   },
@@ -985,5 +995,143 @@
     "notFoundTitle": "¡Vaya!",
     "notFound": "No se encontró la página que buscas.",
     "backHome": "Volver al inicio"
+  },
+  "dataTransfer": {
+    "title": "Importar y exportar",
+    "subtitle": "Traiga registros desde una hoja de cálculo, o sáquelos en un archivo protegido.",
+    "noAccess": "No tiene permiso para importar ni exportar.",
+    "tabs": {
+      "import": "Importar",
+      "export": "Exportar"
+    },
+    "hosts": {
+      "users": "Usuarios",
+      "appointments": "Citas"
+    },
+    "states": {
+      "analysing": "Leyendo",
+      "mapping": "Asociando",
+      "validating": "Comprobando",
+      "validated": "Comprobada",
+      "importing": "Importando",
+      "completed": "Importada",
+      "undoing": "Deshaciendo",
+      "undone": "Deshecha",
+      "failed": "Fallida",
+      "expired": "Caducada",
+      "queued": "En cola",
+      "building": "Generando",
+      "ready": "Lista"
+    },
+    "import": {
+      "newTitle": "Nueva importación",
+      "entity": "¿Qué está importando?",
+      "file": "Hoja de cálculo",
+      "fileHint": "CSV o Excel (.xlsx), hasta 20 MB y 50.000 filas. Solo se lee la primera hoja, y su primera fila debe tener los nombres de las columnas.",
+      "upload": "Leer el archivo",
+      "analysing": "Leyendo el archivo…",
+      "mappingTitle": "Asocie las columnas",
+      "mappingHint": "Cada columna del archivo va a un campo. Las columnas que queden en «Ignorar» no se importan.",
+      "suggestion": "Las asociaciones de abajo se han sugerido a partir de los nombres de las columnas. Revíselas antes de seguir.",
+      "fileColumn": "Columna en el archivo",
+      "sample": "Valores de ejemplo",
+      "target": "Campo",
+      "ignore": "Ignorar",
+      "required": "obligatorio",
+      "missingRequired": "Falta asociar: {fields}",
+      "defaultsTitle": "Valores para todas las filas",
+      "defaultHint": "¿No está en el archivo? Elija un valor para todas las filas.",
+      "dateOrder": "Las fechas del archivo están escritas como",
+      "dateOrders": {
+        "dmy": "día/mes/año (31/12/2026)",
+        "mdy": "mes/día/año (12/31/2026)",
+        "ymd": "año/mes/día (2026/12/31)"
+      },
+      "decimal": "Separador decimal",
+      "decimals": {
+        "comma": "coma (1.234,56)",
+        "dot": "punto (1,234.56)"
+      },
+      "check": "Comprobar el archivo",
+      "checking": "Comprobando {done} de {total} filas…",
+      "checkedTitle": "Resultado de la comprobación",
+      "readyRows": "{count} fila lista para importar | {count} filas listas para importar",
+      "errorRows": "{count} fila con problemas se omitirá | {count} filas con problemas se omitirán",
+      "nothingWritten": "Todavía no se ha escrito nada.",
+      "line": "Fila {line}",
+      "moreErrors": "Se muestran los primeros {shown} problemas.",
+      "fixHint": "Corríjalos en la hoja de cálculo y empiece una nueva importación, o siga con las filas que están listas.",
+      "backToMapping": "Cambiar las asociaciones",
+      "importRows": "Importar {count} fila | Importar {count} filas",
+      "importing": "Importando {done} de {total} filas…",
+      "completedTitle": "Importación terminada",
+      "created": "{count} registro creado | {count} registros creados",
+      "skipped": "{count} fila omitida | {count} filas omitidas",
+      "undo": "Deshacer esta importación",
+      "undoTitle": "¿Deshacer esta importación?",
+      "undoBody": "Los registros que creó esta importación se eliminan, salvo que alguien los haya cambiado o usado desde entonces: esos se conservan, y se cuentan como conservados.",
+      "undoUsersNote": "Los usuarios eliminados se borran definitivamente, para que los mismos correos se puedan volver a importar.",
+      "undoConfirm": "Deshacer",
+      "undoing": "Deshaciendo…",
+      "undoneTitle": "Importación deshecha",
+      "undoSummary": "{removed} eliminados · {kept} conservados porque se cambiaron · {gone} ya no existían",
+      "failedTitle": "La importación se detuvo",
+      "expiredTitle": "Esta importación caducó antes de terminarse.",
+      "startOver": "Nueva importación",
+      "historyTitle": "Historial de importaciones",
+      "historyEmpty": "Todavía no hay importaciones.",
+      "viaSupport": "sesión de soporte",
+      "open": "Abrir",
+      "cols": {
+        "when": "Cuándo",
+        "file": "Archivo",
+        "entity": "Registros",
+        "by": "Por",
+        "state": "Estado",
+        "result": "Resultado",
+        "actions": ""
+      },
+      "resultCreated": "{count} creados",
+      "resultChecked": "{valid} listas · {errors} con problemas"
+    },
+    "export": {
+      "newTitle": "Nueva exportación",
+      "entity": "¿Qué está exportando?",
+      "columns": "Columnas",
+      "selectAll": "Todas",
+      "selectNone": "Ninguna",
+      "filters": "Filtros",
+      "search": "El nombre o el correo contiene",
+      "verified": "Correo verificado",
+      "any": "Cualquiera",
+      "yes": "Sí",
+      "no": "No",
+      "from": "Desde",
+      "to": "Hasta",
+      "type": "Tipo",
+      "status": "Estado",
+      "onlyMine": "Solo las citas asignadas a mí",
+      "format": "Formato",
+      "formats": {
+        "xlsx": "Excel (.xlsx)",
+        "csv": "CSV"
+      },
+      "password": "Contraseña del archivo",
+      "passwordConfirm": "Escriba la contraseña otra vez",
+      "passwordHint": "Al menos 8 caracteres. No se guarda en ningún sitio: si se pierde, exporte de nuevo.",
+      "passwordMismatch": "Las contraseñas no coinciden.",
+      "zipHint": "El archivo es un .zip con cifrado AES-256. Ábralo con 7-Zip, PeaZip o WinRAR en Windows, o Keka en macOS. El Explorador de Windows y la Utilidad de Archivo de macOS no pueden abrirlo.",
+      "auditNote": "Cada exportación y cada descarga quedan registradas en el registro de auditoría.",
+      "submit": "Crear exportación",
+      "started": "Exportación iniciada. Aparece abajo cuando esté lista.",
+      "listTitle": "Mis exportaciones",
+      "listEmpty": "No tiene exportaciones.",
+      "rows": "{count} fila | {count} filas",
+      "withheld": "{count} fila omitida porque no puede leerla | {count} filas omitidas porque no puede leerlas",
+      "building": "Generando {done} de {total}…",
+      "expires": "Disponible hasta {date}",
+      "download": "Descargar",
+      "downloads": "Descargada {count} vez | Descargada {count} veces"
+    }
   }
 }

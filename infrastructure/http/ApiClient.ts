@@ -34,6 +34,17 @@ export class ApiError extends Error {
   }
 }
 
+/** The file name in a Content-Disposition header, RFC 5987 form first. */
+function filenameFrom(header: string | null): string | null {
+  if (!header) return null;
+  const encoded = /filename\*=UTF-8''([^;]+)/i.exec(header);
+  if (encoded) {
+    try { return decodeURIComponent(encoded[1]); } catch { /* fall through */ }
+  }
+  const plain = /filename="?([^";]+)"?/i.exec(header);
+  return plain ? plain[1] : null;
+}
+
 export class ApiClient implements IHttpClient {
   private baseURL: string;
   private defaultHeaders: Record<string, string>;
@@ -155,6 +166,10 @@ export class ApiClient implements IHttpClient {
         }
       }
 
+      if (config?.responseType === 'blob') {
+        return { blob: await response.blob(), filename: filenameFrom(response.headers.get('content-disposition')) } as T;
+      }
+
       if (isJson) {
         return await response.json();
       } else {
@@ -185,6 +200,15 @@ export class ApiClient implements IHttpClient {
    */
   async postForm<T>(url: string, formData: FormData, config?: RequestConfig): Promise<T> {
     return this.request<T>('POST', url, formData, config);
+  }
+
+  /**
+   * GET a file. Same path as every other request (token, tenant, 401 and
+   * suspended handling), but the body comes back as a Blob, with the name the
+   * server gave it.
+   */
+  async getBlob(url: string, config?: RequestConfig): Promise<{ blob: Blob; filename: string | null }> {
+    return this.request<{ blob: Blob; filename: string | null }>('GET', url, undefined, { ...config, responseType: 'blob' });
   }
 
   async put<T>(url: string, data?: any, config?: RequestConfig): Promise<T> {
