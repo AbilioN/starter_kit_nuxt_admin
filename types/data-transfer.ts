@@ -3,7 +3,7 @@
  * DescribeImportUseCase and DataExportController::present().
  */
 
-export type TransferHost = 'users' | 'appointments';
+export type TransferHost = 'users' | 'appointments' | 'contacts';
 
 export type ImportState =
   | 'analysing'

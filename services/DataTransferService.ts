@@ -20,6 +20,7 @@ import type {
 export const TRANSFER_HOSTS: readonly { key: TransferHost; create: string; remove: string; read: string }[] = [
   { key: 'users', create: 'user-create', remove: 'user-delete', read: 'user-read' },
   { key: 'appointments', create: 'appointment-create', remove: 'appointment-delete', read: 'appointment-read' },
+  { key: 'contacts', create: 'contact-create', remove: 'contact-delete', read: 'contact-read' },
 ];
 
 export class DataTransferService {

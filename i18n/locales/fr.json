@@ -20,7 +20,10 @@
     "settingsAssistant": "AI assistant",
     "settingsLanguages": "Languages",
     "settingsAgendaVocabulary": "Agenda vocabulary",
-    "dataTransfer": "Importer et exporter"
+    "dataTransfer": "Importer et exporter",
+    "contacts": "Contacts",
+    "deals": "Affaires",
+    "settingsPipelines": "Pipelines"
   },
   "profileMenu": {
     "myProfile": "Mon Profil",
@@ -546,7 +549,9 @@
       "unsupportedType": "This panel cannot draw a field of type \"{type}\" yet.",
       "hosts": {
         "appointments": "Appointments",
-        "users": "Users"
+        "users": "Users",
+        "contacts": "Contacts",
+        "deals": "Affaires"
       },
       "types": {
         "text": "Texte",
@@ -666,7 +671,10 @@
       "appointment": "Agenda",
       "route": "Itinéraires",
       "filter-preset": "Filtres enregistrés",
-      "data": "Données"
+      "data": "Données",
+      "contact": "Contacts",
+      "deal": "Affaires",
+      "pipeline": "Pipelines"
     },
     "items": {
       "admin-create": {
@@ -804,7 +812,18 @@
       "data-export": {
         "name": "Exporter des données",
         "description": "Permet d'exporter des enregistrements dans un fichier protégé par mot de passe"
-      }
+      },
+      "contact-create": "Créer des contacts",
+      "contact-read": "Voir ses propres contacts",
+      "contact-update": "Modifier les contacts et noter l'activité",
+      "contact-delete": "Supprimer des contacts",
+      "contact-read-all": "Voir tous les contacts",
+      "deal-create": "Créer des affaires",
+      "deal-read": "Voir ses propres affaires",
+      "deal-update": "Modifier et déplacer les affaires",
+      "deal-delete": "Supprimer des affaires",
+      "deal-read-all": "Voir toutes les affaires",
+      "pipeline-manage": "Gérer les pipelines et les étapes"
     }
   },
   "agenda": {
@@ -1006,7 +1025,8 @@
     },
     "hosts": {
       "users": "Utilisateurs",
-      "appointments": "Rendez-vous"
+      "appointments": "Rendez-vous",
+      "contacts": "Contacts"
     },
     "states": {
       "analysing": "Lecture",
@@ -1092,7 +1112,8 @@
         "actions": ""
       },
       "resultCreated": "{count} créés",
-      "resultChecked": "{valid} prêtes · {errors} avec des problèmes"
+      "resultChecked": "{valid} prêtes · {errors} avec des problèmes",
+      "undoContactsNote": "Les contacts modifiés, liés à une affaire ou avec une activité notée depuis l'import sont conservés."
     },
     "export": {
       "newTitle": "Nouvelle exportation",
@@ -1131,7 +1152,166 @@
       "building": "Génération de {done} sur {total}…",
       "expires": "Disponible jusqu'au {date}",
       "download": "Télécharger",
-      "downloads": "Téléchargée {count} fois | Téléchargée {count} fois"
+      "downloads": "Téléchargée {count} fois | Téléchargée {count} fois",
+      "searchContacts": "Le nom, l'e-mail ou l'organisation contient",
+      "onlyMyContacts": "Seulement les contacts qui me sont attribués"
+    }
+  },
+  "crm": {
+    "common": {
+      "nobody": "Personne",
+      "notSet": "Non défini",
+      "assignedTo": "Responsable",
+      "everyone": "Tout le monde",
+      "mine": "Les miens",
+      "unassigned": "Sans responsable",
+      "any": "Tous",
+      "all": "Tous",
+      "private": "Privé",
+      "created": "Créé",
+      "range": "{from}–{to} sur {total}",
+      "saved": "Enregistré",
+      "someFieldsIgnored": "{count} champ n'a pas été enregistré : vous ne pouvez pas le modifier. | {count} champs n'ont pas été enregistrés : vous ne pouvez pas les modifier."
+    },
+    "contacts": {
+      "title": "Contacts",
+      "subtitle": "Toutes les personnes avec qui votre entreprise est en relation, avant et après qu'elles deviennent clientes.",
+      "new": "Nouveau contact",
+      "edit": "Modifier le contact",
+      "search": "Nom, e-mail, téléphone ou organisation",
+      "source": "Origine",
+      "sources": {
+        "manual": "Ajouté à la main",
+        "import": "Importé",
+        "platform": "Plateforme",
+        "api": "Intégration"
+      },
+      "client": "Client",
+      "clients": "Clients",
+      "notClients": "Non clients",
+      "clientChip": "Client",
+      "platformChip": "Compte plateforme",
+      "reach": "E-mail / téléphone",
+      "openDeals": "Affaires en cours",
+      "lastActivity": "Dernière activité",
+      "empty": "Aucun contact ne correspond.",
+      "fields": {
+        "name": "Nom",
+        "email": "E-mail",
+        "phone": "Téléphone",
+        "organization": "Organisation",
+        "locale": "Langue"
+      },
+      "consent": "La personne a accepté d'être contactée",
+      "consentHint": "Enregistré à la date du jour. Nécessaire avant tout envoi marketing.",
+      "consentLabel": "Consentement",
+      "consentGiven": "Donné le {date}",
+      "noConsent": "Non enregistré",
+      "details": "Détails",
+      "appointments": "Rendez-vous",
+      "notYours": "Ce contact est attribué à quelqu'un d'autre.",
+      "deleted": "Contact supprimé.",
+      "deleteTitle": "Supprimer ce contact ?",
+      "deleteBody": "Un contact qui a des affaires, ou qui est client, ne peut pas être supprimé. Son activité reste dans le journal d'audit."
+    },
+    "deals": {
+      "title": "Affaires",
+      "subtitle": "Toutes les opportunités, étape par étape.",
+      "new": "Nouvelle affaire",
+      "edit": "Modifier l'affaire",
+      "search": "Titre ou contact",
+      "created": "Affaire créée.",
+      "fields": {
+        "contact": "Contact",
+        "title": "Titre",
+        "pipeline": "Pipeline",
+        "stage": "Étape",
+        "value": "Montant",
+        "currency": "Devise"
+      },
+      "searchContact": "Tapez au moins deux lettres d'un nom",
+      "firstStage": "Première étape",
+      "outcome": "Résultat",
+      "outcomes": {
+        "open": "En cours",
+        "won": "Gagnée",
+        "lost": "Perdue"
+      },
+      "days": "{n} jour | {n} jours",
+      "daysInStage": "Jours à cette étape",
+      "inStage": "À l'étape",
+      "more": "{n} de plus à cette étape — ouvrez la liste pour les voir",
+      "empty": "Aucune affaire ne correspond.",
+      "none": "Pas encore d'affaires.",
+      "lostTitle": "Pourquoi a-t-elle été perdue ?",
+      "lostReason": "Raison (facultatif)",
+      "markLost": "Marquer comme perdue",
+      "moved": "Déplacée vers {stage}.",
+      "wonOn": "Gagnée le {date}",
+      "lostOn": "Perdue le {date}",
+      "details": "Détails",
+      "history": "Historique des étapes",
+      "notYours": "Cette affaire est attribuée à quelqu'un d'autre.",
+      "deleted": "Affaire supprimée.",
+      "deleteTitle": "Supprimer cette affaire ?",
+      "deleteBody": "Elle quitte le tableau et les listes. Le journal d'audit en garde une trace."
+    },
+    "activities": {
+      "title": "Activité",
+      "kinds": {
+        "call": "Appel",
+        "email": "E-mail",
+        "meeting": "Réunion",
+        "note": "Note",
+        "message": "Message"
+      },
+      "in": "Entrant",
+      "out": "Sortant",
+      "direction": "Sens",
+      "when": "Quand",
+      "duration": "Minutes",
+      "subject": "Objet",
+      "body": "Ce qui a été dit",
+      "outcome": "Résultat",
+      "outcomeHint": "p. ex. Veut une visite en janvier",
+      "log": "Noter",
+      "empty": "Rien de noté pour l'instant.",
+      "minutes": "{n} min",
+      "fromCustomer": "du client",
+      "deleteTitle": "Supprimer cette entrée ?",
+      "deleteBody": "Elle disparaît de l'historique. Le journal d'audit en garde une trace."
+    },
+    "pipelines": {
+      "title": "Pipelines",
+      "subtitle": "Les étapes que traverse une affaire. Plusieurs pipelines peuvent coexister, par exemple mariages et événements d'entreprise.",
+      "new": "Nouveau pipeline",
+      "rename": "Renommer",
+      "name": "Nom",
+      "default": "Par défaut",
+      "retired": "Masqué",
+      "stageCount": "{n} étapes",
+      "makeDefault": "Définir par défaut",
+      "retire": "Masquer",
+      "reactivate": "Afficher à nouveau",
+      "newStage": "Ajouter une étape",
+      "editStage": "Modifier l'étape",
+      "stageName": "Nom de l'étape",
+      "color": "Couleur",
+      "grantsPortal": "Ouvre le portail client",
+      "grantsPortalHint": "Atteindre cette étape fera du contact un client avec un portail. Pas encore actif.",
+      "outcomeHint": "Gagnée et perdue enregistrent quand l'affaire a été décidée.",
+      "outcomeHelp": "Les étapes et pipelines masqués gardent leur historique. Une étape qui contient encore des affaires demande d'abord où les déplacer.",
+      "dealCount": "aucune affaire | {n} affaire | {n} affaires",
+      "retireStageTitle": "Masquer « {name} » ?",
+      "retireStageMove": "{n} affaire se trouve à cette étape. Choisissez où elle va. | {n} affaires se trouvent à cette étape. Choisissez où elles vont.",
+      "moveTo": "Les déplacer vers",
+      "retireStageEmpty": "Aucune affaire à cette étape. Elle pourra être affichée à nouveau plus tard.",
+      "starter": {
+        "new": "Nouvelle",
+        "won": "Gagnée",
+        "lost": "Perdue"
+      },
+      "starterHint": "Il commence avec Nouvelle, Gagnée et Perdue. Renommez-les et ajoutez les étapes intermédiaires."
     }
   }
 }

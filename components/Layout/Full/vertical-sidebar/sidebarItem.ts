@@ -59,6 +59,18 @@ const sidebarItem: menu[] = [
     permission: "audit-read",
   },
   {
+    title: "nav.contacts",
+    icon: "user-id-linear",
+    to: "/contacts",
+    permission: "contact-read",
+  },
+  {
+    title: "nav.deals",
+    icon: "hand-money-linear",
+    to: "/deals",
+    permission: "deal-read",
+  },
+  {
     title: "nav.agenda",
     icon: "calendar-linear",
     to: "/agenda",
@@ -130,6 +142,11 @@ const sidebarItem: menu[] = [
         title: "nav.settingsAgendaVocabulary",
         to: "/settings/agenda-vocabulary",
         permission: "appointment-read",
+      },
+      {
+        title: "nav.settingsPipelines",
+        to: "/settings/pipelines",
+        permission: ["deal-read", "pipeline-manage"],
       },
     ],
   },

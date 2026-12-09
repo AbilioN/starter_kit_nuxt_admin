@@ -20,7 +20,10 @@
     "settingsAssistant": "Assistente de IA",
     "settingsLanguages": "Idiomas",
     "settingsAgendaVocabulary": "Vocabulário da agenda",
-    "dataTransfer": "Importar e exportar"
+    "dataTransfer": "Importar e exportar",
+    "contacts": "Contactos",
+    "deals": "Negócios",
+    "settingsPipelines": "Funis"
   },
   "profileMenu": {
     "myProfile": "Meu Perfil",
@@ -546,7 +549,9 @@
       "unsupportedType": "Este painel ainda não sabe desenhar um campo do tipo \"{type}\".",
       "hosts": {
         "appointments": "Compromissos",
-        "users": "Utilizadores"
+        "users": "Utilizadores",
+        "contacts": "Contactos",
+        "deals": "Negócios"
       },
       "types": {
         "text": "Texto",
@@ -666,7 +671,10 @@
       "appointment": "Agenda",
       "route": "Rotas",
       "filter-preset": "Filtros salvos",
-      "data": "Dados"
+      "data": "Dados",
+      "contact": "Contactos",
+      "deal": "Negócios",
+      "pipeline": "Funis"
     },
     "items": {
       "admin-create": {
@@ -804,7 +812,18 @@
       "data-export": {
         "name": "Exportar dados",
         "description": "Permite exportar registros para um arquivo protegido por senha"
-      }
+      },
+      "contact-create": "Criar contactos",
+      "contact-read": "Ver os próprios contactos",
+      "contact-update": "Editar contactos e registar atividade",
+      "contact-delete": "Eliminar contactos",
+      "contact-read-all": "Ver todos os contactos",
+      "deal-create": "Criar negócios",
+      "deal-read": "Ver os próprios negócios",
+      "deal-update": "Editar e mover negócios",
+      "deal-delete": "Eliminar negócios",
+      "deal-read-all": "Ver todos os negócios",
+      "pipeline-manage": "Gerir funis e etapas"
     }
   },
   "agenda": {
@@ -1006,7 +1025,8 @@
     },
     "hosts": {
       "users": "Usuários",
-      "appointments": "Agendamentos"
+      "appointments": "Agendamentos",
+      "contacts": "Contactos"
     },
     "states": {
       "analysing": "Lendo",
@@ -1092,7 +1112,8 @@
         "actions": ""
       },
       "resultCreated": "{count} criados",
-      "resultChecked": "{valid} prontas · {errors} com problemas"
+      "resultChecked": "{valid} prontas · {errors} com problemas",
+      "undoContactsNote": "Contactos editados, com um negócio ou com atividade registada desde a importação são mantidos."
     },
     "export": {
       "newTitle": "Nova exportação",
@@ -1131,7 +1152,166 @@
       "building": "Gerando {done} de {total}…",
       "expires": "Disponível até {date}",
       "download": "Baixar",
-      "downloads": "Baixada {count} vez | Baixada {count} vezes"
+      "downloads": "Baixada {count} vez | Baixada {count} vezes",
+      "searchContacts": "Nome, e-mail ou organização contém",
+      "onlyMyContacts": "Só contactos atribuídos a mim"
+    }
+  },
+  "crm": {
+    "common": {
+      "nobody": "Ninguém",
+      "notSet": "Não definido",
+      "assignedTo": "Responsável",
+      "everyone": "Todos",
+      "mine": "Meus",
+      "unassigned": "Sem responsável",
+      "any": "Qualquer",
+      "all": "Todos",
+      "private": "Privado",
+      "created": "Criado",
+      "range": "{from}–{to} de {total}",
+      "saved": "Guardado",
+      "someFieldsIgnored": "{count} campo não foi guardado: não o pode alterar. | {count} campos não foram guardados: não os pode alterar."
+    },
+    "contacts": {
+      "title": "Contactos",
+      "subtitle": "Todas as pessoas com quem o seu negócio tem uma relação — antes e depois de se tornarem clientes.",
+      "new": "Novo contacto",
+      "edit": "Editar contacto",
+      "search": "Nome, e-mail, telefone ou organização",
+      "source": "Origem",
+      "sources": {
+        "manual": "Adicionado à mão",
+        "import": "Importado",
+        "platform": "Plataforma",
+        "api": "Integração"
+      },
+      "client": "Cliente",
+      "clients": "Clientes",
+      "notClients": "Não clientes",
+      "clientChip": "Cliente",
+      "platformChip": "Conta na plataforma",
+      "reach": "E-mail / telefone",
+      "openDeals": "Negócios abertos",
+      "lastActivity": "Última atividade",
+      "empty": "Nenhum contacto corresponde.",
+      "fields": {
+        "name": "Nome",
+        "email": "E-mail",
+        "phone": "Telefone",
+        "organization": "Organização",
+        "locale": "Idioma"
+      },
+      "consent": "A pessoa aceitou ser contactada",
+      "consentHint": "Registado com a data de hoje. Necessário antes de lhe enviar marketing.",
+      "consentLabel": "Consentimento",
+      "consentGiven": "Dado em {date}",
+      "noConsent": "Não registado",
+      "details": "Detalhes",
+      "appointments": "Agendamentos",
+      "notYours": "Este contacto está atribuído a outra pessoa.",
+      "deleted": "Contacto eliminado.",
+      "deleteTitle": "Eliminar este contacto?",
+      "deleteBody": "Um contacto com negócios, ou que seja cliente, não pode ser eliminado. A sua atividade fica no registo de auditoria."
+    },
+    "deals": {
+      "title": "Negócios",
+      "subtitle": "Todas as oportunidades, etapa a etapa.",
+      "new": "Novo negócio",
+      "edit": "Editar negócio",
+      "search": "Título ou contacto",
+      "created": "Negócio criado.",
+      "fields": {
+        "contact": "Contacto",
+        "title": "Título",
+        "pipeline": "Funil",
+        "stage": "Etapa",
+        "value": "Valor",
+        "currency": "Moeda"
+      },
+      "searchContact": "Escreva pelo menos duas letras de um nome",
+      "firstStage": "Primeira etapa",
+      "outcome": "Resultado",
+      "outcomes": {
+        "open": "Em aberto",
+        "won": "Ganho",
+        "lost": "Perdido"
+      },
+      "days": "{n} dia | {n} dias",
+      "daysInStage": "Dias nesta etapa",
+      "inStage": "Na etapa",
+      "more": "Mais {n} nesta etapa — abra a lista para os ver",
+      "empty": "Nenhum negócio corresponde.",
+      "none": "Ainda sem negócios.",
+      "lostTitle": "Porque foi perdido?",
+      "lostReason": "Motivo (opcional)",
+      "markLost": "Marcar como perdido",
+      "moved": "Movido para {stage}.",
+      "wonOn": "Ganho em {date}",
+      "lostOn": "Perdido em {date}",
+      "details": "Detalhes",
+      "history": "Histórico de etapas",
+      "notYours": "Este negócio está atribuído a outra pessoa.",
+      "deleted": "Negócio eliminado.",
+      "deleteTitle": "Eliminar este negócio?",
+      "deleteBody": "Sai do quadro e das listas. O registo de auditoria guarda um registo."
+    },
+    "activities": {
+      "title": "Atividade",
+      "kinds": {
+        "call": "Chamada",
+        "email": "E-mail",
+        "meeting": "Reunião",
+        "note": "Nota",
+        "message": "Mensagem"
+      },
+      "in": "Recebida",
+      "out": "Feita",
+      "direction": "Sentido",
+      "when": "Quando",
+      "duration": "Minutos",
+      "subject": "Assunto",
+      "body": "O que foi dito",
+      "outcome": "Resultado",
+      "outcomeHint": "p. ex. Quer uma visita em janeiro",
+      "log": "Registar",
+      "empty": "Ainda nada registado.",
+      "minutes": "{n} min",
+      "fromCustomer": "do cliente",
+      "deleteTitle": "Eliminar esta entrada?",
+      "deleteBody": "Desaparece do histórico. O registo de auditoria guarda um registo."
+    },
+    "pipelines": {
+      "title": "Funis",
+      "subtitle": "As etapas por que passa um negócio. Vários funis podem coexistir — por exemplo casamentos e eventos corporativos.",
+      "new": "Novo funil",
+      "rename": "Mudar o nome",
+      "name": "Nome",
+      "default": "Padrão",
+      "retired": "Oculto",
+      "stageCount": "{n} etapas",
+      "makeDefault": "Tornar padrão",
+      "retire": "Ocultar",
+      "reactivate": "Mostrar de novo",
+      "newStage": "Adicionar etapa",
+      "editStage": "Editar etapa",
+      "stageName": "Nome da etapa",
+      "color": "Cor",
+      "grantsPortal": "Abre o portal do cliente",
+      "grantsPortalHint": "Chegar a esta etapa tornará o contacto um cliente com portal. Ainda não está ativo.",
+      "outcomeHint": "Ganho e perdido registam quando o negócio foi decidido.",
+      "outcomeHelp": "Etapas e funis ocultos mantêm o seu histórico. Uma etapa que ainda tem negócios pergunta primeiro para onde os mover.",
+      "dealCount": "sem negócios | {n} negócio | {n} negócios",
+      "retireStageTitle": "Ocultar \"{name}\"?",
+      "retireStageMove": "Há {n} negócio nesta etapa. Escolha para onde vai. | Há {n} negócios nesta etapa. Escolha para onde vão.",
+      "moveTo": "Mover para",
+      "retireStageEmpty": "Não há negócios nesta etapa. Pode voltar a mostrá-la mais tarde.",
+      "starter": {
+        "new": "Novo",
+        "won": "Ganho",
+        "lost": "Perdido"
+      },
+      "starterHint": "Começa com Novo, Ganho e Perdido. Mude-lhes o nome e acrescente as etapas intermédias."
     }
   }
 }

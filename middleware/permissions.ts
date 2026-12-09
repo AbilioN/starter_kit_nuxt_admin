@@ -32,6 +32,9 @@ export default defineNuxtRouteMiddleware((to) => {
     '/chat/manage': ['chat-manage'],
     '/roles/assign': ['role-assign'],
     '/data': ['data-import', 'data-export'],
+    '/contacts': ['contact-read'],
+    '/deals': ['deal-read'],
+    '/settings/pipelines': ['deal-read', 'pipeline-manage'],
   }
 
   const requiredPermissions = routePermissions[to.path]

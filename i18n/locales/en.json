@@ -20,7 +20,10 @@
     "settingsAssistant": "AI assistant",
     "settingsLanguages": "Languages",
     "settingsAgendaVocabulary": "Agenda vocabulary",
-    "dataTransfer": "Import & export"
+    "dataTransfer": "Import & export",
+    "contacts": "Contacts",
+    "deals": "Deals",
+    "settingsPipelines": "Pipelines"
   },
   "profileMenu": {
     "myProfile": "My Profile",
@@ -546,7 +549,9 @@
       "unsupportedType": "This panel cannot draw a field of type \"{type}\" yet.",
       "hosts": {
         "appointments": "Appointments",
-        "users": "Users"
+        "users": "Users",
+        "contacts": "Contacts",
+        "deals": "Deals"
       },
       "types": {
         "text": "Text",
@@ -666,7 +671,10 @@
       "appointment": "Agenda",
       "route": "Routes",
       "filter-preset": "Saved filters",
-      "data": "Data"
+      "data": "Data",
+      "contact": "Contacts",
+      "deal": "Deals",
+      "pipeline": "Pipelines"
     },
     "items": {
       "admin-create": {
@@ -804,7 +812,18 @@
       "data-export": {
         "name": "Export Data",
         "description": "Allows exporting records to a password-protected file"
-      }
+      },
+      "contact-create": "Create contacts",
+      "contact-read": "View own contacts",
+      "contact-update": "Edit contacts and log activity",
+      "contact-delete": "Delete contacts",
+      "contact-read-all": "View every contact",
+      "deal-create": "Create deals",
+      "deal-read": "View own deals",
+      "deal-update": "Edit and move deals",
+      "deal-delete": "Delete deals",
+      "deal-read-all": "View every deal",
+      "pipeline-manage": "Manage pipelines and stages"
     }
   },
   "agenda": {
@@ -1006,7 +1025,8 @@
     },
     "hosts": {
       "users": "Users",
-      "appointments": "Appointments"
+      "appointments": "Appointments",
+      "contacts": "Contacts"
     },
     "states": {
       "analysing": "Reading",
@@ -1092,7 +1112,8 @@
         "actions": ""
       },
       "resultCreated": "{count} created",
-      "resultChecked": "{valid} ready · {errors} with problems"
+      "resultChecked": "{valid} ready · {errors} with problems",
+      "undoContactsNote": "Contacts edited, given a deal or with activity logged since the import are kept."
     },
     "export": {
       "newTitle": "New export",
@@ -1131,7 +1152,166 @@
       "building": "Building {done} of {total}…",
       "expires": "Available until {date}",
       "download": "Download",
-      "downloads": "Downloaded {count} time | Downloaded {count} times"
+      "downloads": "Downloaded {count} time | Downloaded {count} times",
+      "searchContacts": "Name, e-mail or organisation contains",
+      "onlyMyContacts": "Only contacts assigned to me"
+    }
+  },
+  "crm": {
+    "common": {
+      "nobody": "Nobody",
+      "notSet": "Not set",
+      "assignedTo": "Responsible",
+      "everyone": "Everyone",
+      "mine": "Mine",
+      "unassigned": "Unassigned",
+      "any": "Any",
+      "all": "All",
+      "private": "Private",
+      "created": "Created",
+      "range": "{from}–{to} of {total}",
+      "saved": "Saved",
+      "someFieldsIgnored": "{count} field was not saved: you cannot change it. | {count} fields were not saved: you cannot change them."
+    },
+    "contacts": {
+      "title": "Contacts",
+      "subtitle": "Everyone your business has a relationship with — before and after they become clients.",
+      "new": "New contact",
+      "edit": "Edit contact",
+      "search": "Name, e-mail, phone or organisation",
+      "source": "Source",
+      "sources": {
+        "manual": "Added by hand",
+        "import": "Imported",
+        "platform": "Platform",
+        "api": "Integration"
+      },
+      "client": "Client",
+      "clients": "Clients",
+      "notClients": "Not clients",
+      "clientChip": "Client",
+      "platformChip": "Platform account",
+      "reach": "E-mail / phone",
+      "openDeals": "Open deals",
+      "lastActivity": "Last activity",
+      "empty": "No contacts match.",
+      "fields": {
+        "name": "Name",
+        "email": "E-mail",
+        "phone": "Phone",
+        "organization": "Organisation",
+        "locale": "Language"
+      },
+      "consent": "The person agreed to be contacted",
+      "consentHint": "Recorded with today's date. Needed before marketing to them.",
+      "consentLabel": "Consent",
+      "consentGiven": "Given on {date}",
+      "noConsent": "Not recorded",
+      "details": "Details",
+      "appointments": "Appointments",
+      "notYours": "This contact is assigned to someone else.",
+      "deleted": "Contact deleted.",
+      "deleteTitle": "Delete this contact?",
+      "deleteBody": "A contact with deals, or who is a client, cannot be deleted. Their activity stays in the audit log."
+    },
+    "deals": {
+      "title": "Deals",
+      "subtitle": "Every opportunity, stage by stage.",
+      "new": "New deal",
+      "edit": "Edit deal",
+      "search": "Title or contact",
+      "created": "Deal created.",
+      "fields": {
+        "contact": "Contact",
+        "title": "Title",
+        "pipeline": "Pipeline",
+        "stage": "Stage",
+        "value": "Value",
+        "currency": "Currency"
+      },
+      "searchContact": "Type at least two letters of a name",
+      "firstStage": "First stage",
+      "outcome": "Outcome",
+      "outcomes": {
+        "open": "Open",
+        "won": "Won",
+        "lost": "Lost"
+      },
+      "days": "{n} day | {n} days",
+      "daysInStage": "Days in this stage",
+      "inStage": "In stage",
+      "more": "{n} more in this stage — open the list to see them",
+      "empty": "No deals match.",
+      "none": "No deals yet.",
+      "lostTitle": "Why was it lost?",
+      "lostReason": "Reason (optional)",
+      "markLost": "Mark as lost",
+      "moved": "Moved to {stage}.",
+      "wonOn": "Won on {date}",
+      "lostOn": "Lost on {date}",
+      "details": "Details",
+      "history": "Stage history",
+      "notYours": "This deal is assigned to someone else.",
+      "deleted": "Deal deleted.",
+      "deleteTitle": "Delete this deal?",
+      "deleteBody": "It leaves the board and the lists. The audit log keeps a record."
+    },
+    "activities": {
+      "title": "Activity",
+      "kinds": {
+        "call": "Call",
+        "email": "E-mail",
+        "meeting": "Meeting",
+        "note": "Note",
+        "message": "Message"
+      },
+      "in": "Incoming",
+      "out": "Outgoing",
+      "direction": "Direction",
+      "when": "When",
+      "duration": "Minutes",
+      "subject": "Subject",
+      "body": "What was said",
+      "outcome": "Outcome",
+      "outcomeHint": "e.g. Wants a visit in January",
+      "log": "Log",
+      "empty": "Nothing logged yet.",
+      "minutes": "{n} min",
+      "fromCustomer": "from the customer",
+      "deleteTitle": "Delete this entry?",
+      "deleteBody": "It disappears from the timeline. The audit log keeps a record."
+    },
+    "pipelines": {
+      "title": "Pipelines",
+      "subtitle": "The stages a deal moves through. Several pipelines can run side by side — for example weddings and corporate events.",
+      "new": "New pipeline",
+      "rename": "Rename",
+      "name": "Name",
+      "default": "Default",
+      "retired": "Hidden",
+      "stageCount": "{n} stages",
+      "makeDefault": "Make default",
+      "retire": "Hide",
+      "reactivate": "Show again",
+      "newStage": "Add stage",
+      "editStage": "Edit stage",
+      "stageName": "Stage name",
+      "color": "Colour",
+      "grantsPortal": "Opens the client portal",
+      "grantsPortalHint": "Reaching this stage will make the contact a client with a portal. Not active yet.",
+      "outcomeHint": "Won and lost record when the deal was decided.",
+      "outcomeHelp": "Hidden stages and pipelines keep their history. A stage that still holds deals asks where to move them first.",
+      "dealCount": "no deals | {n} deal | {n} deals",
+      "retireStageTitle": "Hide \"{name}\"?",
+      "retireStageMove": "{n} deal is in this stage. Choose where it goes. | {n} deals are in this stage. Choose where they go.",
+      "moveTo": "Move them to",
+      "retireStageEmpty": "No deals are in this stage. It can be shown again later.",
+      "starter": {
+        "new": "New",
+        "won": "Won",
+        "lost": "Lost"
+      },
+      "starterHint": "It starts with New, Won and Lost. Rename them and add the stages in between."
     }
   }
 }

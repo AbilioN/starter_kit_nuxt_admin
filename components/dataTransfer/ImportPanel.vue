@@ -481,6 +481,7 @@ const startOver = () => {
           <p class="mb-2"><strong>{{ undoTarget.original_name }}</strong> · {{ t('dataTransfer.import.created', { count: undoTarget.created_count }, undoTarget.created_count) }}</p>
           <p class="mb-2">{{ t('dataTransfer.import.undoBody') }}</p>
           <p v-if="undoTarget.host === 'users'" class="text-medium-emphasis">{{ t('dataTransfer.import.undoUsersNote') }}</p>
+          <p v-else-if="undoTarget.host === 'contacts'" class="text-medium-emphasis">{{ t('dataTransfer.import.undoContactsNote') }}</p>
         </v-card-text>
         <v-card-actions>
           <v-spacer />

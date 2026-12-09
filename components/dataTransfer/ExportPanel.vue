@@ -44,15 +44,17 @@ watch(host, async key => {
   if (key === 'appointments') vocabulary.load().catch(() => { /* filters stay empty */ });
 });
 
-const filtersFor = (key: TransferHost): Record<string, unknown> => key === 'users'
-  ? { search: filters.search, verified: filters.verified }
-  : {
-      from: filters.from,
-      to: filters.to,
-      type_id: filters.type_id,
-      status_id: filters.status_id,
-      assigned_admin_ids: filters.onlyMine ? ['me'] : [],
-    };
+const filtersFor = (key: TransferHost): Record<string, unknown> => {
+  if (key === 'users') return { search: filters.search, verified: filters.verified };
+  if (key === 'contacts') return { search: filters.search, assigned_admin_ids: filters.onlyMine ? ['me'] : [] };
+  return {
+    from: filters.from,
+    to: filters.to,
+    type_id: filters.type_id,
+    status_id: filters.status_id,
+    assigned_admin_ids: filters.onlyMine ? ['me'] : [],
+  };
+};
 
 const passwordMismatch = computed(() => passwordConfirmation.value !== '' && password.value !== passwordConfirmation.value);
 const canSubmit = computed(() => !!host.value && selected.value.length > 0 && password.value.length >= 8 && password.value === passwordConfirmation.value);
@@ -161,6 +163,14 @@ const stateColor = (state: string) => ({ ready: 'success', failed: 'error', expi
               density="compact"
               hide-details
             />
+          </v-col>
+        </v-row>
+        <v-row v-else-if="host === 'contacts'">
+          <v-col cols="12" md="6">
+            <v-text-field v-model="filters.search" :label="t('dataTransfer.export.searchContacts')" variant="outlined" density="compact" hide-details clearable />
+          </v-col>
+          <v-col cols="12" md="6">
+            <v-switch v-model="filters.onlyMine" :label="t('dataTransfer.export.onlyMyContacts')" color="primary" density="compact" hide-details inset />
           </v-col>
         </v-row>
         <v-row v-else-if="host === 'appointments'">
