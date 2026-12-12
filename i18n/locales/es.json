@@ -1324,7 +1324,8 @@
         "menu": "Menú",
         "closesBefore": "El menú cierra",
         "daysBefore": "días antes del evento",
-        "hint": "Después del plazo, o cuando apruebe el menú, solo el equipo puede cambiarlo."
+        "hint": "Después del plazo, o cuando apruebe el menú, solo el equipo puede cambiarlo.",
+        "payments": "Pagos"
       }
     },
     "portal": {
@@ -1595,7 +1596,8 @@
       "plan": "Plano",
       "seating": "Asientos",
       "boxOffice": "Taquilla",
-      "menu": "Menú"
+      "menu": "Menú",
+      "payments": "Pagos"
     },
     "fields": {
       "title": "Título",
@@ -1852,7 +1854,8 @@
       "supplementHint": "Por persona, además del precio del menú",
       "dietTags": "Dietas",
       "allergens": "Alérgenos",
-      "photo": "Foto"
+      "photo": "Foto",
+      "photos": "Fotos"
     },
     "list": {
       "title": "Menús",
@@ -1912,7 +1915,13 @@
         "choices": "\"Al menos\" debe ser 0 o más, \"como máximo\" 1 o más, y no menor que \"al menos\".",
         "notEnoughDishes": "El cliente debe elegir {n}: añada al menos esas opciones.",
         "dishName": "Ponga nombre a la opción."
-      }
+      },
+      "photosAfterSave": "Guarde el menú para añadir fotos a esta opción.",
+      "dishPhotosFull": "Una opción tiene como máximo {n} fotos.",
+      "dragPhotos": "Arrastre para reordenar",
+      "defaultLanguage": "El idioma predeterminado de la organización",
+      "languageMissing": "Falta algo en este idioma",
+      "languagesHint": "Cada idioma tiene sus propios nombres y descripciones. Un punto marca un idioma al que le falta algo escrito en otro."
     },
     "event": {
       "selection": "Selección",
@@ -1985,6 +1994,105 @@
       "sulphites": "Sulfitos",
       "lupin": "Altramuces",
       "molluscs": "Moluscos"
+    }
+  },
+  "payments": {
+    "simulatedBanner": "Los pagos en el portal del cliente son simulados: no se mueve dinero. Registre a mano una transferencia o efectivo.",
+    "moduleOff": "El cliente no ve estos cobros: los Pagos están desactivados en \"Portal del cliente\".",
+    "totals": {
+      "total": "Total",
+      "paid": "Pagado",
+      "outstanding": "Pendiente",
+      "overdue": "Vencido"
+    },
+    "add": "Añadir un cobro",
+    "plan": "Crear un plan de pagos",
+    "planExists": "Un plan solo se crea mientras el evento no tiene cobros (los cancelados no cuentan).",
+    "empty": "Aún no hay cobros. Añada uno, o cree un plan de pagos.",
+    "dragHint": "Arrastre para reordenar",
+    "states": {
+      "pending": "Pendiente",
+      "paid": "Pagado",
+      "cancelled": "Cancelado"
+    },
+    "overdue": "Vencido",
+    "due": "Vence el {date}",
+    "noDue": "Sin fecha de vencimiento",
+    "paidOn": "Pagado el {date}",
+    "via": {
+      "portal": "Simulado",
+      "manual": "Registrado a mano"
+    },
+    "reference": "Ref. {ref}",
+    "cancelledOn": "Cancelado el {date}",
+    "actions": {
+      "edit": "Editar",
+      "markPaid": "Marcar como pagado",
+      "markUnpaid": "Marcar como no pagado",
+      "cancel": "Cancelar",
+      "history": "Historial ({n})"
+    },
+    "history": {
+      "empty": "Sin intentos de pago.",
+      "simulated": "Simulado",
+      "succeeded": "Completado",
+      "declined": "Rechazado",
+      "byClient": "por el cliente",
+      "byAdmin": "por {name}",
+      "byStaff": "por el equipo"
+    },
+    "form": {
+      "addTitle": "Añadir un cobro",
+      "editTitle": "Editar el cobro",
+      "description": "Descripción",
+      "descriptionPlaceholder": "Señal, segundo plazo, saldo…",
+      "descriptionRequired": "Describa el cobro.",
+      "tooLong": "Como máximo {max} caracteres.",
+      "amount": "Importe",
+      "amountInvalid": "Un importe mayor que 0, con 2 decimales como máximo.",
+      "dueOn": "Fecha de vencimiento"
+    },
+    "paid": {
+      "title": "Marcar como pagado",
+      "body": "Para un pago recibido fuera del portal: una transferencia, efectivo…",
+      "reference": "Referencia (opcional)",
+      "paidOn": "Pagado el"
+    },
+    "unpaid": {
+      "title": "¿Marcar como no pagado?",
+      "body": "Vuelve a quedar pendiente. Su historial se conserva."
+    },
+    "cancelDialog": {
+      "title": "¿Cancelar este cobro?",
+      "body": "Deja de deberse y el cliente deja de verlo. Se conserva, nunca se borra."
+    },
+    "keep": "Conservarlo",
+    "planForm": {
+      "title": "Crear un plan de pagos",
+      "suggested": "Sugerido: {sum} (estimación del menú {menu} + extras {extras}).",
+      "total": "Total",
+      "depositPercent": "Señal",
+      "instalments": "Plazos",
+      "depositDue": "Vencimiento de la señal",
+      "balanceDue": "Vencimiento del saldo",
+      "preview": "Los cobros que crea",
+      "previewHint": "El servidor escribe las descripciones en el idioma predeterminado de la organización.",
+      "incomplete": "Rellene el total y las dos fechas para ver los cobros.",
+      "datesOrder": "El saldo vence antes que la señal.",
+      "create": "Crear los cobros",
+      "lines": {
+        "deposit": "Señal",
+        "instalment": "Plazo {index} de {of}",
+        "balance": "Saldo"
+      }
+    },
+    "saved": {
+      "added": "Cobro añadido.",
+      "updated": "Cobro guardado.",
+      "paid": "Marcado como pagado.",
+      "unpaid": "Marcado como no pagado.",
+      "cancelled": "Cobro cancelado.",
+      "plan": "Plan de pagos creado."
     }
   }
 }

@@ -1,7 +1,8 @@
 <script setup lang="ts">
 import MenuCourseEditor from '~/components/menus/MenuCourseEditor.vue';
-import { MENU_LIMITS, type MenuDraft } from '~/types/menus';
-import { draftOf, draftProblems, emptyGroup, emptyMenu } from '~/utils/menus';
+import { MENU_LIMITS, type MenuDraft, type Translations } from '~/types/menus';
+import { draftOf, draftProblems, emptyGroup, emptyMenu, missingIn, textIn } from '~/utils/menus';
+import { PANEL_LANGUAGES } from '~/utils/languages';
 
 /**
  * One menu (root docs/30 §5.1): its name, description, photo, price per
@@ -9,10 +10,15 @@ import { draftOf, draftProblems, emptyGroup, emptyMenu } from '~/utils/menus';
  * `new` as the id starts an empty one. Saving sends the whole menu: a course
  * or dish removed here is retired on the server, never deleted, so an event
  * that chose it still reads.
+ *
+ * Its texts are per language (docs/31 §2): one tab per language the tenant
+ * runs, a dot on a tab that lacks something another language has. A
+ * language switched off keeps its text: its tab is hidden, and what was
+ * written in it goes back with every save.
  */
 definePageMeta({ middleware: ['auth', 'permissions'] });
 
-const { t } = useI18n();
+const { t, locale } = useI18n();
 const route = useRoute();
 const router = useRouter();
 const notification = useNotification();
@@ -32,6 +38,39 @@ const reset = (next: MenuDraft) => {
 
 // The form is reset from the server only when a menu is loaded or saved: a
 // photo upload answers with the menu too, and must not undo unsaved edits.
+
+/* ── languages (docs/31 §2) ──────────────────────────────────────────── */
+
+const tenantLocales = useTenantLocales();
+
+/** The tenant's languages; if they could not be read, the panel's own and whatever the menu is written in. */
+const languages = computed<string[]>(() => {
+  const enabled = tenantLocales.enabled.value;
+  if (enabled.length) return enabled;
+  const written = new Set<string>([locale.value]);
+  for (const map of [draft.names, ...draft.groups.map(g => g.names)]) Object.keys(map).forEach(l => written.add(l));
+  return [...written];
+});
+const language = ref<string>(locale.value);
+const showsLanguages = computed(() => languages.value.length > 1);
+const languageLabel = (code: string) => PANEL_LANGUAGES.find(l => l.code === code)?.label ?? code.toUpperCase();
+
+/** The admin's own language when the tenant runs it, else the tenant's default, else the first. */
+const pickLanguage = () => {
+  const list = languages.value;
+  if (list.includes(language.value)) return;
+  language.value = list.includes(locale.value) ? locale.value
+    : list.includes(tenantLocales.defaultLocale.value) ? tenantLocales.defaultLocale.value
+      : list[0] ?? locale.value;
+};
+watch(languages, pickLanguage);
+
+const textOf = (map: Translations) => map[language.value] ?? '';
+/** What another language says, as a placeholder while this one is empty. */
+const elsewhere = (map: Translations): string => {
+  if ((map[language.value] ?? '').trim()) return '';
+  return textIn(Object.fromEntries(Object.entries(map).filter(([l]) => l !== language.value)), tenantLocales.defaultLocale.value);
+};
 
 /* ── courses ─────────────────────────────────────────────────────────── */
 
@@ -61,7 +100,14 @@ const problems = computed(() => draftProblems(draft));
 const messages = computed<Record<string, string>>(() => {
   const out: Record<string, string> = {};
   for (const [key, list] of Object.entries(fieldErrors.value)) {
-    if (Array.isArray(list) && list[0]) out[key.replace(/_choices$/, '').replace(/\.(min|max)$/, '.choices')] = list[0];
+    if (!Array.isArray(list) || !list[0]) continue;
+    // `names`, `names.pt`, `groups.0.options.1.descriptions.en` → the field that shows it, in every tab.
+    const place = key
+      .replace(/(^|\.)names(\.[a-z_-]+)?$/i, '$1name')
+      .replace(/(^|\.)descriptions(\.[a-z_-]+)?$/i, '$1description')
+      .replace(/_choices$/, '')
+      .replace(/\.(min|max)$/, '.choices');
+    out[place] ??= list[0];
   }
   if (tried.value) {
     for (const [path, key, params] of problems.value) out[path] ??= t(key, params ?? {});
@@ -152,6 +198,10 @@ const start = async () => {
   }
 };
 
+onMounted(async () => {
+  await tenantLocales.load();
+  pickLanguage();
+});
 onMounted(start);
 watch(id, (next, previous) => {
   // After creating, the route moves to the new id: the menu is already loaded.
@@ -170,7 +220,7 @@ onBeforeUnmount(() => { if (pendingPreview.value) URL.revokeObjectURL(pendingPre
 
     <template v-else-if="isNew || menu">
       <div class="d-flex align-center flex-wrap ga-2 mb-4">
-        <h1 class="text-h4 font-weight-bold" data-testid="menu-heading">{{ isNew ? t('menus.editor.newTitle') : menu?.name }}</h1>
+        <h1 class="text-h4 font-weight-bold" data-testid="menu-heading">{{ isNew ? t('menus.editor.newTitle') : (menu?.name || textIn(menu?.names, language)) }}</h1>
         <v-chip v-if="menu && !menu.is_active" size="small" variant="tonal">{{ t('menus.list.retiredChip') }}</v-chip>
         <v-spacer />
         <v-btn v-if="canManage" color="primary" variant="flat" prepend-icon="mdi-content-save-outline" :loading="saving" data-testid="menu-save" @click="save">
@@ -183,23 +233,44 @@ onBeforeUnmount(() => { if (pendingPreview.value) URL.revokeObjectURL(pendingPre
         {{ t('menus.editor.fixFirst', { n: problems.length }, problems.length) }}
       </v-alert>
 
+      <!-- One tab per language the tenant runs; a dot where something another language has is missing. -->
+      <div v-if="showsLanguages" class="mb-4" data-testid="menu-languages">
+        <v-tabs v-model="language" density="compact" color="primary" show-arrows>
+          <v-tab
+            v-for="code in languages"
+            :key="code"
+            :value="code"
+            :data-testid="`menu-lang-${code}`"
+            :data-missing="missingIn(draft, code) ? 'true' : 'false'"
+          >
+            {{ languageLabel(code) }}
+            <v-icon v-if="code === tenantLocales.defaultLocale.value" size="x-small" class="ml-1" :title="t('menus.editor.defaultLanguage')">mdi-star</v-icon>
+            <v-badge v-if="missingIn(draft, code)" dot inline color="warning" class="ml-1" :title="t('menus.editor.languageMissing')" />
+          </v-tab>
+        </v-tabs>
+        <p class="text-caption text-medium-emphasis mt-1 mb-0">{{ t('menus.editor.languagesHint') }}</p>
+      </div>
+
       <v-row>
         <v-col cols="12" md="5">
           <v-card elevation="0" border class="mb-4">
             <v-card-text>
               <v-text-field
-                v-model="draft.name"
+                :model-value="textOf(draft.names)"
                 :label="t('common.labels.name') + ' *'"
+                :placeholder="elsewhere(draft.names)"
                 :counter="MENU_LIMITS.name"
                 :error-messages="messages.name"
                 variant="outlined"
                 density="compact"
                 :disabled="!canManage"
                 data-testid="menu-name"
+                @update:model-value="(v: string) => (draft.names[language] = v ?? '')"
               />
               <v-textarea
-                :model-value="draft.description ?? ''"
+                :model-value="textOf(draft.descriptions)"
                 :label="t('common.labels.description')"
+                :placeholder="elsewhere(draft.descriptions)"
                 :counter="MENU_LIMITS.description"
                 :error-messages="messages.description"
                 rows="3"
@@ -208,7 +279,7 @@ onBeforeUnmount(() => { if (pendingPreview.value) URL.revokeObjectURL(pendingPre
                 density="compact"
                 :disabled="!canManage"
                 data-testid="menu-description"
-                @update:model-value="(v: string) => (draft.description = v)"
+                @update:model-value="(v: string) => (draft.descriptions[language] = v ?? '')"
               />
               <v-text-field
                 :model-value="draft.price_per_person ?? ''"
@@ -267,6 +338,7 @@ onBeforeUnmount(() => { if (pendingPreview.value) URL.revokeObjectURL(pendingPre
             :index="i"
             :count="draft.groups.length"
             :disabled="!canManage"
+            :language="language"
             :errors="courseErrors(i)"
             @move="(by) => moveCourse(i, by)"
             @remove="removeCourse(i)"

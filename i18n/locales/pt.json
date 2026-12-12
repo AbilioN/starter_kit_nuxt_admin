@@ -1324,7 +1324,8 @@
         "menu": "Menu",
         "closesBefore": "O menu fecha",
         "daysBefore": "dias antes do evento",
-        "hint": "Depois do prazo, ou quando aprovar o menu, só a equipa o pode alterar."
+        "hint": "Depois do prazo, ou quando aprovar o menu, só a equipa o pode alterar.",
+        "payments": "Pagamentos"
       }
     },
     "portal": {
@@ -1595,7 +1596,8 @@
       "plan": "Planta",
       "seating": "Lugares",
       "boxOffice": "Bilheteira",
-      "menu": "Menu"
+      "menu": "Menu",
+      "payments": "Pagamentos"
     },
     "fields": {
       "title": "Título",
@@ -1852,7 +1854,8 @@
       "supplementHint": "Por pessoa, além do preço do menu",
       "dietTags": "Dietas",
       "allergens": "Alergénios",
-      "photo": "Fotografia"
+      "photo": "Fotografia",
+      "photos": "Fotografias"
     },
     "list": {
       "title": "Menus",
@@ -1912,7 +1915,13 @@
         "choices": "\"Pelo menos\" tem de ser 0 ou mais, \"no máximo\" 1 ou mais, e não abaixo de \"pelo menos\".",
         "notEnoughDishes": "O cliente tem de escolher {n}: acrescente pelo menos essas opções.",
         "dishName": "Dê um nome à opção."
-      }
+      },
+      "photosAfterSave": "Guarde o menu para acrescentar fotografias a esta opção.",
+      "dishPhotosFull": "Uma opção tem no máximo {n} fotografias.",
+      "dragPhotos": "Arraste para reordenar",
+      "defaultLanguage": "O idioma predefinido da organização",
+      "languageMissing": "Falta algo neste idioma",
+      "languagesHint": "Cada idioma tem os seus nomes e descrições. Um ponto marca um idioma a que falta algo escrito noutro."
     },
     "event": {
       "selection": "Seleção",
@@ -1985,6 +1994,105 @@
       "sulphites": "Sulfitos",
       "lupin": "Tremoço",
       "molluscs": "Moluscos"
+    }
+  },
+  "payments": {
+    "simulatedBanner": "Os pagamentos no portal do cliente são simulados: nenhum dinheiro é movimentado. Registe à mão uma transferência ou numerário.",
+    "moduleOff": "O cliente não vê estes pagamentos: os Pagamentos estão desligados em \"Portal do cliente\".",
+    "totals": {
+      "total": "Total",
+      "paid": "Pago",
+      "outstanding": "Em dívida",
+      "overdue": "Em atraso"
+    },
+    "add": "Acrescentar um pagamento",
+    "plan": "Criar um plano de pagamento",
+    "planExists": "Um plano só se cria enquanto o evento não tem pagamentos (os cancelados não contam).",
+    "empty": "Ainda sem pagamentos. Acrescente um, ou crie um plano de pagamento.",
+    "dragHint": "Arraste para reordenar",
+    "states": {
+      "pending": "Pendente",
+      "paid": "Pago",
+      "cancelled": "Cancelado"
+    },
+    "overdue": "Em atraso",
+    "due": "Vence a {date}",
+    "noDue": "Sem data de vencimento",
+    "paidOn": "Pago a {date}",
+    "via": {
+      "portal": "Simulado",
+      "manual": "Registado à mão"
+    },
+    "reference": "Ref. {ref}",
+    "cancelledOn": "Cancelado a {date}",
+    "actions": {
+      "edit": "Editar",
+      "markPaid": "Marcar como pago",
+      "markUnpaid": "Marcar como não pago",
+      "cancel": "Cancelar",
+      "history": "Histórico ({n})"
+    },
+    "history": {
+      "empty": "Sem tentativas de pagamento.",
+      "simulated": "Simulado",
+      "succeeded": "Concluído",
+      "declined": "Recusado",
+      "byClient": "pelo cliente",
+      "byAdmin": "por {name}",
+      "byStaff": "pela equipa"
+    },
+    "form": {
+      "addTitle": "Acrescentar um pagamento",
+      "editTitle": "Editar o pagamento",
+      "description": "Descrição",
+      "descriptionPlaceholder": "Sinal, segunda prestação, saldo…",
+      "descriptionRequired": "Descreva o pagamento.",
+      "tooLong": "No máximo {max} caracteres.",
+      "amount": "Valor",
+      "amountInvalid": "Um valor acima de 0, com no máximo 2 casas decimais.",
+      "dueOn": "Data de vencimento"
+    },
+    "paid": {
+      "title": "Marcar como pago",
+      "body": "Para um pagamento recebido fora do portal: uma transferência, numerário…",
+      "reference": "Referência (opcional)",
+      "paidOn": "Pago a"
+    },
+    "unpaid": {
+      "title": "Marcar como não pago?",
+      "body": "Volta a ficar pendente. O histórico mantém-se."
+    },
+    "cancelDialog": {
+      "title": "Cancelar este pagamento?",
+      "body": "Deixa de ser devido e o cliente deixa de o ver. Fica guardado, nunca é apagado."
+    },
+    "keep": "Manter",
+    "planForm": {
+      "title": "Criar um plano de pagamento",
+      "suggested": "Sugerido: {sum} (estimativa do menu {menu} + extras {extras}).",
+      "total": "Total",
+      "depositPercent": "Sinal",
+      "instalments": "Prestações",
+      "depositDue": "Vencimento do sinal",
+      "balanceDue": "Vencimento do saldo",
+      "preview": "Os pagamentos que cria",
+      "previewHint": "O servidor escreve as descrições no idioma predefinido da organização.",
+      "incomplete": "Preencha o total e as duas datas para ver os pagamentos.",
+      "datesOrder": "O saldo vence antes do sinal.",
+      "create": "Criar os pagamentos",
+      "lines": {
+        "deposit": "Sinal",
+        "instalment": "Prestação {index} de {of}",
+        "balance": "Saldo"
+      }
+    },
+    "saved": {
+      "added": "Pagamento acrescentado.",
+      "updated": "Pagamento guardado.",
+      "paid": "Marcado como pago.",
+      "unpaid": "Marcado como não pago.",
+      "cancelled": "Pagamento cancelado.",
+      "plan": "Plano de pagamento criado."
     }
   }
 }

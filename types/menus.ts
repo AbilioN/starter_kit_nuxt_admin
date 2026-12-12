@@ -3,9 +3,24 @@
  *
  * Underneath, a menu is a choice catalogue: courses (groups) of dishes
  * (options) with a rule for how many the client picks. Its own name,
- * courses and dishes are the tenant's words, in one language; only the diet
- * tags and the allergens are fixed keys, translated here.
+ * courses and dishes are the tenant's words, one text per language
+ * (docs/31 §2); only the diet tags and the allergens are fixed keys,
+ * translated here.
  */
+
+/**
+ * One text per language, `{ "pt": "…", "en": "…" }` (docs/31 §2.1). The
+ * server also sends the text resolved in the admin's language as `name` and
+ * `description`: read those to show a menu, write these.
+ */
+export type Translations = Record<string, string>;
+
+/** A dish photo (docs/31 §3), in the dish's order. */
+export interface MenuPhoto {
+  id: string;
+  url: string;
+  position?: number;
+}
 
 /** Diet tags a dish can carry (docs/30 §4.1). */
 export const MENU_TAGS = ['vegetarian', 'vegan', 'gluten_free', 'lactose_free'] as const;
@@ -19,14 +34,18 @@ export const MENU_ALLERGENS = [
 export type MenuAllergen = typeof MENU_ALLERGENS[number];
 
 /** The server's limits (docs/30 §4.1), so the form says so before a 422. */
-export const MENU_LIMITS = { name: 120, description: 4000, groupName: 120, optionName: 160, optionDescription: 1000, photoMb: 5 } as const;
+export const MENU_LIMITS = { name: 120, description: 4000, groupName: 120, optionName: 160, optionDescription: 1000, photoMb: 5, dishPhotos: 6 } as const;
 
 // ── Catalogue ────────────────────────────────────────────────────────────────
 
 export interface MenuOption {
   id: string;
+  /** In the reader's language (docs/31 §2.2). */
   name: string;
   description: string | null;
+  names: Translations;
+  descriptions: Translations;
+  photos: MenuPhoto[];
   tags: MenuTag[];
   allergens: MenuAllergen[];
   /** Per person, on top of the menu's price. A string, as every price. */
@@ -38,6 +57,7 @@ export interface MenuOption {
 export interface MenuGroup {
   id: string;
   name: string;
+  names: Translations;
   min_choices: number;
   max_choices: number;
   /** Each guest gets one of the picked dishes ("Guests choose between…"); otherwise every picked dish is served to everyone. */
@@ -51,6 +71,8 @@ export interface Menu {
   id: string;
   name: string;
   description: string | null;
+  names: Translations;
+  descriptions: Translations;
   photo_url: string | null;
   price_per_person: string | null;
   for_children: boolean;
@@ -62,16 +84,18 @@ export interface Menu {
 /** A dish as the editor sends it: with an id it is updated, without one created. */
 export interface MenuOptionDraft {
   id?: string;
-  name: string;
-  description: string | null;
+  names: Translations;
+  descriptions: Translations;
   tags: MenuTag[];
   allergens: MenuAllergen[];
   extra_price: string | null;
+  /** Shown and changed through their own routes once the dish is saved; never sent with the menu. */
+  photos?: MenuPhoto[];
 }
 
 export interface MenuGroupDraft {
   id?: string;
-  name: string;
+  names: Translations;
   min_choices: number;
   max_choices: number;
   per_guest: boolean;
@@ -83,8 +107,8 @@ export interface MenuGroupDraft {
  * PUT are retired, never deleted (a selection may point at them).
  */
 export interface MenuDraft {
-  name: string;
-  description: string | null;
+  names: Translations;
+  descriptions: Translations;
   price_per_person: string | null;
   for_children: boolean;
   is_active: boolean;
@@ -199,20 +223,22 @@ export interface MenuSheet {
 // ── The client portal's modules (docs/30 §3) ─────────────────────────────────
 
 /** The modules a pipeline or an event can switch, in the portal's order. */
-export const PORTAL_MODULE_KEYS = ['guests', 'seating', 'menu'] as const;
+export const PORTAL_MODULE_KEYS = ['guests', 'seating', 'menu', 'payments'] as const;
 export type PortalModuleKey = typeof PORTAL_MODULE_KEYS[number];
 
 export interface PortalModuleSettings {
   guests?: boolean;
   seating?: boolean;
   menu?: boolean;
+  /** Simulated payments (docs/31 §4.3): off unless switched on. */
+  payments?: boolean;
   menu_close_days?: number;
 }
 
 export type EffectivePortalModules = Required<PortalModuleSettings>;
 
 /** What a pipeline with `portal_modules: null` gives: the portal as docs/29 built it. */
-export const PORTAL_MODULE_DEFAULTS: EffectivePortalModules = { guests: true, seating: true, menu: false, menu_close_days: 30 };
+export const PORTAL_MODULE_DEFAULTS: EffectivePortalModules = { guests: true, seating: true, menu: false, payments: false, menu_close_days: 30 };
 
 /** One module's place on an event: as the pipeline says, or switched on or off here. */
 export type PortalModuleChoice = 'inherit' | 'on' | 'off';

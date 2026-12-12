@@ -1324,7 +1324,8 @@
         "menu": "Menu",
         "closesBefore": "Menu closes",
         "daysBefore": "days before the event",
-        "hint": "After the deadline, or once you approve the menu, only staff can change it."
+        "hint": "After the deadline, or once you approve the menu, only staff can change it.",
+        "payments": "Payments"
       }
     },
     "portal": {
@@ -1595,7 +1596,8 @@
       "plan": "Plan",
       "seating": "Seating",
       "boxOffice": "Box office",
-      "menu": "Menu"
+      "menu": "Menu",
+      "payments": "Payments"
     },
     "fields": {
       "title": "Title",
@@ -1852,7 +1854,8 @@
       "supplementHint": "Per person, on top of the menu price",
       "dietTags": "Diet tags",
       "allergens": "Allergens",
-      "photo": "Photo"
+      "photo": "Photo",
+      "photos": "Photos"
     },
     "list": {
       "title": "Menus",
@@ -1912,7 +1915,13 @@
         "choices": "At least must be 0 or more, at most 1 or more, and not below at least.",
         "notEnoughDishes": "The client must pick {n}: add that many dishes.",
         "dishName": "Name the dish."
-      }
+      },
+      "photosAfterSave": "Save the menu to add photos to this dish.",
+      "dishPhotosFull": "A dish has at most {n} photos.",
+      "dragPhotos": "Drag to reorder",
+      "defaultLanguage": "The organisation's default language",
+      "languageMissing": "Something is missing in this language",
+      "languagesHint": "Each language has its own names and descriptions. A dot marks a language that lacks something written in another one."
     },
     "event": {
       "selection": "Selection",
@@ -1985,6 +1994,105 @@
       "sulphites": "Sulphites",
       "lupin": "Lupin",
       "molluscs": "Molluscs"
+    }
+  },
+  "payments": {
+    "simulatedBanner": "Payments in the client portal are simulated: no money moves. Mark a bank transfer or cash by hand.",
+    "moduleOff": "The client does not see these charges: Payments is off in \"Client portal\".",
+    "totals": {
+      "total": "Total",
+      "paid": "Paid",
+      "outstanding": "Outstanding",
+      "overdue": "Overdue"
+    },
+    "add": "Add a charge",
+    "plan": "Build a payment plan",
+    "planExists": "A plan is built only while the event has no charges (cancelled ones aside).",
+    "empty": "No charges yet. Add one, or build a payment plan.",
+    "dragHint": "Drag to reorder",
+    "states": {
+      "pending": "Pending",
+      "paid": "Paid",
+      "cancelled": "Cancelled"
+    },
+    "overdue": "Overdue",
+    "due": "Due {date}",
+    "noDue": "No due date",
+    "paidOn": "Paid {date}",
+    "via": {
+      "portal": "Simulated",
+      "manual": "Marked by hand"
+    },
+    "reference": "Ref. {ref}",
+    "cancelledOn": "Cancelled {date}",
+    "actions": {
+      "edit": "Edit",
+      "markPaid": "Mark as paid",
+      "markUnpaid": "Mark as unpaid",
+      "cancel": "Cancel",
+      "history": "History ({n})"
+    },
+    "history": {
+      "empty": "No payment attempts.",
+      "simulated": "Simulated",
+      "succeeded": "Succeeded",
+      "declined": "Declined",
+      "byClient": "by the client",
+      "byAdmin": "by {name}",
+      "byStaff": "by staff"
+    },
+    "form": {
+      "addTitle": "Add a charge",
+      "editTitle": "Edit the charge",
+      "description": "Description",
+      "descriptionPlaceholder": "Deposit, second instalment, balance…",
+      "descriptionRequired": "Describe the charge.",
+      "tooLong": "At most {max} characters.",
+      "amount": "Amount",
+      "amountInvalid": "An amount above 0, with at most 2 decimals.",
+      "dueOn": "Due date"
+    },
+    "paid": {
+      "title": "Mark as paid",
+      "body": "For a payment received outside the portal: a bank transfer, cash…",
+      "reference": "Reference (optional)",
+      "paidOn": "Paid on"
+    },
+    "unpaid": {
+      "title": "Mark as unpaid?",
+      "body": "It goes back to pending. Its history stays."
+    },
+    "cancelDialog": {
+      "title": "Cancel this charge?",
+      "body": "It is no longer due and the client stops seeing it. It is kept, never deleted."
+    },
+    "keep": "Keep it",
+    "planForm": {
+      "title": "Build a payment plan",
+      "suggested": "Suggested: {sum} (menu estimate {menu} + extras {extras}).",
+      "total": "Total",
+      "depositPercent": "Deposit",
+      "instalments": "Instalments",
+      "depositDue": "Deposit due",
+      "balanceDue": "Balance due",
+      "preview": "The charges it creates",
+      "previewHint": "The server writes the descriptions in the organisation's default language.",
+      "incomplete": "Fill in the total and both dates to see the charges.",
+      "datesOrder": "The balance is due before the deposit.",
+      "create": "Create the charges",
+      "lines": {
+        "deposit": "Deposit",
+        "instalment": "Instalment {index} of {of}",
+        "balance": "Balance"
+      }
+    },
+    "saved": {
+      "added": "Charge added.",
+      "updated": "Charge saved.",
+      "paid": "Marked as paid.",
+      "unpaid": "Marked as unpaid.",
+      "cancelled": "Charge cancelled.",
+      "plan": "Payment plan created."
     }
   }
 }

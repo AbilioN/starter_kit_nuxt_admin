@@ -10,6 +10,10 @@ import { unique } from './support/env';
  * the kitchen sheet counting plates per table. A second test switches the
  * menu on for one event only.
  *
+ * The menu is written in two languages and its first dish gets a photo
+ * (docs/31 §7): the e2e tenant runs en, pt, es and fr, so the editor shows
+ * a tab for each.
+ *
  * Spaces, layouts, deals, events and guests are prepared through the API
  * (their own specs click those forms).
  */
@@ -70,6 +74,9 @@ const eventFor = async (pipeline: { stages: { id: string; name: string }[] }, la
   return { deal, event };
 };
 
+/** The smallest valid PNG: one pixel. */
+const PNG = Buffer.from('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==', 'base64');
+
 const check = async (page: Page, testId: string) => {
   const box = page.getByTestId(testId).locator('input').first();
   if (!(await box.isChecked())) await box.check();
@@ -83,6 +90,7 @@ test('a menu is built, switched on in a pipeline, approved on an event, and the 
   await page.getByTestId('menu-new').click();
   await expect(page).toHaveURL(/\/settings\/menus\/new$/);
 
+  await page.getByTestId('menu-lang-en').click();
   await page.getByTestId('menu-name').locator('input').fill(menuName);
   await page.getByTestId('menu-description').locator('textarea').first().fill('Three courses, seasonal.');
   await page.getByTestId('menu-price').locator('input').fill('85');
@@ -105,8 +113,25 @@ test('a menu is built, switched on in a pipeline, approved on an event, and the 
   await page.getByTestId('course-1-name').locator('input').fill('Dessert');
   await page.getByTestId('course-1-dish-0-name').locator('input').fill('Chocolate cake');
 
+  // In Portuguese too: the menu's name, the first course and its first dish.
+  // Both Portuguese and Spanish now lack something English has, and say so.
+  await expect(page.getByTestId('menu-lang-pt')).toHaveAttribute('data-missing', 'true');
+  await page.getByTestId('menu-lang-pt').click();
+  await expect(page.getByTestId('menu-name').locator('input')).toHaveValue('');
+  await page.getByTestId('menu-name').locator('input').fill(`Clássico ${run}`);
+  await page.getByTestId('course-0-name').locator('input').fill('Prato principal');
+  await page.getByTestId('course-0-dish-0-name').locator('input').fill('Vitela');
+  await expect(page.getByTestId('menu-lang-es')).toHaveAttribute('data-missing', 'true');
+  await expect(page.getByTestId('menu-lang-en')).toHaveAttribute('data-missing', 'false');
+  await page.getByTestId('menu-lang-en').click();
+  await expect(page.getByTestId('menu-name').locator('input')).toHaveValue(menuName);
+
   await page.getByTestId('menu-save').click();
   await expect(page).toHaveURL(/\/settings\/menus\/[0-9a-f-]{36}$/);
+
+  // A photo on the first dish, now that it is saved (docs/31 §3).
+  await page.getByTestId('course-0-dish-0-photo-input').setInputFiles({ name: 'veal.png', mimeType: 'image/png', buffer: PNG });
+  await expect(page.getByTestId('course-0-dish-0-photo-0')).toBeVisible();
 
   const menu = (await api.call('GET', '/menus')).data.find((m: { name: string }) => m.name === menuName);
   expect(menu).toBeTruthy();
@@ -117,6 +142,13 @@ test('a menu is built, switched on in a pipeline, approved on an event, and the 
   expect(main.options[0].allergens).toEqual(['milk']);
   expect(main.options[1].tags).toEqual(['vegetarian']);
   expect(main.options[1].extra_price).toBe('5.00');
+  expect(menu.names).toEqual({ en: menuName, pt: `Clássico ${run}` });
+  expect(menu.descriptions).toEqual({ en: 'Three courses, seasonal.' });
+  expect(main.names).toEqual({ en: 'Main course', pt: 'Prato principal' });
+  expect(main.options[0].names).toEqual({ en: 'Veal', pt: 'Vitela' });
+  expect(main.options[0].photos).toHaveLength(1);
+  expect(main.options[0].photos[0].url).toMatch(/^https?:\/\//);
+  expect(main.options[1].photos).toEqual([]);
 
   await page.goto('/settings/menus');
   await expect(page.getByTestId(`menu-row-${menuName}`)).toBeVisible();

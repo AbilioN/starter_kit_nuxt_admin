@@ -138,6 +138,7 @@ const saveModules = async () => {
     guests: modules.guests,
     seating: modules.guests && modules.seating,
     menu: modules.menu,
+    payments: modules.payments,
     menu_close_days: Number(modules.menu_close_days),
   });
 };
@@ -229,6 +230,7 @@ onMounted(() => lookups.load(true));
             <v-switch :model-value="modules.guests" :label="t('crm.pipelines.portal.guests')" color="primary" density="compact" hide-details inset :disabled="!canManage" data-testid="pipeline-portal-guests" @update:model-value="setGuests" />
             <v-switch v-model="modules.seating" :label="t('crm.pipelines.portal.seating')" color="primary" density="compact" hide-details inset :disabled="!canManage || !modules.guests" data-testid="pipeline-portal-seating" />
             <v-switch v-model="modules.menu" :label="t('crm.pipelines.portal.menu')" color="primary" density="compact" hide-details inset :disabled="!canManage" data-testid="pipeline-portal-menu" />
+            <v-switch v-model="modules.payments" :label="t('crm.pipelines.portal.payments')" color="primary" density="compact" hide-details inset :disabled="!canManage" data-testid="pipeline-portal-payments" />
             <div class="d-flex align-center flex-wrap ga-2 mt-2">
               <span class="text-body-2">{{ t('crm.pipelines.portal.closesBefore') }}</span>
               <v-text-field

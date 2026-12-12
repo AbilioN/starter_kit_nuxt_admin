@@ -3,6 +3,7 @@ import EventPlanTab from '~/components/events/EventPlanTab.vue';
 import EventSeatingTab from '~/components/events/EventSeatingTab.vue';
 import EventBoxOfficeTab from '~/components/events/EventBoxOfficeTab.vue';
 import EventMenuTab from '~/components/events/EventMenuTab.vue';
+import EventPaymentsTab from '~/components/events/EventPaymentsTab.vue';
 import { PORTAL_MODULE_KEYS, type PortalModuleChoice, type PortalModuleKey, type PortalModuleSettings } from '~/types/menus';
 import type { EventPortal } from '~/types/events';
 import { formatDateTime } from '~/utils/crm';
@@ -29,10 +30,8 @@ const event = computed(() => detail.value);
 const canEdit = computed(() => !!event.value?.can.edit && event.value.state !== 'released');
 const plan = computed(() => event.value?.plan ?? null);
 
-const tab = ref<'plan' | 'seating' | 'box-office' | 'menu'>('plan');
-watch(() => plan.value?.sells_seats, (on) => {
-  if (!on && tab.value === 'box-office') tab.value = 'plan';
-});
+type Tab = 'plan' | 'seating' | 'box-office' | 'menu' | 'payments';
+const tab = ref<Tab>('plan');
 
 /* ── the client portal's modules, and the menu (docs/30) ─────────────── */
 
@@ -43,7 +42,6 @@ const menu = useEventMenu();
 
 watch([id, menuOn], ([eventId, on]) => {
   if (on) menu.load(eventId);
-  else if (tab.value === 'menu') tab.value = plan.value ? 'plan' : 'menu';
 }, { immediate: true });
 
 // A guest added, renamed, retagged or removed changes who eats what.
@@ -51,12 +49,37 @@ watch(() => event.value?.guests, () => {
   if (menuOn.value && menu.view.value) menu.reload();
 });
 
-watch([plan, menuOn], ([p, on]) => {
-  if (!p && on) tab.value = 'menu';
+/* ── payments (docs/31 §4): the tab is there for a deal's event ─────── */
+
+const { hasPermission } = usePermissions();
+const paymentsOn = computed(() => portal.value.effective?.payments ?? portal.value.override?.payments ?? false);
+const showPayments = computed(() => !!event.value && !event.value.masked && (!!event.value.deal || paymentsOn.value));
+/** Changing needs `payment-manage` and edit rights; a released event still lets staff settle what exists. */
+const canChangeCharges = computed(() => !!event.value?.can.edit && hasPermission('payment-manage'));
+const charges = useEventCharges();
+const chargesFor = ref<string | null>(null);
+const overdueCount = computed(() => charges.view.value?.charges.filter(c => c.overdue).length ?? 0);
+
+watch([tab, id], ([current, eventId]) => {
+  if (current === 'payments' && chargesFor.value !== eventId) {
+    chargesFor.value = eventId;
+    charges.load(eventId);
+  }
+});
+
+/** The tabs this event has, in order; the shown one is always among them. */
+const tabs = computed<Tab[]>(() => [
+  ...(plan.value ? (['plan', 'seating'] as Tab[]) : []),
+  ...(plan.value?.sells_seats ? (['box-office'] as Tab[]) : []),
+  ...(menuOn.value ? (['menu'] as Tab[]) : []),
+  ...(showPayments.value ? (['payments'] as Tab[]) : []),
+]);
+watch(tabs, (list) => {
+  if (list.length && !list.includes(tab.value)) tab.value = list[0];
 }, { immediate: true });
 
 const modulesOpen = ref(false);
-const moduleChoice = reactive<Record<PortalModuleKey, PortalModuleChoice>>({ guests: 'inherit', seating: 'inherit', menu: 'inherit' });
+const moduleChoice = reactive<Record<PortalModuleKey, PortalModuleChoice>>({ guests: 'inherit', seating: 'inherit', menu: 'inherit', payments: 'inherit' });
 
 const openModules = () => {
   const override = portal.value.override ?? {};
@@ -182,9 +205,9 @@ watch(id, next => store.load(next));
         {{ t('events.releasedBanner') }}<span v-if="event.release_reason"> ({{ t(`events.releaseReasons.${event.release_reason}`, event.release_reason) }})</span>
       </v-alert>
 
-      <v-alert v-if="!plan" type="info" variant="tonal" density="compact" :class="{ 'mb-3': menuOn }">{{ t('events.noPlan') }}</v-alert>
+      <v-alert v-if="!plan" type="info" variant="tonal" density="compact" :class="{ 'mb-3': tabs.length > 0 }">{{ t('events.noPlan') }}</v-alert>
 
-      <template v-if="plan || menuOn">
+      <template v-if="tabs.length">
         <v-tabs v-model="tab" color="primary" class="mb-3">
           <template v-if="plan">
             <v-tab value="plan" data-testid="tab-plan"><v-icon start>mdi-floor-plan</v-icon>{{ t('events.tabs.plan') }}</v-tab>
@@ -200,6 +223,10 @@ watch(id, next => store.load(next));
           <v-tab v-if="menuOn" value="menu" data-testid="tab-menu">
             <v-icon start>mdi-silverware-fork-knife</v-icon>{{ t('events.tabs.menu') }}
             <v-chip v-if="menu.view.value" size="x-small" class="ml-2" variant="tonal" :data-state="menu.view.value.state">{{ t(`menus.states.${menu.view.value.state}`) }}</v-chip>
+          </v-tab>
+          <v-tab v-if="showPayments" value="payments" data-testid="tab-payments">
+            <v-icon start>mdi-cash-multiple</v-icon>{{ t('events.tabs.payments') }}
+            <v-chip v-if="overdueCount" size="x-small" class="ml-2" color="error" variant="flat">{{ t('payments.overdue') }}</v-chip>
           </v-tab>
         </v-tabs>
 
@@ -217,6 +244,9 @@ watch(id, next => store.load(next));
           </template>
           <v-window-item v-if="menuOn" value="menu">
             <EventMenuTab :menu="menu" :editable="canEdit" />
+          </v-window-item>
+          <v-window-item v-if="showPayments" value="payments">
+            <EventPaymentsTab :charges="charges" :editable="canChangeCharges" :open="event.state !== 'released'" :portal-on="paymentsOn" :starts-at="event.starts_at" />
           </v-window-item>
         </v-window>
       </template>

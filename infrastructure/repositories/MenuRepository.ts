@@ -3,6 +3,7 @@ import type {
   EventMenuView,
   Menu,
   MenuDraft,
+  MenuPhoto,
   MenuSelection,
   MenuSettingsDraft,
   MenuSheet,
@@ -41,6 +42,23 @@ export class MenuRepository {
 
   removePhoto(id: string): Promise<Envelope<Menu>> {
     return this.apiClient.delete(`/menus/${id}/photo`);
+  }
+
+  // ── Dish photos (docs/31 §3) ──────────────────────────────────────────────
+
+  /** 201 `{ id, url, position }`; a seventh photo is a 422. */
+  uploadDishPhoto(optionId: string, file: File): Promise<Envelope<MenuPhoto>> {
+    const form = new FormData();
+    form.append('photo', file);
+    return this.apiClient.postForm(`/menu-options/${optionId}/photos`, form);
+  }
+
+  removeDishPhoto(photoId: string): Promise<Envelope<unknown>> {
+    return this.apiClient.delete(`/menu-option-photos/${photoId}`);
+  }
+
+  reorderDishPhotos(optionId: string, ids: string[]): Promise<Envelope<MenuPhoto[]>> {
+    return this.apiClient.patch(`/menu-options/${optionId}/photos/order`, { ids });
   }
 
   reorder(ids: string[]): Promise<Envelope<unknown>> {

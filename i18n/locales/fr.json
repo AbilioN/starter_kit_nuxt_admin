@@ -1324,7 +1324,8 @@
         "menu": "Menu",
         "closesBefore": "Le menu ferme",
         "daysBefore": "jours avant l'événement",
-        "hint": "Après la date limite, ou une fois le menu approuvé, seule l'équipe peut le modifier."
+        "hint": "Après la date limite, ou une fois le menu approuvé, seule l'équipe peut le modifier.",
+        "payments": "Paiements"
       }
     },
     "portal": {
@@ -1595,7 +1596,8 @@
       "plan": "Plan",
       "seating": "Placement",
       "boxOffice": "Billetterie",
-      "menu": "Menu"
+      "menu": "Menu",
+      "payments": "Paiements"
     },
     "fields": {
       "title": "Titre",
@@ -1852,7 +1854,8 @@
       "supplementHint": "Par personne, en plus du prix du menu",
       "dietTags": "Régimes",
       "allergens": "Allergènes",
-      "photo": "Photo"
+      "photo": "Photo",
+      "photos": "Photos"
     },
     "list": {
       "title": "Menus",
@@ -1912,7 +1915,13 @@
         "choices": "« Au moins » doit valoir 0 ou plus, « au plus » 1 ou plus, et pas moins que « au moins ».",
         "notEnoughDishes": "Le client doit en choisir {n} : ajoutez au moins autant de choix.",
         "dishName": "Nommez le choix."
-      }
+      },
+      "photosAfterSave": "Enregistrez le menu pour ajouter des photos à ce choix.",
+      "dishPhotosFull": "Un choix a au plus {n} photos.",
+      "dragPhotos": "Faites glisser pour réordonner",
+      "defaultLanguage": "La langue par défaut de l'organisation",
+      "languageMissing": "Il manque quelque chose dans cette langue",
+      "languagesHint": "Chaque langue a ses propres noms et descriptions. Un point signale une langue où manque un texte écrit dans une autre."
     },
     "event": {
       "selection": "Sélection",
@@ -1985,6 +1994,105 @@
       "sulphites": "Sulfites",
       "lupin": "Lupin",
       "molluscs": "Mollusques"
+    }
+  },
+  "payments": {
+    "simulatedBanner": "Les paiements dans le portail client sont simulés : aucun argent ne circule. Enregistrez à la main un virement ou des espèces.",
+    "moduleOff": "Le client ne voit pas ces échéances : les Paiements sont désactivés dans « Portail client ».",
+    "totals": {
+      "total": "Total",
+      "paid": "Payé",
+      "outstanding": "Restant dû",
+      "overdue": "En retard"
+    },
+    "add": "Ajouter une échéance",
+    "plan": "Créer un échéancier",
+    "planExists": "Un échéancier se crée seulement tant que l'événement n'a pas d'échéances (hors annulées).",
+    "empty": "Pas encore d'échéances. Ajoutez-en une, ou créez un échéancier.",
+    "dragHint": "Faites glisser pour réordonner",
+    "states": {
+      "pending": "En attente",
+      "paid": "Payé",
+      "cancelled": "Annulé"
+    },
+    "overdue": "En retard",
+    "due": "Échéance le {date}",
+    "noDue": "Pas de date d'échéance",
+    "paidOn": "Payé le {date}",
+    "via": {
+      "portal": "Simulé",
+      "manual": "Enregistré à la main"
+    },
+    "reference": "Réf. {ref}",
+    "cancelledOn": "Annulé le {date}",
+    "actions": {
+      "edit": "Modifier",
+      "markPaid": "Marquer comme payé",
+      "markUnpaid": "Marquer comme non payé",
+      "cancel": "Annuler",
+      "history": "Historique ({n})"
+    },
+    "history": {
+      "empty": "Aucune tentative de paiement.",
+      "simulated": "Simulé",
+      "succeeded": "Réussi",
+      "declined": "Refusé",
+      "byClient": "par le client",
+      "byAdmin": "par {name}",
+      "byStaff": "par l'équipe"
+    },
+    "form": {
+      "addTitle": "Ajouter une échéance",
+      "editTitle": "Modifier l'échéance",
+      "description": "Description",
+      "descriptionPlaceholder": "Acompte, deuxième versement, solde…",
+      "descriptionRequired": "Décrivez l'échéance.",
+      "tooLong": "{max} caractères au plus.",
+      "amount": "Montant",
+      "amountInvalid": "Un montant supérieur à 0, avec 2 décimales au plus.",
+      "dueOn": "Date d'échéance"
+    },
+    "paid": {
+      "title": "Marquer comme payé",
+      "body": "Pour un paiement reçu hors du portail : un virement, des espèces…",
+      "reference": "Référence (facultative)",
+      "paidOn": "Payé le"
+    },
+    "unpaid": {
+      "title": "Marquer comme non payé ?",
+      "body": "Elle repasse en attente. Son historique est conservé."
+    },
+    "cancelDialog": {
+      "title": "Annuler cette échéance ?",
+      "body": "Elle n'est plus due et le client ne la voit plus. Elle est conservée, jamais supprimée."
+    },
+    "keep": "La garder",
+    "planForm": {
+      "title": "Créer un échéancier",
+      "suggested": "Suggéré : {sum} (estimation du menu {menu} + suppléments {extras}).",
+      "total": "Total",
+      "depositPercent": "Acompte",
+      "instalments": "Versements",
+      "depositDue": "Échéance de l'acompte",
+      "balanceDue": "Échéance du solde",
+      "preview": "Les échéances créées",
+      "previewHint": "Le serveur rédige les descriptions dans la langue par défaut de l'organisation.",
+      "incomplete": "Indiquez le total et les deux dates pour voir les échéances.",
+      "datesOrder": "Le solde arrive à échéance avant l'acompte.",
+      "create": "Créer les échéances",
+      "lines": {
+        "deposit": "Acompte",
+        "instalment": "Versement {index} sur {of}",
+        "balance": "Solde"
+      }
+    },
+    "saved": {
+      "added": "Échéance ajoutée.",
+      "updated": "Échéance enregistrée.",
+      "paid": "Marquée comme payée.",
+      "unpaid": "Marquée comme non payée.",
+      "cancelled": "Échéance annulée.",
+      "plan": "Échéancier créé."
     }
   }
 }
