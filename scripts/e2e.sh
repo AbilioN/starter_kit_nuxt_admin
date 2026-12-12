@@ -60,7 +60,8 @@ fi
 
 # Run as the host user so test-results/ and playwright-report/ are not
 # root-owned. Both ports are above 1024, so socat needs no privileges.
-exec docker run --rm --init --ipc=host \
+status=0
+docker run --rm --init --ipc=host \
   --user "$(id -u):$(id -g)" -e HOME=/tmp \
   -v "$PANEL_DIR":/w -w /w \
   -e CI="${CI:-}" \
@@ -76,4 +77,12 @@ exec docker run --rm --init --ipc=host \
     socat TCP-LISTEN:$PLATFORM_PORT,fork,reuseaddr TCP:$HOST_ADDR:$PLATFORM_PORT &
     socat TCP-LISTEN:$MAILPIT_PORT,fork,reuseaddr TCP:$HOST_ADDR:$MAILPIT_PORT &
     exec npx playwright test "$@"
-  ' sh "$@"
+  ' sh "$@" || status=$?
+
+# The suite lists the e2e tenant in the platform's directory under a
+# throwaway name, and that directory is the one a person browses locally:
+# take it out again, whatever the outcome. Never changes the exit status.
+(cd "$BACKEND_DIR" && docker compose exec -T app php artisan e2e:unlist 2>/dev/null) >/dev/null \
+  || echo "e2e: could not unlist the e2e tenant (php artisan e2e:unlist)."
+
+exit "$status"
