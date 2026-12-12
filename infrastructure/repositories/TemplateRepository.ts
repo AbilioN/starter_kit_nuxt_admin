@@ -33,17 +33,23 @@ export class TemplateRepository {
     return { data: response.data, pagination: response.pagination };
   }
 
-  async getFieldCatalog(): Promise<TemplateFieldCatalog> {
-    const response = await this.apiClient.get<{ success: boolean; data: TemplateFieldCatalog }>('/templates/fields');
+  /**
+   * `key` is the template's system key: a keyed template may have its own
+   * fields (`proposal_document` has `{proposal.number}`…), which the server
+   * lists and accepts only when told which template it is.
+   */
+  async getFieldCatalog(key?: string | null): Promise<TemplateFieldCatalog> {
+    const query = key ? `?key=${encodeURIComponent(key)}` : '';
+    const response = await this.apiClient.get<{ success: boolean; data: TemplateFieldCatalog }>(`/templates/fields${query}`);
     return response.data;
   }
 
   // Takes the raw text, not a template id, so a bad placeholder surfaces
   // while the author is still typing rather than after a save.
-  async validateBody(body: string | null, subject?: string | null): Promise<TemplateFindings> {
+  async validateBody(body: string | null, subject?: string | null, key?: string | null): Promise<TemplateFindings> {
     const response = await this.apiClient.post<{ success: boolean; data: TemplateFindings }>(
       '/templates/validate',
-      { body, subject },
+      key ? { body, subject, key } : { body, subject },
     );
     return response.data;
   }

@@ -27,7 +27,9 @@
     "settingsSpaces": "Espacios",
     "settingsMenus": "Menús",
     "settingsPublicProfile": "Perfil público",
-    "events": "Eventos"
+    "events": "Eventos",
+    "proposals": "Propuestas",
+    "settingsProposals": "Propuestas"
   },
   "profileMenu": {
     "myProfile": "Mi Perfil",
@@ -1326,6 +1328,13 @@
         "daysBefore": "días antes del evento",
         "hint": "Después del plazo, o cuando apruebe el menú, solo el equipo puede cambiarlo.",
         "payments": "Pagos"
+      },
+      "proposalAccepted": {
+        "title": "Propuestas",
+        "label": "Cuando se acepte una propuesta, mover el negocio a:",
+        "hint": "Automático es la primera etapa que abre el portal del cliente, si no la primera etapa ganada, si no el negocio se queda donde está. Una propuesta aceptada también fija el valor del negocio en su total, y una etapa que abre el portal del cliente convierte al contacto en cliente.",
+        "auto": "Automático ({stage})",
+        "autoNone": "Automático"
       }
     },
     "portal": {
@@ -2094,5 +2103,172 @@
       "cancelled": "Cobro cancelado.",
       "plan": "Plan de pagos creado."
     }
+  },
+  "proposals": {
+    "deal": {
+      "title": "Propuestas",
+      "new": "Nueva propuesta",
+      "none": "Aún no hay propuestas.",
+      "link": "Negocio"
+    },
+    "untitled": "Propuesta sin título",
+    "validUntil": "válida hasta el {date}",
+    "sentOn": "enviada el {date}",
+    "notFound": "Esta propuesta no existe o no puedes leerla.",
+    "readOnly": "Puedes leer este borrador, pero no cambiarlo.",
+    "sentBanner": "Enviada. Esta versión ya no se puede cambiar: crea una nueva versión para cambiarla.",
+    "declinedBanner": "Rechazada el {date}",
+    "saved": "Propuesta guardada",
+    "sentNotice": "Propuesta enviada",
+    "withdrawn": "Propuesta retirada",
+    "newVersionCreated": "Versión {version} creada como borrador",
+    "withdrawTitle": "¿Retirar esta propuesta?",
+    "withdrawBody": "El cliente ya no podrá aceptarla, y la fecha reservada para ella se libera. No se puede deshacer; aún puedes crear una nueva versión.",
+    "states": {
+      "draft": "Borrador",
+      "sent": "Enviada",
+      "accepted": "Aceptada",
+      "declined": "Rechazada",
+      "withdrawn": "Retirada",
+      "expired": "Caducada"
+    },
+    "actions": {
+      "preview": "Vista previa del PDF",
+      "send": "Enviar",
+      "newVersion": "Nueva versión",
+      "withdraw": "Retirar",
+      "recordAcceptance": "Registrar aceptación"
+    },
+    "header": {
+      "title": "Título",
+      "validUntil": "Válida hasta",
+      "space": "Espacio",
+      "noSpace": "Sin espacio",
+      "startsOn": "Desde",
+      "endsOn": "Hasta",
+      "guests": "Invitados estimados"
+    },
+    "availability": {
+      "free": "Libre en estas fechas",
+      "own": "Reservado para este negocio",
+      "taken": "Ocupado en estas fechas",
+      "booking": "Abrir la reserva"
+    },
+    "lines": {
+      "title": "Líneas",
+      "none": "Aún no hay líneas. Añade un espacio, un menú, un extra o una línea propia.",
+      "kinds": {
+        "space": "Espacio",
+        "menu": "Menú",
+        "extra": "Extra",
+        "custom": "Línea",
+        "discount": "Descuento"
+      },
+      "quantity": "Cant.",
+      "unitPrice": "Precio unitario",
+      "discountAmount": "Importe del descuento",
+      "perGuestHint": "Por invitado: la cantidad sigue a los invitados estimados",
+      "perGuestNote": "Por invitado: {n} invitados",
+      "perPerson": "{price} por persona",
+      "dragHint": "Arrastra para reordenar",
+      "remove": "Quitar línea",
+      "discountDefault": "Descuento",
+      "addSpace": "Espacio",
+      "addMenu": "Menú",
+      "addExtra": "Extra",
+      "addCustom": "Línea libre",
+      "addDiscount": "Descuento",
+      "add": "Añadir",
+      "pick": {
+        "space": "Añadir un espacio",
+        "menu": "Añadir un menú",
+        "extra": "Añadir un extra",
+        "spaceNone": "Aún no hay espacios",
+        "menuNone": "No hay menús activos",
+        "extraNone": "Ningún artículo del catálogo tiene precio"
+      }
+    },
+    "terms": {
+      "title": "Condiciones",
+      "hint": "El texto del contrato que acepta el cliente. Una nueva propuesta parte de Configuración > Propuestas."
+    },
+    "totals": {
+      "title": "Totales",
+      "subtotal": "Subtotal",
+      "discount": "Descuento",
+      "taxRate": "Impuesto",
+      "total": "Total"
+    },
+    "paymentTerms": {
+      "title": "Condiciones de pago",
+      "depositPercent": "Anticipo",
+      "depositDueDays": "Anticipo vence (días tras la aceptación)",
+      "instalments": "Plazos",
+      "balanceDaysBefore": "Saldo vence (días antes del evento)",
+      "schedule": "Calendario si se acepta hoy",
+      "noSchedule": "Añade líneas para ver el calendario.",
+      "hint": "Al aceptarse, estas condiciones se convierten en el plan de pagos del evento."
+    },
+    "documents": {
+      "title": "Documentos",
+      "pdf": "PDF",
+      "signedPdf": "PDF firmado",
+      "sha": "SHA-256: {sha}",
+      "download": "Descargar"
+    },
+    "acceptance": {
+      "title": "Aceptación",
+      "signer": "Firmado por",
+      "when": "Cuándo",
+      "via": "Cómo",
+      "vias": {
+        "portal": "En el portal del cliente",
+        "staff": "Registrada por el equipo"
+      },
+      "account": "Cuenta",
+      "note": "Nota",
+      "noteHint": "Cómo se aceptó, p. ej. firmada en papel en la reunión del 12 de mayo",
+      "ip": "Dirección IP",
+      "userAgent": "Navegador",
+      "document": "SHA-256 del documento",
+      "recordTitle": "Registrar aceptación",
+      "recordBody": "Para un cliente que aceptó fuera del portal, en papel o por e-mail. El negocio avanza y se crea el plan de pagos, como si hubiera aceptado en el portal.",
+      "recorded": "Aceptación registrada"
+    },
+    "send": {
+      "title": "¿Enviar esta propuesta?",
+      "toAccount": "{name} tiene cuenta en el portal del cliente: recibe un e-mail en {email} con un enlace a la propuesta en el portal.",
+      "toInvitation": "{name} aún no tiene cuenta en el portal: recibe una invitación en {email} para crear una y leer la propuesta.",
+      "noEmail": "{name} no tiene dirección de e-mail. Añade una al contacto antes de enviar.",
+      "unknown": "El contacto recibe un e-mail con la propuesta.",
+      "hold": "{space} queda reservado para {dates} hasta el {date}.",
+      "fixed": "Una vez enviada, esta versión ya no se puede cambiar."
+    },
+    "list": {
+      "title": "Propuestas",
+      "subtitle": "Todas las propuestas que puedes leer. Una propuesta se crea desde su negocio.",
+      "search": "Número, título o contacto",
+      "state": "Estado",
+      "allStates": "Todos los estados",
+      "number": "Número",
+      "titleCol": "Título",
+      "contact": "Contacto",
+      "validUntil": "Válida hasta",
+      "total": "Total",
+      "none": "No hay propuestas."
+    },
+    "settings": {
+      "title": "Propuestas",
+      "subtitle": "Cómo empieza una nueva propuesta. Una propuesta copia estos valores al crearse; cambiarlos nunca cambia una ya creada.",
+      "prefix": "Prefijo del número",
+      "prefixHint": "Los números quedan como {example}",
+      "validity": "Válida durante",
+      "days": "días",
+      "terms": "Condiciones por defecto",
+      "termsHint": "El texto del contrato, uno por idioma. Una propuesta usa el del idioma de su contacto.",
+      "saved": "Configuración de propuestas guardada"
+    },
+    "draftExists": "Ya existe un borrador de esta propuesta: aquí está.",
+    "createdBy": "por {name}"
   }
 }

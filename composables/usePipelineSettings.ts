@@ -41,6 +41,8 @@ export const usePipelineSettings = () => {
     reactivatePipeline: (id: string) => run(() => service.updatePipeline(id, { is_active: true })),
     /** What a client of this pipeline gets in the portal (docs/30 §3.2). */
     setPortalModules: (id: string, modules: PortalModuleSettings) => run(() => service.updatePipeline(id, { portal_modules: modules })),
+    /** Where a deal moves when a proposal of it is accepted (docs/32 §4.4); null = it stays. */
+    setProposalAcceptedStage: (id: string, stageId: string | null) => run(() => service.updatePipeline(id, { proposal_accepted_stage_id: stageId })),
     createStage: (pipelineId: string, stage: Partial<PipelineStage>) => run(() => service.createStage(pipelineId, stage)),
     updateStage: (id: string, stage: Partial<PipelineStage>) => run(() => service.updateStage(id, stage)),
     retireStage: (id: string, moveTo: string | null) => run(() => service.retireStage(id, moveTo)),

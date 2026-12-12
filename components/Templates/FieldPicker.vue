@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { computed, onMounted } from 'vue';
+import { computed, onMounted, watch } from 'vue';
 
 /**
  * The list of placeholders an author may insert, with a button per field.
@@ -19,14 +19,17 @@ const props = defineProps<{
   // Placeholders currently in the body that resolve to nothing — highlighted
   // so the author sees which of their own words the engine does not know.
   unknown?: string[];
+  /** The template's system key, for a keyed template's own fields. */
+  templateKey?: string | null;
 }>();
 
 const { t } = useI18n();
-const { fieldCatalog, loadFieldCatalog } = useTemplates();
+const { fieldCatalogOf, loadFieldCatalog } = useTemplates();
 
-onMounted(() => loadFieldCatalog());
+onMounted(() => loadFieldCatalog(props.templateKey ?? null));
+watch(() => props.templateKey, (key) => loadFieldCatalog(key ?? null));
 
-const groups = computed(() => fieldCatalog.value?.groups ?? []);
+const groups = computed(() => fieldCatalogOf(props.templateKey)?.groups ?? []);
 </script>
 
 <template>

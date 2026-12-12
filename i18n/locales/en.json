@@ -27,7 +27,9 @@
     "settingsSpaces": "Spaces",
     "settingsMenus": "Menus",
     "settingsPublicProfile": "Public profile",
-    "events": "Events"
+    "events": "Events",
+    "proposals": "Proposals",
+    "settingsProposals": "Proposals"
   },
   "profileMenu": {
     "myProfile": "My Profile",
@@ -1326,6 +1328,13 @@
         "daysBefore": "days before the event",
         "hint": "After the deadline, or once you approve the menu, only staff can change it.",
         "payments": "Payments"
+      },
+      "proposalAccepted": {
+        "title": "Proposals",
+        "label": "When a proposal is accepted, move the deal to:",
+        "hint": "Automatic is the first stage that opens the client portal, else the first won stage, else the deal stays where it is. An accepted proposal also sets the deal value to its total, and a stage that opens the client portal makes the contact a client.",
+        "auto": "Automatic ({stage})",
+        "autoNone": "Automatic"
       }
     },
     "portal": {
@@ -2094,5 +2103,172 @@
       "cancelled": "Charge cancelled.",
       "plan": "Payment plan created."
     }
+  },
+  "proposals": {
+    "deal": {
+      "title": "Proposals",
+      "new": "New proposal",
+      "none": "No proposals yet.",
+      "link": "Deal"
+    },
+    "untitled": "Untitled proposal",
+    "validUntil": "valid until {date}",
+    "sentOn": "sent {date}",
+    "notFound": "This proposal does not exist or you cannot read it.",
+    "readOnly": "You can read this draft but not change it.",
+    "sentBanner": "Sent. This version can no longer be changed: make a new version to change it.",
+    "declinedBanner": "Declined on {date}",
+    "saved": "Proposal saved",
+    "sentNotice": "Proposal sent",
+    "withdrawn": "Proposal withdrawn",
+    "newVersionCreated": "Version {version} created as a draft",
+    "withdrawTitle": "Withdraw this proposal?",
+    "withdrawBody": "The client can no longer accept it, and any date held for it is released. This cannot be undone; you can still make a new version.",
+    "states": {
+      "draft": "Draft",
+      "sent": "Sent",
+      "accepted": "Accepted",
+      "declined": "Declined",
+      "withdrawn": "Withdrawn",
+      "expired": "Expired"
+    },
+    "actions": {
+      "preview": "Preview PDF",
+      "send": "Send",
+      "newVersion": "New version",
+      "withdraw": "Withdraw",
+      "recordAcceptance": "Record acceptance"
+    },
+    "header": {
+      "title": "Title",
+      "validUntil": "Valid until",
+      "space": "Space",
+      "noSpace": "No space",
+      "startsOn": "From",
+      "endsOn": "To",
+      "guests": "Estimated guests"
+    },
+    "availability": {
+      "free": "Free on these dates",
+      "own": "Held for this deal",
+      "taken": "Taken on these dates",
+      "booking": "Open the booking"
+    },
+    "lines": {
+      "title": "Lines",
+      "none": "No lines yet. Add a space, a menu, an extra or a line of your own.",
+      "kinds": {
+        "space": "Space",
+        "menu": "Menu",
+        "extra": "Extra",
+        "custom": "Line",
+        "discount": "Discount"
+      },
+      "quantity": "Qty",
+      "unitPrice": "Unit price",
+      "discountAmount": "Amount off",
+      "perGuestHint": "Per guest: the quantity follows the estimated guests",
+      "perGuestNote": "Per guest: {n} guests",
+      "perPerson": "{price} per person",
+      "dragHint": "Drag to reorder",
+      "remove": "Remove line",
+      "discountDefault": "Discount",
+      "addSpace": "Space",
+      "addMenu": "Menu",
+      "addExtra": "Extra",
+      "addCustom": "Custom line",
+      "addDiscount": "Discount",
+      "add": "Add",
+      "pick": {
+        "space": "Add a space",
+        "menu": "Add a menu",
+        "extra": "Add an extra",
+        "spaceNone": "No spaces yet",
+        "menuNone": "No active menus",
+        "extraNone": "No catalogue item has a price"
+      }
+    },
+    "terms": {
+      "title": "Terms",
+      "hint": "The contract text the client accepts. A new proposal starts from Settings > Proposals."
+    },
+    "totals": {
+      "title": "Totals",
+      "subtotal": "Subtotal",
+      "discount": "Discount",
+      "taxRate": "Tax rate",
+      "total": "Total"
+    },
+    "paymentTerms": {
+      "title": "Payment terms",
+      "depositPercent": "Deposit",
+      "depositDueDays": "Deposit due (days after acceptance)",
+      "instalments": "Instalments",
+      "balanceDaysBefore": "Balance due (days before the event)",
+      "schedule": "Schedule if accepted today",
+      "noSchedule": "Add lines to see the schedule.",
+      "hint": "On acceptance these become the event’s payment plan."
+    },
+    "documents": {
+      "title": "Documents",
+      "pdf": "PDF",
+      "signedPdf": "Signed PDF",
+      "sha": "SHA-256: {sha}",
+      "download": "Download"
+    },
+    "acceptance": {
+      "title": "Acceptance",
+      "signer": "Signed by",
+      "when": "When",
+      "via": "How",
+      "vias": {
+        "portal": "In the client portal",
+        "staff": "Recorded by staff"
+      },
+      "account": "Account",
+      "note": "Note",
+      "noteHint": "How it was accepted, e.g. signed on paper at the meeting of 12 May",
+      "ip": "IP address",
+      "userAgent": "Browser",
+      "document": "Document SHA-256",
+      "recordTitle": "Record acceptance",
+      "recordBody": "For a client who accepted outside the portal, on paper or by e-mail. The deal moves on and the payment plan is created, as if they had accepted in the portal.",
+      "recorded": "Acceptance recorded"
+    },
+    "send": {
+      "title": "Send this proposal?",
+      "toAccount": "{name} has a client portal account: they get an e-mail at {email} with a link to the proposal in the portal.",
+      "toInvitation": "{name} has no portal account yet: they get an invitation at {email} to create one and read the proposal.",
+      "noEmail": "{name} has no e-mail address. Add one to the contact before sending.",
+      "unknown": "The contact gets an e-mail with the proposal.",
+      "hold": "{space} is held for {dates} until {date}.",
+      "fixed": "Once sent, this version can no longer be changed."
+    },
+    "list": {
+      "title": "Proposals",
+      "subtitle": "Every proposal you can read. A proposal is made from its deal.",
+      "search": "Number, title or contact",
+      "state": "State",
+      "allStates": "All states",
+      "number": "Number",
+      "titleCol": "Title",
+      "contact": "Contact",
+      "validUntil": "Valid until",
+      "total": "Total",
+      "none": "No proposals."
+    },
+    "settings": {
+      "title": "Proposals",
+      "subtitle": "How a new proposal starts. A proposal copies these when it is made; changing them never changes one already made.",
+      "prefix": "Number prefix",
+      "prefixHint": "Numbers look like {example}",
+      "validity": "Valid for",
+      "days": "days",
+      "terms": "Default terms",
+      "termsHint": "The contract text, one per language. A proposal takes the one in its contact’s language.",
+      "saved": "Proposal settings saved"
+    },
+    "draftExists": "A draft of this proposal already exists: here it is.",
+    "createdBy": "by {name}"
   }
 }

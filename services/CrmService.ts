@@ -180,7 +180,7 @@ export class CrmService {
     return this.repository.createPipeline({ name, stages, is_default: isDefault });
   }
 
-  updatePipeline(id: string, payload: { name?: string; is_default?: boolean; is_active?: boolean; portal_modules?: PortalModuleSettings | null }): Promise<Pipeline> {
+  updatePipeline(id: string, payload: { name?: string; is_default?: boolean; is_active?: boolean; portal_modules?: PortalModuleSettings | null; proposal_accepted_stage_id?: string | null }): Promise<Pipeline> {
     return this.repository.updatePipeline(id, payload);
   }
 

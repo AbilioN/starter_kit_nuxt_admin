@@ -71,6 +71,13 @@ const sidebarItem: menu[] = [
     permission: "deal-read",
   },
   {
+    // Named in the help corpus (backend resources/help/en/proposals.md): "Management > Proposals".
+    title: "nav.proposals",
+    icon: "file-text-linear",
+    to: "/proposals",
+    permission: "deal-read",
+  },
+  {
     title: "nav.events",
     icon: "ticket-linear",
     to: "/events",
@@ -165,6 +172,11 @@ const sidebarItem: menu[] = [
         title: "nav.settingsMenus",
         to: "/settings/menus",
         permission: "menu-manage",
+      },
+      {
+        title: "nav.settingsProposals",
+        to: "/settings/proposals",
+        permission: "setting-read",
       },
       {
         title: "nav.settingsPublicProfile",

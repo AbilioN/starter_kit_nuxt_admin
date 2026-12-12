@@ -27,12 +27,19 @@ export const useTemplates = () => {
   // validator all read the same catalog, so one fetch per session rather than
   // one per component — and no chance of the tabs and the picker disagreeing
   // about which languages the tenant runs.
-  const fieldCatalog = useState<TemplateFieldCatalog | null>('templateFieldCatalog', () => null);
+  // One catalogue per template key ('' = a template without one): a keyed
+  // template may have fields of its own (`proposal_document`), and the
+  // server lists them only when given the key.
+  const fieldCatalogs = useState<Record<string, TemplateFieldCatalog>>('templateFieldCatalogs', () => ({}));
+  /** The keyless catalogue, or any loaded one: what is common to all (the languages). */
+  const fieldCatalog = computed<TemplateFieldCatalog | null>(() =>
+    fieldCatalogs.value[''] ?? Object.values(fieldCatalogs.value)[0] ?? null);
+  const fieldCatalogOf = (key?: string | null): TemplateFieldCatalog | null => fieldCatalogs.value[key ?? ''] ?? null;
 
-  const loadFieldCatalog = async (force = false) => {
-    if (fieldCatalog.value && !force) return;
+  const loadFieldCatalog = async (key: string | null = null, force = false) => {
+    if (fieldCatalogs.value[key ?? ''] && !force) return;
     try {
-      fieldCatalog.value = await templateService.getFieldCatalog();
+      fieldCatalogs.value = { ...fieldCatalogs.value, [key ?? '']: await templateService.getFieldCatalog(key) };
     } catch {
       // Non-blocking: without the catalog the author types placeholders by
       // hand, which is exactly how it worked before — never a reason to stop
@@ -53,9 +60,9 @@ export const useTemplates = () => {
 
   const findings = ref<TemplateFindings | null>(null);
 
-  const validateBody = async (body: string | null, subject?: string | null) => {
+  const validateBody = async (body: string | null, subject?: string | null, key?: string | null) => {
     try {
-      findings.value = await templateService.validateBody(body, subject);
+      findings.value = await templateService.validateBody(body, subject, key);
     } catch {
       findings.value = null;
     }
@@ -243,6 +250,7 @@ export const useTemplates = () => {
 
   return {
     fieldCatalog,
+    fieldCatalogOf,
     loadFieldCatalog,
     translations,
     loadTranslations,

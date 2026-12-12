@@ -30,12 +30,12 @@ export class TemplateService {
     return this.repository.getTranslations(id);
   }
 
-  async getFieldCatalog(): Promise<TemplateFieldCatalog> {
-    return this.repository.getFieldCatalog();
+  async getFieldCatalog(key?: string | null): Promise<TemplateFieldCatalog> {
+    return this.repository.getFieldCatalog(key);
   }
 
-  async validateBody(body: string | null, subject?: string | null): Promise<TemplateFindings> {
-    return this.repository.validateBody(body, subject);
+  async validateBody(body: string | null, subject?: string | null, key?: string | null): Promise<TemplateFindings> {
+    return this.repository.validateBody(body, subject, key);
   }
 
   async createTemplate(data: CreateTemplateRequest): Promise<Template> {

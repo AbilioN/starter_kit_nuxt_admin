@@ -109,6 +109,9 @@ export interface Pipeline {
   stages: PipelineStage[];
   /** What a client of this pipeline gets in the portal (docs/30 §3.2); null = the defaults. */
   portal_modules?: PortalModuleSettings | null;
+  /** Where a deal moves when a proposal of it is accepted (docs/32 §4.4); null = it stays. */
+  proposal_accepted_stage_id?: string | null;
+  proposal_accepted_stage?: { id: string; name: string } | null;
 }
 
 export interface CrmLookups {

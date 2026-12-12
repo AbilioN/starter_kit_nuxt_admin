@@ -114,6 +114,33 @@ const doRetire = async () => {
   if (await settings.retireStage(retiring.value.id, retiring.value.deal_count ? moveTo.value : null)) retiring.value = null;
 };
 
+/* ── where an accepted proposal moves the deal (docs/32 §4.4) ──────────── */
+
+/** The setting itself; null = automatic, which the server resolves into `proposal_accepted_stage`. */
+const acceptedStageSaved = computed<string | null>(() => selected.value?.proposal_accepted_stage_id ?? null);
+const acceptedStage = ref<string | null>(null);
+watch(acceptedStageSaved, (saved) => (acceptedStage.value = saved), { immediate: true });
+
+/** Automatic: the first active stage that opens the portal, else the first won one, else the deal stays (docs/32 §4.4). */
+const automaticLabel = computed(() => {
+  const resolved = acceptedStageSaved.value === null ? selected.value?.proposal_accepted_stage?.name : null;
+  return resolved
+    ? t('crm.pipelines.proposalAccepted.auto', { stage: resolved })
+    : t('crm.pipelines.proposalAccepted.autoNone');
+});
+
+const acceptedStageItems = computed(() => [
+  { value: null, title: automaticLabel.value },
+  ...(selected.value?.stages ?? [])
+    .filter(stage => stage.is_active || stage.id === acceptedStageSaved.value)
+    .map(stage => ({ value: stage.id, title: stage.name })),
+]);
+
+const saveAcceptedStage = async () => {
+  if (!selected.value) return;
+  if (!(await settings.setProposalAcceptedStage(selected.value.id, acceptedStage.value))) acceptedStage.value = acceptedStageSaved.value;
+};
+
 /* ── the client portal: what a client of this pipeline gets (docs/30 §3.2) ── */
 
 const modules = reactive<EffectivePortalModules>({ ...PORTAL_MODULE_DEFAULTS });
@@ -220,6 +247,31 @@ onMounted(() => lookups.load(true));
             <v-btn v-if="canManage" class="mt-3" size="small" variant="tonal" prepend-icon="mdi-plus" data-testid="stage-new" @click="openNewStage">{{ t('crm.pipelines.newStage') }}</v-btn>
             <p class="text-caption text-medium-emphasis mt-4 mb-0">{{ t('crm.pipelines.outcomeHelp') }}</p>
           </v-card-text>
+        </v-card>
+
+        <!-- Named in the help corpus (backend resources/help/en/proposals.md): "When a proposal is accepted, move the deal to". -->
+        <v-card elevation="0" border class="mt-4" data-testid="pipeline-proposal-accepted">
+          <v-card-title class="text-subtitle-1">{{ t('crm.pipelines.proposalAccepted.title') }}</v-card-title>
+          <v-card-text>
+            <div class="d-flex align-center flex-wrap ga-2">
+              <span class="text-body-2">{{ t('crm.pipelines.proposalAccepted.label') }}</span>
+              <v-select
+                v-model="acceptedStage"
+                :items="acceptedStageItems"
+                variant="outlined"
+                density="compact"
+                hide-details
+                style="max-width: 280px"
+                :disabled="!canManage"
+                data-testid="pipeline-proposal-stage"
+              />
+            </div>
+            <p class="text-caption text-medium-emphasis mt-2 mb-0">{{ t('crm.pipelines.proposalAccepted.hint') }}</p>
+          </v-card-text>
+          <v-card-actions v-if="canManage">
+            <v-spacer />
+            <v-btn color="primary" variant="flat" :disabled="acceptedStage === acceptedStageSaved" :loading="settings.saving.value" data-testid="pipeline-proposal-stage-save" @click="saveAcceptedStage">{{ t('common.actions.save') }}</v-btn>
+          </v-card-actions>
         </v-card>
 
         <!-- Named in the help corpus (backend resources/help/en/portal.md, menus.md): "Client portal". -->

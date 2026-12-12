@@ -24,6 +24,8 @@ const props = defineProps<{
   // manager attaches files to this id, so it can't do anything until one
   // exists (see the "save first" notice below for the create+positions case).
   templateId?: string;
+  /** A system template's key: it decides which fields exist (`proposal_document`). */
+  templateKey?: string | null;
 }>();
 
 const form = defineModel<TemplateFormData>({ required: true });
@@ -103,9 +105,9 @@ const insertPlaceholder = (placeholder: string) => {
 // Debounced so the check follows typing without a request per keystroke.
 let validateTimer: ReturnType<typeof setTimeout> | null = null;
 
-watch(() => [form.value.body, form.value.subject], () => {
+watch(() => [form.value.body, form.value.subject, props.templateKey], () => {
   if (validateTimer) clearTimeout(validateTimer);
-  validateTimer = setTimeout(() => validateBody(form.value.body, form.value.subject), 600);
+  validateTimer = setTimeout(() => validateBody(form.value.body, form.value.subject, props.templateKey), 600);
 }, { immediate: true });
 </script>
 
@@ -178,7 +180,7 @@ watch(() => [form.value.body, form.value.subject], () => {
             />
           </v-col>
           <v-col v-if="showsFieldPicker" cols="12" md="4">
-            <FieldPicker :unknown="findings?.unknown" @insert="insertPlaceholder" />
+            <FieldPicker :unknown="findings?.unknown" :template-key="templateKey" @insert="insertPlaceholder" />
           </v-col>
         </v-row>
 

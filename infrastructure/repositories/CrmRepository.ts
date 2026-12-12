@@ -117,7 +117,7 @@ export class CrmRepository {
     return (await this.apiClient.post<Envelope<Pipeline>>('/pipelines', payload)).data;
   }
 
-  async updatePipeline(id: string, payload: { name?: string; is_default?: boolean; is_active?: boolean; portal_modules?: PortalModuleSettings | null }): Promise<Pipeline> {
+  async updatePipeline(id: string, payload: { name?: string; is_default?: boolean; is_active?: boolean; portal_modules?: PortalModuleSettings | null; proposal_accepted_stage_id?: string | null }): Promise<Pipeline> {
     return (await this.apiClient.patch<Envelope<Pipeline>>(`/pipelines/${id}`, payload)).data;
   }
 

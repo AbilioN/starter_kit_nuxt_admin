@@ -40,6 +40,8 @@ const translationGroupId = ref<string | null>(null);
 // A system e-mail (it has a key) cannot be deleted, only deactivated: the
 // server refuses, so the button is not offered.
 const isSystem = ref(false);
+/** Its key decides which fields it may use (`proposal_document` has the proposal's). */
+const templateKey = ref<string | null>(null);
 
 const notFound = ref(false);
 const saveError = ref<string | null>(null);
@@ -55,6 +57,7 @@ const load = async () => {
   currentLocale.value = tpl.locale;
   translationGroupId.value = tpl.translation_group_id;
   isSystem.value = !!tpl.key;
+  templateKey.value = tpl.key ?? null;
   form.value = {
     name: tpl.name,
     type: tpl.type,
@@ -228,7 +231,7 @@ watch(templateId, () => {
             <v-progress-circular indeterminate color="primary" />
           </v-overlay>
 
-          <TemplateForm v-model="form" mode="edit" :template-id="templateId" />
+          <TemplateForm v-model="form" mode="edit" :template-id="templateId" :template-key="templateKey" />
 
           <v-alert v-if="saveError" type="error" variant="tonal" density="compact" class="mt-4">
             {{ saveError }}

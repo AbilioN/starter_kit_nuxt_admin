@@ -27,7 +27,9 @@
     "settingsSpaces": "Espaces",
     "settingsMenus": "Menus",
     "settingsPublicProfile": "Profil public",
-    "events": "Événements"
+    "events": "Événements",
+    "proposals": "Propositions",
+    "settingsProposals": "Propositions"
   },
   "profileMenu": {
     "myProfile": "Mon Profil",
@@ -1326,6 +1328,13 @@
         "daysBefore": "jours avant l'événement",
         "hint": "Après la date limite, ou une fois le menu approuvé, seule l'équipe peut le modifier.",
         "payments": "Paiements"
+      },
+      "proposalAccepted": {
+        "title": "Propositions",
+        "label": "Quand une proposition est acceptée, déplacer l’affaire vers :",
+        "hint": "Automatique, c’est la première étape qui ouvre le portail client, sinon la première étape gagnée, sinon l’affaire reste où elle est. Une proposition acceptée fixe aussi la valeur de l’affaire à son total, et une étape qui ouvre le portail client fait du contact un client.",
+        "auto": "Automatique ({stage})",
+        "autoNone": "Automatique"
       }
     },
     "portal": {
@@ -2094,5 +2103,172 @@
       "cancelled": "Échéance annulée.",
       "plan": "Échéancier créé."
     }
+  },
+  "proposals": {
+    "deal": {
+      "title": "Propositions",
+      "new": "Nouvelle proposition",
+      "none": "Aucune proposition pour l’instant.",
+      "link": "Affaire"
+    },
+    "untitled": "Proposition sans titre",
+    "validUntil": "valable jusqu’au {date}",
+    "sentOn": "envoyée le {date}",
+    "notFound": "Cette proposition n’existe pas ou vous ne pouvez pas la lire.",
+    "readOnly": "Vous pouvez lire ce brouillon, mais pas le modifier.",
+    "sentBanner": "Envoyée. Cette version ne peut plus être modifiée : créez une nouvelle version pour la modifier.",
+    "declinedBanner": "Refusée le {date}",
+    "saved": "Proposition enregistrée",
+    "sentNotice": "Proposition envoyée",
+    "withdrawn": "Proposition retirée",
+    "newVersionCreated": "Version {version} créée comme brouillon",
+    "withdrawTitle": "Retirer cette proposition ?",
+    "withdrawBody": "Le client ne pourra plus l’accepter, et la date réservée pour elle est libérée. C’est irréversible ; vous pouvez encore créer une nouvelle version.",
+    "states": {
+      "draft": "Brouillon",
+      "sent": "Envoyée",
+      "accepted": "Acceptée",
+      "declined": "Refusée",
+      "withdrawn": "Retirée",
+      "expired": "Expirée"
+    },
+    "actions": {
+      "preview": "Aperçu du PDF",
+      "send": "Envoyer",
+      "newVersion": "Nouvelle version",
+      "withdraw": "Retirer",
+      "recordAcceptance": "Enregistrer l’acceptation"
+    },
+    "header": {
+      "title": "Titre",
+      "validUntil": "Valable jusqu’au",
+      "space": "Espace",
+      "noSpace": "Aucun espace",
+      "startsOn": "Du",
+      "endsOn": "Au",
+      "guests": "Invités estimés"
+    },
+    "availability": {
+      "free": "Libre à ces dates",
+      "own": "Réservé pour cette affaire",
+      "taken": "Occupé à ces dates",
+      "booking": "Ouvrir la réservation"
+    },
+    "lines": {
+      "title": "Lignes",
+      "none": "Aucune ligne pour l’instant. Ajoutez un espace, un menu, un extra ou une ligne libre.",
+      "kinds": {
+        "space": "Espace",
+        "menu": "Menu",
+        "extra": "Extra",
+        "custom": "Ligne",
+        "discount": "Remise"
+      },
+      "quantity": "Qté",
+      "unitPrice": "Prix unitaire",
+      "discountAmount": "Montant de la remise",
+      "perGuestHint": "Par invité : la quantité suit les invités estimés",
+      "perGuestNote": "Par invité : {n} invités",
+      "perPerson": "{price} par personne",
+      "dragHint": "Glisser pour réordonner",
+      "remove": "Retirer la ligne",
+      "discountDefault": "Remise",
+      "addSpace": "Espace",
+      "addMenu": "Menu",
+      "addExtra": "Extra",
+      "addCustom": "Ligne libre",
+      "addDiscount": "Remise",
+      "add": "Ajouter",
+      "pick": {
+        "space": "Ajouter un espace",
+        "menu": "Ajouter un menu",
+        "extra": "Ajouter un extra",
+        "spaceNone": "Aucun espace pour l’instant",
+        "menuNone": "Aucun menu actif",
+        "extraNone": "Aucun article du catalogue n’a de prix"
+      }
+    },
+    "terms": {
+      "title": "Conditions",
+      "hint": "Le texte du contrat que le client accepte. Une nouvelle proposition part de Paramètres > Propositions."
+    },
+    "totals": {
+      "title": "Totaux",
+      "subtotal": "Sous-total",
+      "discount": "Remise",
+      "taxRate": "Taxe",
+      "total": "Total"
+    },
+    "paymentTerms": {
+      "title": "Conditions de paiement",
+      "depositPercent": "Acompte",
+      "depositDueDays": "Acompte dû (jours après l’acceptation)",
+      "instalments": "Échéances",
+      "balanceDaysBefore": "Solde dû (jours avant l’événement)",
+      "schedule": "Échéancier si acceptée aujourd’hui",
+      "noSchedule": "Ajoutez des lignes pour voir l’échéancier.",
+      "hint": "À l’acceptation, ces conditions deviennent le plan de paiement de l’événement."
+    },
+    "documents": {
+      "title": "Documents",
+      "pdf": "PDF",
+      "signedPdf": "PDF signé",
+      "sha": "SHA-256 : {sha}",
+      "download": "Télécharger"
+    },
+    "acceptance": {
+      "title": "Acceptation",
+      "signer": "Signé par",
+      "when": "Quand",
+      "via": "Comment",
+      "vias": {
+        "portal": "Dans le portail client",
+        "staff": "Enregistrée par l’équipe"
+      },
+      "account": "Compte",
+      "note": "Note",
+      "noteHint": "Comment elle a été acceptée, p. ex. signée sur papier à la réunion du 12 mai",
+      "ip": "Adresse IP",
+      "userAgent": "Navigateur",
+      "document": "SHA-256 du document",
+      "recordTitle": "Enregistrer l’acceptation",
+      "recordBody": "Pour un client qui a accepté hors du portail, sur papier ou par e-mail. L’affaire avance et le plan de paiement est créé, comme s’il avait accepté dans le portail.",
+      "recorded": "Acceptation enregistrée"
+    },
+    "send": {
+      "title": "Envoyer cette proposition ?",
+      "toAccount": "{name} a un compte sur le portail client : il reçoit un e-mail à {email} avec un lien vers la proposition dans le portail.",
+      "toInvitation": "{name} n’a pas encore de compte sur le portail : il reçoit une invitation à {email} pour en créer un et lire la proposition.",
+      "noEmail": "{name} n’a pas d’adresse e-mail. Ajoutez-en une au contact avant d’envoyer.",
+      "unknown": "Le contact reçoit un e-mail avec la proposition.",
+      "hold": "{space} est réservé pour {dates} jusqu’au {date}.",
+      "fixed": "Une fois envoyée, cette version ne peut plus être modifiée."
+    },
+    "list": {
+      "title": "Propositions",
+      "subtitle": "Toutes les propositions que vous pouvez lire. Une proposition se crée depuis son affaire.",
+      "search": "Numéro, titre ou contact",
+      "state": "État",
+      "allStates": "Tous les états",
+      "number": "Numéro",
+      "titleCol": "Titre",
+      "contact": "Contact",
+      "validUntil": "Valable jusqu’au",
+      "total": "Total",
+      "none": "Aucune proposition."
+    },
+    "settings": {
+      "title": "Propositions",
+      "subtitle": "Comment commence une nouvelle proposition. Une proposition copie ces valeurs à sa création ; les modifier ne change jamais une proposition déjà créée.",
+      "prefix": "Préfixe du numéro",
+      "prefixHint": "Les numéros ressemblent à {example}",
+      "validity": "Valable pendant",
+      "days": "jours",
+      "terms": "Conditions par défaut",
+      "termsHint": "Le texte du contrat, un par langue. Une proposition prend celui de la langue de son contact.",
+      "saved": "Paramètres des propositions enregistrés"
+    },
+    "draftExists": "Un brouillon de cette proposition existe déjà : le voici.",
+    "createdBy": "par {name}"
   }
 }
