@@ -1325,6 +1325,7 @@
       "table": "Mesas",
       "row": "Filas de lugares",
       "seating": "Assentos",
+      "shape": "Formas",
       "structure": "Estrutura",
       "zone": "Zonas",
       "service": "Serviço",
@@ -1516,7 +1517,15 @@
       "conflictHint": "Recarregue para ver a versão dele (as suas alterações não salvas perdem-se), ou continue editando e copie primeiro o que precisa.",
       "keepEditing": "Continuar editando",
       "reload": "Recarregar",
-      "unsavedConfirm": "Esta planta tem alterações não salvas. Sair mesmo assim?"
+      "unsavedConfirm": "Esta planta tem alterações não salvas. Sair mesmo assim?",
+      "shapeSeats": "Lugares",
+      "shapeSeatModes": {
+        "none": "Nenhum",
+        "single": "Um lugar",
+        "around": "À volta",
+        "sides": "Dois lados"
+      },
+      "lineColour": "Cor"
     }
   },
   "events": {

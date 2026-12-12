@@ -140,3 +140,56 @@ test('saving over a colleague\'s save is refused and offers a reload', async ({ 
   await expect(page.getByTestId('plan-dirty')).toBeHidden();
   expect((await api.call('GET', `/resources/${space.id}/structure`)).data.version).toBe(1);
 });
+
+test('geometric shapes stand in for furniture, and the seats they take are counted', async ({ page }) => {
+  const space = (await api.call('POST', '/resources', { name: `Lounge ${run}` })).data;
+  const layout = (await api.call('POST', `/resources/${space.id}/layouts`, { name: 'Shapes' })).data;
+
+  await page.goto(`/settings/spaces/layouts/${layout.id}`);
+  await expect(stage(page)).toBeVisible();
+  const seatCount = async () => Number((await page.getByTestId('plan-seats').innerText()).replace(/\D/g, ''));
+
+  // A round table drawn as a circle, six chairs around it. A placed shape
+  // is selected, so the properties panel is its own.
+  await page.getByTestId('palette-shape_circle').click();
+  await clickStageAt(page, 0.3, 0.4);
+  await page.getByTestId('prop-seat-mode-around').click();
+  await page.getByTestId('prop-shape-seat-count').locator('input').fill('6');
+  await page.getByTestId('prop-shape-seat-count').locator('input').press('Tab');
+  await expect.poll(seatCount).toBe(6);
+
+  // An armchair: a rectangle that is one seat, recoloured.
+  await page.getByTestId('palette-shape_rect').click();
+  await clickStageAt(page, 0.6, 0.4);
+  await page.getByTestId('prop-seat-mode-single').click();
+  await page.getByTestId('prop-fill-FCA5A5').click();
+  await expect.poll(seatCount).toBe(7);
+
+  // A triangular bar, no seats.
+  await page.getByTestId('palette-shape_triangle').click();
+  await clickStageAt(page, 0.5, 0.75);
+  await expect.poll(seatCount).toBe(7);
+
+  await page.getByTestId('plan-save').click();
+  await expect(page.getByTestId('plan-dirty')).toBeHidden();
+
+  const saved = (await api.call('GET', `/space-layouts/${layout.id}`)).data;
+  expect(saved.capacity_seated).toBe(7);
+  expect(saved.summary.counts).toEqual(expect.arrayContaining([
+    { type: 'shape_triangle', count: 1 },
+    { type: 'shape_circle', count: 1 },
+    { type: 'chair', count: 7 },
+  ]));
+  const byType = (type: string) => saved.document.elements.find((e: { type: string }) => e.type === type);
+  expect(byType('shape_circle').props).toMatchObject({ seat_mode: 'around', seat_count: 6 });
+  expect(byType('shape_circle').seats).toHaveLength(6);
+  expect(byType('shape_rect').props.seat_mode).toBe('single');
+  expect(byType('shape_rect').style.fill.toUpperCase()).toBe('#FCA5A5');
+  expect(byType('shape_triangle').props?.seat_mode).toBeUndefined();
+  expect(byType('shape_triangle').points).toHaveLength(3);
+
+  // What was saved is what comes back.
+  await page.reload();
+  await expect(stage(page)).toBeVisible();
+  await expect.poll(seatCount).toBe(7);
+});

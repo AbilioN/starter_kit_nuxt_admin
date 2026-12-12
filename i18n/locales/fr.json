@@ -1325,6 +1325,7 @@
       "table": "Tables",
       "row": "Rangées de places",
       "seating": "Sièges",
+      "shape": "Formes",
       "structure": "Structure",
       "zone": "Zones",
       "service": "Service",
@@ -1516,7 +1517,15 @@
       "conflictHint": "Rechargez pour voir sa version (vos modifications non enregistrées sont perdues), ou continuez et copiez d'abord ce dont vous avez besoin.",
       "keepEditing": "Continuer",
       "reload": "Recharger",
-      "unsavedConfirm": "Ce plan a des modifications non enregistrées. Quitter quand même ?"
+      "unsavedConfirm": "Ce plan a des modifications non enregistrées. Quitter quand même ?",
+      "shapeSeats": "Places",
+      "shapeSeatModes": {
+        "none": "Aucune",
+        "single": "Une place",
+        "around": "Autour",
+        "sides": "Deux côtés"
+      },
+      "lineColour": "Couleur"
     }
   },
   "events": {

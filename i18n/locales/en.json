@@ -1325,6 +1325,7 @@
       "table": "Tables",
       "row": "Seat rows",
       "seating": "Seating",
+      "shape": "Shapes",
       "structure": "Structure",
       "zone": "Zones",
       "service": "Service",
@@ -1516,7 +1517,15 @@
       "conflictHint": "Reload to see their version (your unsaved changes are lost), or keep editing and copy what you need first.",
       "keepEditing": "Keep editing",
       "reload": "Reload",
-      "unsavedConfirm": "This plan has unsaved changes. Leave anyway?"
+      "unsavedConfirm": "This plan has unsaved changes. Leave anyway?",
+      "shapeSeats": "Seats",
+      "shapeSeatModes": {
+        "none": "None",
+        "single": "One seat",
+        "around": "Around",
+        "sides": "Two sides"
+      },
+      "lineColour": "Colour"
     }
   },
   "events": {

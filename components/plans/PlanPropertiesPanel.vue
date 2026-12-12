@@ -1,8 +1,13 @@
 <script setup lang="ts">
 import type { PlanEditorState } from '~/composables/usePlanEditor';
 import type { PlanElement, PlanElementType, SeatRule } from '~/types/plans';
-import { reseat, relabelSeats, seatsAreChairs, widthForSeats } from '~/utils/plans/seats';
+import PlanColourField from '~/components/plans/PlanColourField.vue';
+import {
+  reseat, reseatElement, relabelSeats, seatsAreChairs, setShapeSeats, shapeSeatMode, shapeSeatModes,
+  SHAPE_MAX_SEATS, widthForSeats, type ShapeSeatMode,
+} from '~/utils/plans/seats';
 import { round1 } from '~/utils/plans/geometry';
+import { nextTableNumber } from '~/utils/plans/factory';
 
 /**
  * What the selection is, and what can be changed about it. Every edit goes
@@ -49,7 +54,10 @@ const setGeometry = (key: 'x' | 'y' | 'w' | 'h' | 'rotation', value: unknown) =>
     el.points = el.points.map(([px, py]) => (key === 'w' ? [round1(px * factor), py] : [px, round1(py * factor)]));
   }
   el[key] = round1(n);
-  if ((key === 'w' || key === 'h') && rule.value) el.seats = reseat(el, rule.value);
+  if (key === 'w' || key === 'h') {
+    const seats = reseatElement(el, singleType.value);
+    if (seats) el.seats = seats;
+  }
   changed();
 };
 
@@ -68,6 +76,42 @@ const setSeatCount = (value: unknown) => {
     el.w = widthForSeats(r, n, el.w);
     el.seats = reseat(el, r);
   }
+  changed();
+};
+
+/* ── a shape's seats (docs/28 §15.7) ───────────────────────────────────── */
+
+const isShape = computed(() => singleType.value?.category === 'shape');
+const shapeModes = computed<ShapeSeatMode[]>(() => (single.value ? shapeSeatModes(single.value.kind) : []));
+const shapeMode = computed<ShapeSeatMode>(() => (single.value ? shapeSeatMode(single.value) : 'none'));
+const shapeCount = computed(() => Number(single.value?.props?.seat_count ?? single.value?.seats?.length ?? 0));
+
+/**
+ * A seated shape gets a number, like a table, the first time it takes
+ * seats: its seats then read "5 · 2" on a ticket rather than a bare "2"
+ * that every other shape would share.
+ */
+const numberIfUnlabelled = (el: PlanElement) => {
+  if (el.label) return;
+  const n = nextTableNumber(props.editor.doc.value);
+  el.label = String(n);
+  el.props = { ...(el.props ?? {}), table_number: n };
+};
+
+const setShapeMode = (mode: ShapeSeatMode | null) => {
+  const el = single.value;
+  if (!el || !mode || mode === shapeMode.value) return;
+  setShapeSeats(el, mode);
+  if (mode !== 'none') numberIfUnlabelled(el);
+  changed();
+};
+
+const setShapeCount = (value: unknown) => {
+  const el = single.value;
+  const mode = shapeMode.value;
+  if (!el || (mode !== 'around' && mode !== 'sides')) return;
+  const n = Math.floor(num(value, shapeCount.value));
+  setShapeSeats(el, mode, Math.max(mode === 'sides' ? 2 : 1, Math.min(SHAPE_MAX_SEATS, n)));
   changed();
 };
 
@@ -135,6 +179,14 @@ const chairItems = computed(() => props.chairModels.map(type => ({
 
 /* ── style and kind-specific values ───────────────────────────────────── */
 
+/** One value when every selected element shares it; null otherwise. */
+const sharedStyle = (key: 'fill' | 'stroke'): string | null => {
+  const values = new Set(selected.value.map(el => el.style?.[key] ?? null));
+  return values.size === 1 ? [...values][0] : null;
+};
+/** A line has one colour, its stroke; a fill is meaningless on it. */
+const allLines = computed(() => selected.value.length > 0 && selected.value.every(el => el.kind === 'polyline'));
+
 const setStyle = (key: 'fill' | 'stroke', value: string | null) => {
   for (const el of selected.value) el.style = { ...(el.style ?? {}), [key]: value || null };
   changed();
@@ -180,7 +232,6 @@ const setBounds = (key: 'w' | 'h', metres: unknown) => {
 };
 
 const isZone = computed(() => !!single.value && (!!single.value.zone || singleType.value?.category === 'zone'));
-const colourValue = (value: string | null | undefined) => (value && /^#[0-9A-Fa-f]{6}/.test(value) ? value.slice(0, 7) : '#FFFFFF');
 </script>
 
 <template>
@@ -257,6 +308,45 @@ const colourValue = (value: string | null | undefined) => (value && /^#[0-9A-Fa-
           <v-text-field :model-value="single.h" :label="t('plans.editor.depth')" type="number" suffix="cm" variant="outlined" density="compact" :disabled="readonly" @change="(e: Event) => setGeometry('h', (e.target as HTMLInputElement).value)" />
         </div>
         <v-text-field :model-value="single.rotation" :label="t('plans.editor.rotation')" type="number" suffix="°" variant="outlined" density="compact" :disabled="readonly" @change="(e: Event) => setGeometry('rotation', (e.target as HTMLInputElement).value)" />
+
+        <template v-if="isShape && shapeModes.length > 0">
+          <div class="text-caption text-medium-emphasis mb-1">{{ t('plans.editor.shapeSeats') }}</div>
+          <v-chip-group
+            :model-value="shapeMode"
+            mandatory
+            column
+            selected-class="text-primary"
+            class="mb-1"
+            :disabled="readonly"
+            data-testid="prop-seat-mode"
+            @update:model-value="setShapeMode"
+          >
+            <v-chip
+              v-for="m in shapeModes"
+              :key="m"
+              :value="m"
+              size="small"
+              variant="outlined"
+              filter
+              :disabled="readonly"
+              :data-testid="`prop-seat-mode-${m}`"
+            >{{ t(`plans.editor.shapeSeatModes.${m}`) }}</v-chip>
+          </v-chip-group>
+          <v-text-field
+            v-if="shapeMode === 'around' || shapeMode === 'sides'"
+            :model-value="shapeCount"
+            :label="t('plans.editor.seatCount')"
+            type="number"
+            :min="shapeMode === 'sides' ? 2 : 1"
+            :max="SHAPE_MAX_SEATS"
+            variant="outlined"
+            density="compact"
+            class="mb-2"
+            :disabled="readonly"
+            data-testid="prop-shape-seat-count"
+            @change="(e: Event) => setShapeCount((e.target as HTMLInputElement).value)"
+          />
+        </template>
 
         <v-text-field
           v-if="singleType?.category === 'table'"
@@ -371,10 +461,21 @@ const colourValue = (value: string | null | undefined) => (value && /^#[0-9A-Fa-
         @update:model-value="setChair"
       />
 
-      <div class="d-flex ga-2">
-        <v-text-field :model-value="colourValue(single?.style?.fill ?? selected[0]?.style?.fill)" :label="t('plans.editor.fill')" type="color" variant="outlined" density="compact" :disabled="readonly" @change="(e: Event) => setStyle('fill', (e.target as HTMLInputElement).value)" />
-        <v-text-field :model-value="colourValue(single?.style?.stroke ?? selected[0]?.style?.stroke)" :label="t('plans.editor.stroke')" type="color" variant="outlined" density="compact" :disabled="readonly" @change="(e: Event) => setStyle('stroke', (e.target as HTMLInputElement).value)" />
-      </div>
+      <PlanColourField
+        v-if="!allLines"
+        :model-value="sharedStyle('fill')"
+        :label="t('plans.editor.fill')"
+        :disabled="readonly"
+        testid="prop-fill"
+        @update:model-value="(v: string) => setStyle('fill', v)"
+      />
+      <PlanColourField
+        :model-value="sharedStyle('stroke')"
+        :label="allLines ? t('plans.editor.lineColour') : t('plans.editor.stroke')"
+        :disabled="readonly"
+        testid="prop-stroke"
+        @update:model-value="(v: string) => setStyle('stroke', v)"
+      />
 
       <div v-if="!readonly" class="d-flex flex-wrap ga-1 mt-1">
         <v-btn size="small" variant="tonal" prepend-icon="mdi-content-copy" @click="editor.duplicateSelected(10)">{{ t('plans.editor.duplicate') }}</v-btn>

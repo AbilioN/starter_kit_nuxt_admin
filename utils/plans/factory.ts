@@ -74,7 +74,8 @@ export const elementFromType = (
     el.points = [[round1(-w / 2), 0], [round1(w / 2), 0]];
     el.h = thickness;
   } else if (type.kind === 'polygon') {
-    el.points = [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([a, b]) => [round1(a), round1(b)]) as [number, number][];
+    el.points = defaultPoints(type)
+      ?? [[-w / 2, -h / 2], [w / 2, -h / 2], [w / 2, h / 2], [-w / 2, h / 2]].map(([a, b]) => [round1(a), round1(b)]) as [number, number][];
   }
 
   if (type.category === 'table' && type.seat_rule) {
@@ -90,6 +91,21 @@ export const elementFromType = (
 
   return el;
 };
+
+/**
+ * A polygon type that is placed whole rather than drawn — a triangle — names
+ * its points in `defaults.points`, relative to the centre of its default box.
+ * They are scaled to the element's size when it is resized, like any polygon.
+ */
+export const defaultPoints = (type: PlanElementType): [number, number][] | null => {
+  const points = type.defaults?.points;
+  if (!Array.isArray(points) || points.length < 3) return null;
+  return points.map(([x, y]) => [round1(Number(x)), round1(Number(y))] as [number, number]);
+};
+
+/** Drawn point by point (a wall, a room outline, a free shape) rather than placed with one click. */
+export const isDrawnType = (type: PlanElementType): boolean =>
+  type.kind === 'polyline' || (type.kind === 'polygon' && defaultPoints(type) === null);
 
 /** A wall or a polygon from the points a person clicked, in document coordinates. */
 export const elementFromPoints = (

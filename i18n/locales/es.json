@@ -1325,6 +1325,7 @@
       "table": "Mesas",
       "row": "Filas de asientos",
       "seating": "Asientos",
+      "shape": "Formas",
       "structure": "Estructura",
       "zone": "Zonas",
       "service": "Servicio",
@@ -1516,7 +1517,15 @@
       "conflictHint": "Recargue para ver su versión (se pierden sus cambios sin guardar), o siga editando y copie antes lo que necesite.",
       "keepEditing": "Seguir editando",
       "reload": "Recargar",
-      "unsavedConfirm": "Este plano tiene cambios sin guardar. ¿Salir de todos modos?"
+      "unsavedConfirm": "Este plano tiene cambios sin guardar. ¿Salir de todos modos?",
+      "shapeSeats": "Asientos",
+      "shapeSeatModes": {
+        "none": "Ninguno",
+        "single": "Un asiento",
+        "around": "Alrededor",
+        "sides": "Dos lados"
+      },
+      "lineColour": "Color"
     }
   },
   "events": {

@@ -10,8 +10,8 @@ import PlanPalette from '~/components/plans/PlanPalette.vue';
 import PlanPropertiesPanel from '~/components/plans/PlanPropertiesPanel.vue';
 import PlanGenerateDialog from '~/components/plans/PlanGenerateDialog.vue';
 import { boxesIntersect, elementBounds, previewSummary, round1, type PreviewSummary } from '~/utils/plans/geometry';
-import { elementFromPoints, elementFromType, embedIcon } from '~/utils/plans/factory';
-import { reseat } from '~/utils/plans/seats';
+import { elementFromPoints, elementFromType, embedIcon, isDrawnType } from '~/utils/plans/factory';
+import { reseatElement } from '~/utils/plans/seats';
 import { crmErrorMessage, formatDateTime } from '~/utils/crm';
 
 /**
@@ -107,11 +107,9 @@ const cancelTool = () => {
   rubber.value = null;
 };
 
-const isPath = (type: PlanElementType) => type.kind === 'polyline' || type.kind === 'polygon';
-
 /** Places one element of the armed type; Shift keeps the type armed for the next click. */
 const placeAt = (type: PlanElementType, at: [number, number], keepArmed: boolean) => {
-  if (isPath(type)) {
+  if (isDrawnType(type)) {
     tool.value = 'draw';
     drawPoints.value = [at];
     return;
@@ -285,8 +283,8 @@ const onTransformEnd = () => {
     el.rotation = round1(((node.rotation() % 360) + 360) % 360);
     node.scaleX(1);
     node.scaleY(1);
-    const rule = el.type ? typesByKey.value.get(el.type)?.seat_rule ?? null : null;
-    if (rule) el.seats = reseat(el, rule);
+    const seats = reseatElement(el, el.type ? typesByKey.value.get(el.type) : null);
+    if (seats) el.seats = seats;
   }
   transforming.value = [];
   editor.commit();

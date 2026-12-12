@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import type { PlanCategory, PlanElementType } from '~/types/plans';
 import { PLAN_CATEGORIES } from '~/types/plans';
+import { defaultPoints, isDrawnType } from '~/utils/plans/factory';
 
 /**
  * The editor's palette: the catalogue's active types for the layers being
@@ -33,11 +34,27 @@ const onDragStart = (evt: DragEvent, type: PlanElementType) => {
 };
 
 /** A small swatch drawn from the type's own style and icon. */
-const swatch = (type: PlanElementType) => ({
-  background: type.style?.fill ?? '#FFFFFF',
-  borderColor: type.style?.stroke ?? '#334155',
-  borderRadius: type.kind === 'circle' || type.kind === 'ellipse' ? '50%' : '3px',
-});
+const swatch = (type: PlanElementType) => (glyph(type)
+  ? { background: 'transparent', borderColor: 'transparent' }
+  : {
+      background: type.style?.fill ?? '#FFFFFF',
+      borderColor: type.style?.stroke ?? '#334155',
+      borderRadius: type.kind === 'circle' || type.kind === 'ellipse' ? '50%' : '3px',
+    });
+
+/**
+ * Lines and polygons are not boxes: they get their outline instead, in a
+ * 14 × 14 view — a triangle from its own points, a free shape as a pentagon.
+ */
+const glyph = (type: PlanElementType): { points: string | null } | null => {
+  if (type.kind === 'polyline') return { points: null };
+  if (type.kind !== 'polygon') return null;
+  const points = defaultPoints(type);
+  if (!points) return { points: '7,1 13,5.5 11,13 3,13 1,5.5' };
+  const w = type.default_w || 1;
+  const h = type.default_h || 1;
+  return { points: points.map(([x, y]) => `${(7 + (x / w) * 12).toFixed(1)},${(7 + (y / h) * 12).toFixed(1)}`).join(' ') };
+};
 </script>
 
 <template>
@@ -66,9 +83,13 @@ const swatch = (type: PlanElementType) => ({
       >
         <span class="plan-palette__swatch" :style="swatch(type)">
           <svg v-if="type.icon" viewBox="0 0 24 24" width="14" height="14"><path :d="type.icon" :fill="type.style?.stroke ?? '#334155'" /></svg>
+          <svg v-else-if="glyph(type)" viewBox="0 0 14 14" width="16" height="16">
+            <line v-if="!glyph(type)?.points" x1="1" y1="12" x2="13" y2="2" :stroke="type.style?.stroke ?? '#334155'" stroke-width="2" />
+            <polygon v-else :points="glyph(type)?.points ?? ''" :fill="type.style?.fill ?? '#FFFFFF'" :stroke="type.style?.stroke ?? '#334155'" stroke-width="1" />
+          </svg>
         </span>
         <span class="text-body-2 text-truncate">{{ labelOf(type) }}</span>
-        <v-icon v-if="type.kind === 'polyline' || type.kind === 'polygon'" size="x-small" class="ml-auto text-medium-emphasis">mdi-vector-polyline</v-icon>
+        <v-icon v-if="isDrawnType(type)" size="x-small" class="ml-auto text-medium-emphasis" :title="t('plans.editor.drawHint')">mdi-vector-polyline</v-icon>
       </div>
     </div>
     <p v-if="groups.length === 0" class="text-caption text-medium-emphasis">{{ t('plans.editor.paletteEmpty') }}</p>

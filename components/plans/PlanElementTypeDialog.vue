@@ -118,6 +118,10 @@ const submit = () => {
     if (form.text.trim() !== '') defaults.text = form.text.trim();
     defaults.font_size = Number(form.font_size);
   }
+  // A polygon placed whole (the triangle shape) keeps the points it came with:
+  // this form has no field for them, and losing them turns it into a free shape.
+  const points = props.type?.defaults?.points;
+  if (form.kind === 'polygon' && Array.isArray(points) && points.length >= 3) defaults.points = points;
 
   const labels = Object.fromEntries(Object.entries(form.labels).filter(([, v]) => v.trim() !== '').map(([k, v]) => [k, v.trim()]));
   const price = String(form.unit_price ?? '').trim().replace(',', '.');
@@ -131,7 +135,12 @@ const submit = () => {
     default_w: Math.round(Number(form.default_w)),
     default_h: Math.round(Number(form.default_h)),
     seat_rule: rule,
-    style: { fill: form.fill || null, stroke: form.stroke || null },
+    style: {
+      fill: form.fill || null,
+      stroke: form.stroke || null,
+      // Not on the form either: kept, so a save does not reset a line's width.
+      ...(props.type?.style?.stroke_width != null ? { stroke_width: props.type.style.stroke_width } : {}),
+    },
     icon: form.icon.trim() || null,
     defaults: Object.keys(defaults).length > 0 ? defaults : null,
     unit_price: price === '' ? null : price,

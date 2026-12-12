@@ -15,10 +15,11 @@ export type PlanLayer = 'structure' | 'furniture' | 'annotation';
 export const PLAN_LAYERS: PlanLayer[] = ['structure', 'furniture', 'annotation'];
 
 export type PlanCategory =
-  | 'table' | 'row' | 'seating' | 'structure' | 'zone' | 'service' | 'decor' | 'marker' | 'annotation';
+  | 'table' | 'row' | 'seating' | 'shape' | 'structure' | 'zone' | 'service' | 'decor' | 'marker' | 'annotation';
 
+/** In the server's order (PlanElementType::CATEGORIES); the palette groups by it. */
 export const PLAN_CATEGORIES: PlanCategory[] = [
-  'table', 'row', 'seating', 'structure', 'zone', 'service', 'decor', 'marker', 'annotation',
+  'table', 'row', 'seating', 'shape', 'structure', 'zone', 'service', 'decor', 'marker', 'annotation',
 ];
 
 /** A seat, positioned relative to its element's centre and rotated with it. */
@@ -127,6 +128,8 @@ export interface PlanElementDefaults {
   zone?: { standing_per_m2: number };
   text?: string;
   font_size?: number;
+  /** A polygon placed whole (a triangle): its points, relative to the centre of a default_w × default_h box. */
+  points?: [number, number][];
 }
 
 export interface PlanElementType {
