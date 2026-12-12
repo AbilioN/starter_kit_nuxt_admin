@@ -2,6 +2,7 @@
 import CustomFieldValue from '~/components/CustomFields/CustomFieldValue.vue';
 import ActivityTimeline from '~/components/crm/ActivityTimeline.vue';
 import DealFormDialog from '~/components/crm/DealFormDialog.vue';
+import DealEventsCard from '~/components/events/DealEventsCard.vue';
 import { formatDateTime, formatMoney } from '~/utils/crm';
 import type { DealDraft } from '~/types/crm';
 
@@ -21,6 +22,8 @@ const contact = computed(() => (deal.value?.contact && !Array.isArray(deal.value
 
 const canEdit = computed(() => hasPermission('deal-update'));
 const canDelete = computed(() => hasPermission('deal-delete'));
+/** The events list for a deal needs only `deal-read`, which reading this page already took. */
+const canSeeEvents = computed(() => hasPermission('deal-read'));
 
 /** This deal's pipeline, its active stages in order: the stepper. */
 const stages = computed(() => lookups.activeStagesOf(deal.value?.pipeline_id));
@@ -148,6 +151,8 @@ watch(id, (next) => load(next));
               </div>
             </v-card-text>
           </v-card>
+
+          <DealEventsCard v-if="canSeeEvents" :deal-id="deal.id" :can-book="canEdit && deal.outcome !== 'lost'" />
 
           <v-card elevation="0" border>
             <v-card-title class="text-subtitle-1">{{ t('crm.deals.history') }}</v-card-title>

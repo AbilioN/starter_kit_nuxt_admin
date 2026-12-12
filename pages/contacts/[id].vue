@@ -3,6 +3,7 @@ import CustomFieldValue from '~/components/CustomFields/CustomFieldValue.vue';
 import ActivityTimeline from '~/components/crm/ActivityTimeline.vue';
 import ContactFormDialog from '~/components/crm/ContactFormDialog.vue';
 import DealFormDialog from '~/components/crm/DealFormDialog.vue';
+import ContactSeatPurchases from '~/components/events/ContactSeatPurchases.vue';
 import { formatDate, formatDateTime, formatMoney } from '~/utils/crm';
 import type { ContactDraft, DealDraft } from '~/types/crm';
 
@@ -145,6 +146,8 @@ watch(id, (next) => load(next));
               </v-list-item>
             </v-list>
           </v-card>
+
+          <ContactSeatPurchases :contact-id="contact.id" />
 
           <v-card v-if="detail!.appointments.length" elevation="0" border>
             <v-card-title class="text-subtitle-1">{{ t('crm.contacts.appointments') }}</v-card-title>

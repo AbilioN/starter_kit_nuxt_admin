@@ -34,7 +34,10 @@ export default defineNuxtRouteMiddleware((to) => {
     '/data': ['data-import', 'data-export'],
     '/contacts': ['contact-read'],
     '/deals': ['deal-read'],
+    '/events': ['event-read', 'event-manage', 'seat-sell', 'deal-read'],
     '/settings/pipelines': ['deal-read', 'pipeline-manage'],
+    '/settings/spaces': ['resource-read'],
+    '/settings/spaces/catalogue': ['resource-read'],
   }
 
   const requiredPermissions = routePermissions[to.path]

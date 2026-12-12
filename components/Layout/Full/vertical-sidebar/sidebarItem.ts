@@ -71,6 +71,14 @@ const sidebarItem: menu[] = [
     permission: "deal-read",
   },
   {
+    title: "nav.events",
+    icon: "ticket-linear",
+    to: "/events",
+    // A deal's dates (deal-read), the tenant's own events (event-*), and the
+    // box office (seat-sell) all live on this one calendar.
+    permission: ["event-read", "event-manage", "seat-sell", "deal-read"],
+  },
+  {
     title: "nav.agenda",
     icon: "calendar-linear",
     to: "/agenda",
@@ -147,6 +155,11 @@ const sidebarItem: menu[] = [
         title: "nav.settingsPipelines",
         to: "/settings/pipelines",
         permission: ["deal-read", "pipeline-manage"],
+      },
+      {
+        title: "nav.settingsSpaces",
+        to: "/settings/spaces",
+        permission: "resource-read",
       },
     ],
   },

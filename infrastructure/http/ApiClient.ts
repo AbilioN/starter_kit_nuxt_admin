@@ -6,6 +6,9 @@ interface ApiErrorResponse {
   message: string;
   errors?: Record<string, string[]>;
   error?: string;
+  /** The event endpoints' 409s name their reason here (`date_taken`, `seats_taken`, …). */
+  code?: string;
+  data?: unknown;
 }
 
 /**
@@ -28,6 +31,8 @@ export class ApiError extends Error {
     public readonly errors: Record<string, string[]> = {},
     /** A machine-readable code, e.g. `feature_disabled`. */
     public readonly code: string | null = null,
+    /** The body's `data`, when a refusal carries one — a plan save's 409 says who saved in between. */
+    public readonly data: unknown = null,
   ) {
     super(message);
     this.name = 'ApiError';
@@ -159,7 +164,8 @@ export class ApiClient implements IHttpClient {
             errorData.message || `HTTP error! status: ${response.status}`,
             response.status,
             errorData.errors ?? {},
-            errorData.error ?? null,
+            errorData.error ?? errorData.code ?? null,
+            errorData.data ?? null,
           );
         } else {
           throw new Error(`HTTP error! status: ${response.status}`);
