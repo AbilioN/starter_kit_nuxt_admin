@@ -1,6 +1,7 @@
 import { CrmService } from '~/services/CrmService';
 import { crmErrorMessage } from '~/utils/crm';
 import type { PipelineStage } from '~/types/crm';
+import type { PortalModuleSettings } from '~/types/menus';
 
 /**
  * Editing pipelines and stages. Every action reloads the shared lookups, so
@@ -38,6 +39,8 @@ export const usePipelineSettings = () => {
     makeDefault: (id: string) => run(() => service.updatePipeline(id, { is_default: true })),
     retirePipeline: (id: string) => run(() => service.retirePipeline(id)),
     reactivatePipeline: (id: string) => run(() => service.updatePipeline(id, { is_active: true })),
+    /** What a client of this pipeline gets in the portal (docs/30 §3.2). */
+    setPortalModules: (id: string, modules: PortalModuleSettings) => run(() => service.updatePipeline(id, { portal_modules: modules })),
     createStage: (pipelineId: string, stage: Partial<PipelineStage>) => run(() => service.createStage(pipelineId, stage)),
     updateStage: (id: string, stage: Partial<PipelineStage>) => run(() => service.updateStage(id, stage)),
     retireStage: (id: string, moveTo: string | null) => run(() => service.retireStage(id, moveTo)),

@@ -25,6 +25,7 @@
     "deals": "Affaires",
     "settingsPipelines": "Pipelines",
     "settingsSpaces": "Espaces",
+    "settingsMenus": "Menus",
     "settingsPublicProfile": "Profil public",
     "events": "Événements"
   },
@@ -1314,7 +1315,17 @@
         "won": "Gagnée",
         "lost": "Perdue"
       },
-      "starterHint": "Il commence avec Nouvelle, Gagnée et Perdue. Renommez-les et ajoutez les étapes intermédiaires."
+      "starterHint": "Il commence avec Nouvelle, Gagnée et Perdue. Renommez-les et ajoutez les étapes intermédiaires.",
+      "portal": {
+        "title": "Portail client",
+        "subtitle": "Ce qu'un client de ce pipeline peut faire dans le portail, quand une affaire atteint une étape qui l'ouvre. Chaque événement peut le changer.",
+        "guests": "Liste des invités",
+        "seating": "Placement",
+        "menu": "Menu",
+        "closesBefore": "Le menu ferme",
+        "daysBefore": "jours avant l'événement",
+        "hint": "Après la date limite, ou une fois le menu approuvé, seule l'équipe peut le modifier."
+      }
     },
     "portal": {
       "title": "Portail",
@@ -1583,7 +1594,8 @@
     "tabs": {
       "plan": "Plan",
       "seating": "Placement",
-      "boxOffice": "Billetterie"
+      "boxOffice": "Billetterie",
+      "menu": "Menu"
     },
     "fields": {
       "title": "Titre",
@@ -1767,6 +1779,17 @@
     },
     "purchases": {
       "title": "Achats de places"
+    },
+    "portal": {
+      "title": "Portail client",
+      "subtitle": "Ce que le client a dans le portail pour cet événement. « Comme le pipeline » suit le pipeline de l'affaire.",
+      "inherit": "Comme le pipeline",
+      "inheritValue": "Comme le pipeline ({value})",
+      "on": "Activé",
+      "off": "Désactivé",
+      "hint": "Le placement a besoin de la liste des invités : sans la liste, le placement est désactivé aussi.",
+      "reset": "Revenir à celui du pipeline",
+      "saved": "Réglages du portail client enregistrés."
     }
   },
   "portal": {
@@ -1798,6 +1821,170 @@
       "editBranding": "Modifier dans Paramètres > Général",
       "noColour": "Pas de couleur principale",
       "noLogo": "Pas encore de logo"
+    }
+  },
+  "menus": {
+    "states": {
+      "draft": "Brouillon",
+      "submitted": "Envoyé",
+      "approved": "Approuvé"
+    },
+    "tags": {
+      "vegetarian": "Végétarien",
+      "vegan": "Végan",
+      "gluten_free": "Sans gluten",
+      "lactose_free": "Sans lactose"
+    },
+    "rule": {
+      "exactly": "Choisir {n}",
+      "upTo": "Choisir jusqu'à {n}",
+      "between": "Choisir de {min} à {max}"
+    },
+    "fields": {
+      "pricePerPerson": "Prix par personne",
+      "forChildren": "Menu enfant",
+      "forChildrenHint": "Les invités marqués comme enfants mangent le menu enfant quand l'événement en a un.",
+      "perGuest": "Les invités choisissent entre…",
+      "perGuestHint": "Chaque invité reçoit l'un des plats choisis par le client (viande ou poisson).",
+      "servedToEveryone": "Servi à tous",
+      "servedToEveryoneHint": "Chaque plat choisi par le client est servi à tous les invités.",
+      "supplement": "Supplément",
+      "supplementHint": "Par personne, en plus du prix du menu",
+      "dietTags": "Régimes",
+      "allergens": "Allergènes",
+      "photo": "Photo"
+    },
+    "list": {
+      "title": "Menus",
+      "subtitle": "Les menus parmi lesquels vos clients choisissent, dans l'ordre où ils les voient. Faites glisser pour réordonner.",
+      "showRetired": "Afficher les retirés",
+      "new": "Nouveau menu",
+      "retired": "« {name} » retiré.",
+      "reactivated": "« {name} » est de nouveau proposé.",
+      "dragHint": "Faites glisser pour réordonner",
+      "retiredChip": "Retiré",
+      "perPerson": "{price} par personne",
+      "courses": "Aucun plat | 1 plat | {n} plats",
+      "up": "Monter",
+      "down": "Descendre",
+      "retire": "Retirer",
+      "reactivate": "Proposer de nouveau",
+      "empty": "Pas encore de menus. Créez le premier.",
+      "retireTitle": "Retirer « {name} » ?",
+      "retireBody": "Il n'est plus proposé aux clients. Les événements qui l'ont déjà choisi le gardent, et vous pourrez le proposer de nouveau."
+    },
+    "editor": {
+      "newTitle": "Nouveau menu",
+      "notFound": "Ce menu n'existe pas.",
+      "courses": "Plats",
+      "addCourse": "Ajouter un plat",
+      "noCourses": "Pas encore de plats.",
+      "courseName": "Plat",
+      "courseNamePlaceholder": "Entrées, plat principal, dessert…",
+      "moveUp": "Monter",
+      "moveDown": "Descendre",
+      "removeCourse": "Retirer le plat",
+      "clientPicks": "Le client choisit",
+      "min": "Au moins",
+      "max": "Au plus",
+      "dishes": "Choix",
+      "dishName": "Choix",
+      "removeDish": "Retirer le choix",
+      "noDishes": "Pas encore de choix.",
+      "addDish": "Ajouter un choix",
+      "retireHint": "Un plat ou un choix que vous retirez est retiré, pas supprimé : les événements qui l'ont choisi l'affichent toujours.",
+      "noPhoto": "Pas de photo.",
+      "addPhoto": "Ajouter une photo",
+      "replacePhoto": "Remplacer la photo",
+      "removePhoto": "Retirer",
+      "photoHint": "JPG, PNG ou WebP, jusqu'à {mb} Mo. Les clients la voient dans le portail.",
+      "photoType": "Utilisez une image JPG, PNG ou WebP.",
+      "photoSize": "La photo dépasse {mb} Mo.",
+      "photoSaved": "Photo enregistrée.",
+      "photoRemoved": "Photo retirée.",
+      "created": "Menu créé.",
+      "saved": "Menu enregistré.",
+      "fixFirst": "Corrigez d'abord un champ. | Corrigez d'abord {n} champs.",
+      "errors": {
+        "nameRequired": "Le nom est obligatoire.",
+        "tooLong": "{max} caractères au plus.",
+        "courseName": "Nommez le plat.",
+        "choices": "« Au moins » doit valoir 0 ou plus, « au plus » 1 ou plus, et pas moins que « au moins ».",
+        "notEnoughDishes": "Le client doit en choisir {n} : ajoutez au moins autant de choix.",
+        "dishName": "Nommez le choix."
+      }
+    },
+    "event": {
+      "selection": "Sélection",
+      "menu": "Menu",
+      "noneOffered": "Aucun menu n'est proposé pour cet événement. Vérifiez les réglages, ou créez un menu dans Paramètres > Menus.",
+      "noChildMenu": "Pas de menu enfant",
+      "childMenuHint": "Les invités marqués comme enfants le mangent ; sans lui, ils mangent le menu adulte.",
+      "unsaved": "Modifications non enregistrées",
+      "discard": "Annuler les modifications",
+      "saved": "Menu enregistré.",
+      "approve": "Approuver",
+      "approved": "Menu approuvé. Le client ne peut plus le modifier.",
+      "reopen": "Rouvrir",
+      "reopened": "Menu rouvert en brouillon.",
+      "locked": "Fermé pour le client",
+      "closesAt": "Le client peut le modifier jusqu'au {date}",
+      "closedSince": "Fermé pour le client depuis le {date}",
+      "approvedAt": "approuvé le {date}",
+      "submittedAt": "envoyé le {date}",
+      "submittedHint": "Le client a envoyé ce menu. Approuvez-le, ou modifiez-le puis approuvez-le.",
+      "conflict": "Quelqu'un a modifié ce menu entre-temps. Rechargez pour voir sa version ; vos modifications non enregistrées ici sont perdues.",
+      "reload": "Recharger",
+      "dishes": "Le plat de chaque invité",
+      "dishesHint": "Suggéré d'après les marques de chaque invité jusqu'à ce que quelqu'un choisisse. Changez-le ici, ou dans le portail client.",
+      "suggested": "suggéré",
+      "backToSuggestion": "Revenir à la suggestion",
+      "dishSaved": "Plat enregistré.",
+      "noGuests": "Aucun invité n'est encore compté (ceux qui ont dit non sont exclus).",
+      "totals": "Totaux",
+      "adults": "Adultes",
+      "children": "Enfants",
+      "noPlates": "Rien de choisi pour le moment.",
+      "estimate": "Total estimé",
+      "estimateHint": "Une estimation d'après les prix et suppléments : ce n'est pas une facture.",
+      "settings": "Réglages du menu",
+      "settingsSaved": "Réglages du menu enregistrés.",
+      "catalogueError": "La liste des menus n'a pas pu être chargée ; seuls les menus proposés maintenant sont affichés.",
+      "offered": "Menus proposés",
+      "offerEvery": "Tous les menus actifs",
+      "offerSome": "Seulement ceux-ci",
+      "deadline": "Date limite",
+      "closesOn": "Le menu ferme pour le client le",
+      "deadlineHint": "Vide : la date du pipeline ({date}).",
+      "sheet": "Fiche cuisine"
+    },
+    "sheet": {
+      "title": "Fiche cuisine",
+      "print": "Imprimer",
+      "totals": "Assiettes",
+      "noPlates": "Pas encore d'assiettes.",
+      "table": "Table {label}",
+      "guests": "aucun invité | 1 invité | {n} invités",
+      "children": "aucun enfant | 1 enfant | {n} enfants",
+      "unseated": "Sans place",
+      "noGuests": "Aucun invité à servir pour le moment.",
+      "healthNote": "Les notes d'allergies sont des données de santé : utilisez cette fiche pour le service uniquement et n'en gardez pas de copie."
+    },
+    "allergens": {
+      "gluten": "Gluten",
+      "crustaceans": "Crustacés",
+      "eggs": "Œufs",
+      "fish": "Poisson",
+      "peanuts": "Arachides",
+      "soy": "Soja",
+      "milk": "Lait",
+      "nuts": "Fruits à coque",
+      "celery": "Céleri",
+      "mustard": "Moutarde",
+      "sesame": "Sésame",
+      "sulphites": "Sulfites",
+      "lupin": "Lupin",
+      "molluscs": "Mollusques"
     }
   }
 }

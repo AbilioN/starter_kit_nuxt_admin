@@ -39,6 +39,7 @@ export default defineNuxtRouteMiddleware((to) => {
     '/settings/spaces': ['resource-read'],
     '/settings/spaces/catalogue': ['resource-read'],
     '/settings/public-profile': ['setting-read'],
+    '/settings/menus': ['menu-manage'],
   }
 
   const requiredPermissions = routePermissions[to.path]

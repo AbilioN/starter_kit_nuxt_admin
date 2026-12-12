@@ -1,4 +1,5 @@
 import type { PlanAuthor, PlanDocument, PlanSummary } from '~/types/plans';
+import type { EffectivePortalModules, PortalModuleSettings } from '~/types/menus';
 
 /**
  * Events (root docs/28 §3, §9, §14, §15.6): a resource booked for a deal or
@@ -132,6 +133,25 @@ export interface EventDetail extends Omit<EventRow, 'plan'> {
   guests?: EventGuest[];
   prices?: SeatPrice[];
   sales?: SeatSale[];
+  /**
+   * The client portal's modules (docs/30 §3.2): this event's own switches
+   * (any subset; null = as the pipeline), the pipeline's, and the result.
+   */
+  portal_modules?: {
+    override: PortalModuleSettings | null;
+    pipeline: EffectivePortalModules;
+    effective: EffectivePortalModules;
+  } | null;
+  /** Filled by the service from `portal_modules`: read this, never the raw field. */
+  portal?: EventPortal;
+}
+
+export interface EventPortal {
+  override: PortalModuleSettings | null;
+  /** What the deal's pipeline gives; null when the server did not say. */
+  pipeline: EffectivePortalModules | null;
+  /** What the client gets; null when the server did not say. */
+  effective: EffectivePortalModules | null;
 }
 
 export interface EventDraft {

@@ -1,4 +1,5 @@
 import type { CustomFieldDescriptor, CustomFieldValue } from '~/types/custom-fields';
+import type { PortalModuleSettings } from '~/types/menus';
 
 /**
  * Contacts, deals, pipelines and the activity timeline
@@ -106,6 +107,8 @@ export interface Pipeline {
   is_default: boolean;
   is_active: boolean;
   stages: PipelineStage[];
+  /** What a client of this pipeline gets in the portal (docs/30 §3.2); null = the defaults. */
+  portal_modules?: PortalModuleSettings | null;
 }
 
 export interface CrmLookups {

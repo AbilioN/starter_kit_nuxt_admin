@@ -1,5 +1,6 @@
 import { ApiClient } from '../http/ApiClient';
 import type { PlanDocument } from '~/types/plans';
+import type { PortalModuleSettings } from '~/types/menus';
 import type {
   EventDetail,
   EventDraft,
@@ -95,6 +96,16 @@ export class EventRepository {
 
   setPrices(eventId: string, prices: SeatPrice[]): Promise<Envelope<EventDetail>> {
     return this.apiClient.put(`/events/${eventId}/prices`, { prices });
+  }
+
+  /**
+   * This event's switches for the client portal (docs/30 §3.2). Null goes
+   * back to the pipeline's: it travels as `{}`, since the client sends no
+   * body for null, and Laravel reads `null`, `{}` and no body alike as empty
+   * input — an override with no key.
+   */
+  setPortalModules(eventId: string, modules: PortalModuleSettings | null): Promise<Envelope<EventDetail>> {
+    return this.apiClient.patch(`/events/${eventId}/portal-modules`, modules ?? {});
   }
 
   sell(eventId: string, draft: SaleDraft): Promise<Envelope<SeatSale>> {

@@ -3,6 +3,7 @@ import PlanCanvas from '~/components/plans/PlanCanvas.vue';
 import type { EventStore } from '~/composables/useEvent';
 import { parseSeatInput, seatIndex, seatingStates } from '~/utils/events';
 import { GUEST_RSVP, GUEST_TAGS, type EventGuest, type GuestDraft, type GuestRsvp, type GuestTag } from '~/types/events';
+import type { EventMenuView } from '~/types/menus';
 
 /**
  * Guests and where they sit (root docs/28 §9). The seat map shows who sits
@@ -13,7 +14,12 @@ import { GUEST_RSVP, GUEST_TAGS, type EventGuest, type GuestDraft, type GuestRsv
  * Allergy notes reach only people who may edit the event: the server leaves
  * the key out for anyone else, so the field is never shown to them.
  */
-const props = defineProps<{ store: EventStore; editable: boolean }>();
+const props = defineProps<{
+  store: EventStore;
+  editable: boolean;
+  /** The event's menu, when the menu is on (docs/30 §5.3): each guest's dish shows in their row. */
+  menu?: EventMenuView | null;
+}>();
 
 const { t } = useI18n();
 const notification = useNotification();
@@ -26,6 +32,25 @@ const index = computed(() => seatIndex(plan.value.document));
 const occupants = computed(() => detail.value!.seats ?? {});
 const guests = computed(() => detail.value!.guests ?? []);
 const seatedCount = computed(() => guests.value.filter(g => g.seat_id).length);
+
+/**
+ * A guest's dishes in the courses where each guest gets one, as the menu
+ * view says ("Main course: Veal", marked when it is only the suggestion).
+ * Guests who do not eat (rsvp no) are not in the view and show nothing.
+ */
+const dishesOf = (guestId: string): { course: string; dish: string; suggested: boolean }[] => {
+  const view = props.menu;
+  if (!view) return [];
+  const eater = view.guests.find(g => g.guest_id === guestId);
+  if (!eater) return [];
+  const menu = view.menus.find(m => m.id === eater.menu_id);
+  if (!menu) return [];
+  return Object.entries(eater.dishes).flatMap(([groupId, dish]) => {
+    const group = menu.groups.find(g => g.id === groupId);
+    const option = group?.options.find(o => o.id === dish.option_id);
+    return group && option ? [{ course: group.name, dish: option.name, suggested: dish.suggested }] : [];
+  });
+};
 
 const labelOf = (seatId: string | null | undefined) => (seatId ? index.value.seats.get(seatId)?.label ?? seatId : '');
 
@@ -315,6 +340,9 @@ const tagIcon: Record<GuestTag, string> = {
               <span v-if="guest.seat_id" data-testid="guest-seat-label">{{ t('events.seating.seatLabel', { seat: labelOf(guest.seat_id) }) }}</span>
               <span v-else class="text-warning">{{ t('events.seating.notSeated') }}</span>
               <div v-if="guest.allergy_note" class="text-caption text-error"><v-icon size="12">mdi-alert-outline</v-icon> {{ guest.allergy_note }}</div>
+              <div v-for="d in dishesOf(guest.id)" :key="d.course" class="text-caption" data-testid="guest-dish">
+                <v-icon size="12">mdi-silverware-fork-knife</v-icon> {{ d.course }}: {{ d.dish }}<span v-if="d.suggested" class="text-medium-emphasis"> ({{ t('menus.event.suggested') }})</span>
+              </div>
             </v-list-item-subtitle>
             <template v-if="editable" #append>
               <v-btn size="x-small" variant="text" data-testid="guest-seat" @click="openSeat(guest)">{{ t('events.seating.seatAction') }}</v-btn>

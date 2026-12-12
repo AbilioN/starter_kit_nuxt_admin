@@ -2,6 +2,7 @@ import { EventService } from '~/services/EventService';
 import { ApiError } from '~/infrastructure/http/ApiClient';
 import { crmErrorMessage } from '~/utils/crm';
 import type { EventDetail, EventGuest, GuestDraft, PaymentState, SaleDraft, SeatPrice, SeatSale } from '~/types/events';
+import type { PortalModuleSettings } from '~/types/menus';
 
 /** A refusal the screen answers in its own way: `seats_taken` names the seats, `has_sales` counts them. */
 export interface EventRefusal {
@@ -79,6 +80,8 @@ export const useEvent = () => {
   const release = () => replace(() => service.release(id()));
   const setSellsSeats = (on: boolean) => replace(() => service.update(id(), { sells_seats: on }));
   const rename = (title: string | null) => replace(() => service.update(id(), { title }));
+  /** The client portal's switches for this event (docs/30 §3.2); null goes back to the pipeline's. */
+  const setPortalModules = (modules: PortalModuleSettings | null) => replace(() => service.setPortalModules(id(), modules));
 
   // ── Guests and seating ────────────────────────────────────────────────────
 
@@ -132,7 +135,7 @@ export const useEvent = () => {
   return {
     detail, loading, saving, error, refusal, forbidden,
     load, reload,
-    confirm, extendHold, release, setSellsSeats, rename,
+    confirm, extendHold, release, setSellsSeats, rename, setPortalModules,
     addGuests, updateGuest, removeGuest, seat,
     setPrices, sell, setPayment, cancelSale,
     service,

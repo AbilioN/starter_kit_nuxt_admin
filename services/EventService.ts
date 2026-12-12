@@ -2,6 +2,8 @@ import { EventRepository } from '~/infrastructure/repositories/EventRepository';
 import { ApiError } from '~/infrastructure/http/ApiClient';
 import { normaliseDocument } from '~/services/PlanService';
 import type { PlanConflict, PlanDocument } from '~/types/plans';
+import { PORTAL_MODULE_DEFAULTS, type EffectivePortalModules, type PortalModuleSettings } from '~/types/menus';
+import type { EventPortal } from '~/types/events';
 import type {
   EventDetail,
   EventDraft,
@@ -34,9 +36,31 @@ export type EventPlanSaveResult =
   | { ok: false; kind: 'sold'; seats: string[]; message: string }
   | { ok: false; kind: 'invalid'; errors: Record<string, string[]>; message: string };
 
+/**
+ * The client portal's modules for this event (docs/30 §3.2), every part
+ * filled in. An empty override (`{}`, or an object with no known key) is
+ * the same as none.
+ */
+export const portalOf = (detail: EventDetail): EventPortal => {
+  const raw = detail.portal_modules;
+  const full = (value: unknown): EffectivePortalModules | null =>
+    value && typeof value === 'object' && !Array.isArray(value) ? { ...PORTAL_MODULE_DEFAULTS, ...(value as PortalModuleSettings) } : null;
+
+  const override = raw?.override && typeof raw.override === 'object' && !Array.isArray(raw.override)
+    ? Object.fromEntries(Object.entries(raw.override).filter(([key, v]) => v !== null && (key in PORTAL_MODULE_DEFAULTS))) as PortalModuleSettings
+    : null;
+
+  return {
+    override: override && Object.keys(override).length > 0 ? override : null,
+    pipeline: full(raw?.pipeline),
+    effective: full(raw?.effective),
+  };
+};
+
 /** The event screen with its documents filled in, so a reader may rely on them. */
 const normaliseDetail = (detail: EventDetail): EventDetail => ({
   ...detail,
+  portal: portalOf(detail),
   plan: detail.plan
     ? {
         ...detail.plan,
@@ -137,6 +161,10 @@ export class EventService {
 
   async setPrices(eventId: string, prices: SeatPrice[]): Promise<EventDetail> {
     return normaliseDetail((await this.repository.setPrices(eventId, prices)).data);
+  }
+
+  async setPortalModules(eventId: string, modules: PortalModuleSettings | null): Promise<EventDetail> {
+    return normaliseDetail((await this.repository.setPortalModules(eventId, modules)).data);
   }
 
   async sell(eventId: string, draft: SaleDraft): Promise<SeatSale> {

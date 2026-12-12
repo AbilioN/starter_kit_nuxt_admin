@@ -1,5 +1,6 @@
 <script setup lang="ts">
 import type { DealOutcome, Pipeline, PipelineStage } from '~/types/crm';
+import { PORTAL_MODULE_DEFAULTS, type EffectivePortalModules } from '~/types/menus';
 
 definePageMeta({ middleware: ['auth', 'permissions'] });
 
@@ -113,6 +114,34 @@ const doRetire = async () => {
   if (await settings.retireStage(retiring.value.id, retiring.value.deal_count ? moveTo.value : null)) retiring.value = null;
 };
 
+/* ── the client portal: what a client of this pipeline gets (docs/30 §3.2) ── */
+
+const modules = reactive<EffectivePortalModules>({ ...PORTAL_MODULE_DEFAULTS });
+const modulesSaved = computed<EffectivePortalModules>(() => ({ ...PORTAL_MODULE_DEFAULTS, ...(selected.value?.portal_modules ?? {}) }));
+
+watch(modulesSaved, (saved) => Object.assign(modules, saved), { immediate: true });
+
+const modulesDirty = computed(() => (Object.keys(PORTAL_MODULE_DEFAULTS) as (keyof EffectivePortalModules)[])
+  .some(key => modules[key] !== modulesSaved.value[key]));
+
+const closeDaysValid = computed(() => Number.isInteger(Number(modules.menu_close_days)) && Number(modules.menu_close_days) >= 0 && Number(modules.menu_close_days) <= 365);
+
+/** Seating needs the guest list: switching the list off switches seating off with it. */
+const setGuests = (on: boolean | null) => {
+  modules.guests = !!on;
+  if (!on) modules.seating = false;
+};
+
+const saveModules = async () => {
+  if (!selected.value || !closeDaysValid.value) return;
+  await settings.setPortalModules(selected.value.id, {
+    guests: modules.guests,
+    seating: modules.guests && modules.seating,
+    menu: modules.menu,
+    menu_close_days: Number(modules.menu_close_days),
+  });
+};
+
 onMounted(() => lookups.load(true));
 </script>
 
@@ -190,6 +219,39 @@ onMounted(() => lookups.load(true));
             <v-btn v-if="canManage" class="mt-3" size="small" variant="tonal" prepend-icon="mdi-plus" data-testid="stage-new" @click="openNewStage">{{ t('crm.pipelines.newStage') }}</v-btn>
             <p class="text-caption text-medium-emphasis mt-4 mb-0">{{ t('crm.pipelines.outcomeHelp') }}</p>
           </v-card-text>
+        </v-card>
+
+        <!-- Named in the help corpus (backend resources/help/en/portal.md, menus.md): "Client portal". -->
+        <v-card elevation="0" border class="mt-4" data-testid="pipeline-portal">
+          <v-card-title class="text-subtitle-1">{{ t('crm.pipelines.portal.title') }}</v-card-title>
+          <v-card-text>
+            <p class="text-body-2 text-medium-emphasis mb-2">{{ t('crm.pipelines.portal.subtitle') }}</p>
+            <v-switch :model-value="modules.guests" :label="t('crm.pipelines.portal.guests')" color="primary" density="compact" hide-details inset :disabled="!canManage" data-testid="pipeline-portal-guests" @update:model-value="setGuests" />
+            <v-switch v-model="modules.seating" :label="t('crm.pipelines.portal.seating')" color="primary" density="compact" hide-details inset :disabled="!canManage || !modules.guests" data-testid="pipeline-portal-seating" />
+            <v-switch v-model="modules.menu" :label="t('crm.pipelines.portal.menu')" color="primary" density="compact" hide-details inset :disabled="!canManage" data-testid="pipeline-portal-menu" />
+            <div class="d-flex align-center flex-wrap ga-2 mt-2">
+              <span class="text-body-2">{{ t('crm.pipelines.portal.closesBefore') }}</span>
+              <v-text-field
+                v-model.number="modules.menu_close_days"
+                type="number"
+                min="0"
+                max="365"
+                variant="outlined"
+                density="compact"
+                hide-details
+                style="max-width: 96px"
+                :error="!closeDaysValid"
+                :disabled="!canManage || !modules.menu"
+                data-testid="pipeline-portal-close-days"
+              />
+              <span class="text-body-2">{{ t('crm.pipelines.portal.daysBefore') }}</span>
+            </div>
+            <p class="text-caption text-medium-emphasis mt-2 mb-0">{{ t('crm.pipelines.portal.hint') }}</p>
+          </v-card-text>
+          <v-card-actions v-if="canManage">
+            <v-spacer />
+            <v-btn color="primary" variant="flat" :disabled="!modulesDirty || !closeDaysValid" :loading="settings.saving.value" data-testid="pipeline-portal-save" @click="saveModules">{{ t('common.actions.save') }}</v-btn>
+          </v-card-actions>
         </v-card>
       </v-col>
     </v-row>

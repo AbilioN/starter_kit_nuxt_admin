@@ -1,4 +1,5 @@
 import { CrmRepository } from '~/infrastructure/repositories/CrmRepository';
+import type { PortalModuleSettings } from '~/types/menus';
 import type {
   ActivityDraft,
   ActivityRow,
@@ -179,7 +180,7 @@ export class CrmService {
     return this.repository.createPipeline({ name, stages, is_default: isDefault });
   }
 
-  updatePipeline(id: string, payload: { name?: string; is_default?: boolean; is_active?: boolean }): Promise<Pipeline> {
+  updatePipeline(id: string, payload: { name?: string; is_default?: boolean; is_active?: boolean; portal_modules?: PortalModuleSettings | null }): Promise<Pipeline> {
     return this.repository.updatePipeline(id, payload);
   }
 

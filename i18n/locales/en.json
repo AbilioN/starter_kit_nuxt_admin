@@ -25,6 +25,7 @@
     "deals": "Deals",
     "settingsPipelines": "Pipelines",
     "settingsSpaces": "Spaces",
+    "settingsMenus": "Menus",
     "settingsPublicProfile": "Public profile",
     "events": "Events"
   },
@@ -1314,7 +1315,17 @@
         "won": "Won",
         "lost": "Lost"
       },
-      "starterHint": "It starts with New, Won and Lost. Rename them and add the stages in between."
+      "starterHint": "It starts with New, Won and Lost. Rename them and add the stages in between.",
+      "portal": {
+        "title": "Client portal",
+        "subtitle": "What a client of this pipeline can do in the portal, once a deal reaches a stage that opens it. Each event can change it.",
+        "guests": "Guest list",
+        "seating": "Seating",
+        "menu": "Menu",
+        "closesBefore": "Menu closes",
+        "daysBefore": "days before the event",
+        "hint": "After the deadline, or once you approve the menu, only staff can change it."
+      }
     },
     "portal": {
       "title": "Portal",
@@ -1583,7 +1594,8 @@
     "tabs": {
       "plan": "Plan",
       "seating": "Seating",
-      "boxOffice": "Box office"
+      "boxOffice": "Box office",
+      "menu": "Menu"
     },
     "fields": {
       "title": "Title",
@@ -1767,6 +1779,17 @@
     },
     "purchases": {
       "title": "Seat purchases"
+    },
+    "portal": {
+      "title": "Client portal",
+      "subtitle": "What the client gets in the portal for this event. \"As the pipeline\" follows the deal's pipeline.",
+      "inherit": "As the pipeline",
+      "inheritValue": "As the pipeline ({value})",
+      "on": "On",
+      "off": "Off",
+      "hint": "Seating needs the guest list: with the guest list off, seating is off too.",
+      "reset": "Back to the pipeline's",
+      "saved": "Client portal settings saved."
     }
   },
   "portal": {
@@ -1798,6 +1821,170 @@
       "editBranding": "Edit in Settings > General",
       "noColour": "No main colour",
       "noLogo": "No logo yet"
+    }
+  },
+  "menus": {
+    "states": {
+      "draft": "Draft",
+      "submitted": "Submitted",
+      "approved": "Approved"
+    },
+    "tags": {
+      "vegetarian": "Vegetarian",
+      "vegan": "Vegan",
+      "gluten_free": "Gluten-free",
+      "lactose_free": "Lactose-free"
+    },
+    "rule": {
+      "exactly": "Choose {n}",
+      "upTo": "Choose up to {n}",
+      "between": "Choose {min} to {max}"
+    },
+    "fields": {
+      "pricePerPerson": "Price per person",
+      "forChildren": "Children's menu",
+      "forChildrenHint": "Guests tagged as children eat the children's menu when the event has one.",
+      "perGuest": "Guests choose between…",
+      "perGuestHint": "Each guest gets one of the dishes the client picks (meat or fish).",
+      "servedToEveryone": "Served to everyone",
+      "servedToEveryoneHint": "Every dish the client picks is served to every guest.",
+      "supplement": "Supplement",
+      "supplementHint": "Per person, on top of the menu price",
+      "dietTags": "Diet tags",
+      "allergens": "Allergens",
+      "photo": "Photo"
+    },
+    "list": {
+      "title": "Menus",
+      "subtitle": "The menus your clients choose from, in the order they see them. Drag to reorder.",
+      "showRetired": "Show retired",
+      "new": "New menu",
+      "retired": "\"{name}\" retired.",
+      "reactivated": "\"{name}\" is offered again.",
+      "dragHint": "Drag to reorder",
+      "retiredChip": "Retired",
+      "perPerson": "{price} per person",
+      "courses": "No courses | 1 course | {n} courses",
+      "up": "Move up",
+      "down": "Move down",
+      "retire": "Retire",
+      "reactivate": "Offer again",
+      "empty": "No menus yet. Create the first one.",
+      "retireTitle": "Retire \"{name}\"?",
+      "retireBody": "It is no longer offered to clients. Events that already chose it keep it, and you can offer it again later."
+    },
+    "editor": {
+      "newTitle": "New menu",
+      "notFound": "This menu does not exist.",
+      "courses": "Courses",
+      "addCourse": "Add a course",
+      "noCourses": "No courses yet.",
+      "courseName": "Course",
+      "courseNamePlaceholder": "Starters, main course, dessert…",
+      "moveUp": "Move up",
+      "moveDown": "Move down",
+      "removeCourse": "Remove the course",
+      "clientPicks": "The client picks",
+      "min": "At least",
+      "max": "At most",
+      "dishes": "Dishes",
+      "dishName": "Dish",
+      "removeDish": "Remove the dish",
+      "noDishes": "No dishes yet.",
+      "addDish": "Add a dish",
+      "retireHint": "A course or dish you remove is retired, not deleted: events that chose it still show it.",
+      "noPhoto": "No photo.",
+      "addPhoto": "Add a photo",
+      "replacePhoto": "Replace the photo",
+      "removePhoto": "Remove",
+      "photoHint": "JPG, PNG or WebP, up to {mb} MB. Clients see it in the portal.",
+      "photoType": "Use a JPG, PNG or WebP image.",
+      "photoSize": "The photo is larger than {mb} MB.",
+      "photoSaved": "Photo saved.",
+      "photoRemoved": "Photo removed.",
+      "created": "Menu created.",
+      "saved": "Menu saved.",
+      "fixFirst": "Fix one field first. | Fix {n} fields first.",
+      "errors": {
+        "nameRequired": "A name is required.",
+        "tooLong": "At most {max} characters.",
+        "courseName": "Name the course.",
+        "choices": "At least must be 0 or more, at most 1 or more, and not below at least.",
+        "notEnoughDishes": "The client must pick {n}: add that many dishes.",
+        "dishName": "Name the dish."
+      }
+    },
+    "event": {
+      "selection": "Selection",
+      "menu": "Menu",
+      "noneOffered": "No menu is offered for this event. Check the settings, or create a menu in Settings > Menus.",
+      "noChildMenu": "No children's menu",
+      "childMenuHint": "Guests tagged as children eat it; without one they eat the adult menu.",
+      "unsaved": "Unsaved changes",
+      "discard": "Discard",
+      "saved": "Menu saved.",
+      "approve": "Approve",
+      "approved": "Menu approved. The client can no longer change it.",
+      "reopen": "Reopen",
+      "reopened": "Menu reopened as a draft.",
+      "locked": "Locked for the client",
+      "closesAt": "The client can change it until {date}",
+      "closedSince": "Closed for the client since {date}",
+      "approvedAt": "approved {date}",
+      "submittedAt": "submitted {date}",
+      "submittedHint": "The client sent this menu. Approve it, or change it and approve.",
+      "conflict": "Someone changed this menu meanwhile. Reload to see their version; your unsaved changes here are lost.",
+      "reload": "Reload",
+      "dishes": "Each guest's dish",
+      "dishesHint": "Suggested from each guest's tags until someone chooses. Change a dish here, or in the client portal.",
+      "suggested": "suggested",
+      "backToSuggestion": "Back to the suggestion",
+      "dishSaved": "Dish saved.",
+      "noGuests": "No guests are counted yet (guests who said no are left out).",
+      "totals": "Totals",
+      "adults": "Adults",
+      "children": "Children",
+      "noPlates": "Nothing chosen yet.",
+      "estimate": "Estimated total",
+      "estimateHint": "An estimate from the prices and supplements: not an invoice.",
+      "settings": "Menu settings",
+      "settingsSaved": "Menu settings saved.",
+      "catalogueError": "The menu list could not be loaded; only the menus offered now are shown.",
+      "offered": "Menus offered",
+      "offerEvery": "Every active menu",
+      "offerSome": "Only these",
+      "deadline": "Deadline",
+      "closesOn": "The menu closes for the client on",
+      "deadlineHint": "Empty: the pipeline's default ({date}).",
+      "sheet": "Kitchen sheet"
+    },
+    "sheet": {
+      "title": "Kitchen sheet",
+      "print": "Print",
+      "totals": "Plates",
+      "noPlates": "No plates yet.",
+      "table": "Table {label}",
+      "guests": "no guests | 1 guest | {n} guests",
+      "children": "no children | 1 child | {n} children",
+      "unseated": "Not seated",
+      "noGuests": "No guests to serve yet.",
+      "healthNote": "Allergy notes are health data: use this sheet for the service only, and do not keep copies."
+    },
+    "allergens": {
+      "gluten": "Gluten",
+      "crustaceans": "Crustaceans",
+      "eggs": "Eggs",
+      "fish": "Fish",
+      "peanuts": "Peanuts",
+      "soy": "Soy",
+      "milk": "Milk",
+      "nuts": "Nuts",
+      "celery": "Celery",
+      "mustard": "Mustard",
+      "sesame": "Sesame",
+      "sulphites": "Sulphites",
+      "lupin": "Lupin",
+      "molluscs": "Molluscs"
     }
   }
 }

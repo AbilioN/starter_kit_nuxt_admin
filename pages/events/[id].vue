@@ -2,6 +2,9 @@
 import EventPlanTab from '~/components/events/EventPlanTab.vue';
 import EventSeatingTab from '~/components/events/EventSeatingTab.vue';
 import EventBoxOfficeTab from '~/components/events/EventBoxOfficeTab.vue';
+import EventMenuTab from '~/components/events/EventMenuTab.vue';
+import { PORTAL_MODULE_KEYS, type PortalModuleChoice, type PortalModuleKey, type PortalModuleSettings } from '~/types/menus';
+import type { EventPortal } from '~/types/events';
 import { formatDateTime } from '~/utils/crm';
 import { formatEventDates, stateColor } from '~/utils/events';
 
@@ -26,10 +29,64 @@ const event = computed(() => detail.value);
 const canEdit = computed(() => !!event.value?.can.edit && event.value.state !== 'released');
 const plan = computed(() => event.value?.plan ?? null);
 
-const tab = ref<'plan' | 'seating' | 'box-office'>('plan');
+const tab = ref<'plan' | 'seating' | 'box-office' | 'menu'>('plan');
 watch(() => plan.value?.sells_seats, (on) => {
   if (!on && tab.value === 'box-office') tab.value = 'plan';
 });
+
+/* ── the client portal's modules, and the menu (docs/30) ─────────────── */
+
+const portal = computed<EventPortal>(() => event.value?.portal ?? { override: null, pipeline: null, effective: null });
+/** On when the server says so, or this event switches it on. */
+const menuOn = computed(() => portal.value.effective?.menu ?? portal.value.override?.menu ?? false);
+const menu = useEventMenu();
+
+watch([id, menuOn], ([eventId, on]) => {
+  if (on) menu.load(eventId);
+  else if (tab.value === 'menu') tab.value = plan.value ? 'plan' : 'menu';
+}, { immediate: true });
+
+// A guest added, renamed, retagged or removed changes who eats what.
+watch(() => event.value?.guests, () => {
+  if (menuOn.value && menu.view.value) menu.reload();
+});
+
+watch([plan, menuOn], ([p, on]) => {
+  if (!p && on) tab.value = 'menu';
+}, { immediate: true });
+
+const modulesOpen = ref(false);
+const moduleChoice = reactive<Record<PortalModuleKey, PortalModuleChoice>>({ guests: 'inherit', seating: 'inherit', menu: 'inherit' });
+
+const openModules = () => {
+  const override = portal.value.override ?? {};
+  for (const key of PORTAL_MODULE_KEYS) {
+    moduleChoice[key] = override[key] === undefined ? 'inherit' : override[key] ? 'on' : 'off';
+  }
+  modulesOpen.value = true;
+};
+
+/** What "as the pipeline" means here, when the server's answer tells it. */
+const inherited = (key: PortalModuleKey): boolean | null => {
+  const value = portal.value.pipeline?.[key];
+  return typeof value === 'boolean' ? value : null;
+};
+
+const saveModules = async (reset = false) => {
+  let body: PortalModuleSettings | null = null;
+  if (!reset) {
+    const override: PortalModuleSettings = { ...(portal.value.override ?? {}) };
+    for (const key of PORTAL_MODULE_KEYS) {
+      if (moduleChoice[key] === 'inherit') delete override[key];
+      else override[key] = moduleChoice[key] === 'on';
+    }
+    body = Object.keys(override).length > 0 ? override : null;
+  }
+  if (await store.setPortalModules(body)) {
+    modulesOpen.value = false;
+    notification.success(t('events.portal.saved'));
+  }
+};
 
 /* ── state actions ───────────────────────────────────────────────────── */
 
@@ -114,6 +171,7 @@ watch(id, next => store.load(next));
             data-testid="event-sells-seats"
             @update:model-value="toggleSells"
           />
+          <v-btn v-if="event.deal" variant="outlined" prepend-icon="mdi-account-key-outline" data-testid="event-portal" @click="openModules">{{ t('events.portal.title') }}</v-btn>
           <v-btn v-if="event.state === 'held'" color="primary" variant="flat" prepend-icon="mdi-check" :loading="saving" data-testid="event-confirm" @click="doConfirm">{{ t('events.actions.confirm') }}</v-btn>
           <v-btn v-if="event.state === 'held'" variant="outlined" prepend-icon="mdi-timer-plus-outline" data-testid="event-extend" @click="extending = true">{{ t('events.actions.extend') }}</v-btn>
           <v-btn variant="outlined" color="error" prepend-icon="mdi-calendar-remove-outline" data-testid="event-release" @click="releasing = true">{{ t('events.actions.release') }}</v-btn>
@@ -124,34 +182,81 @@ watch(id, next => store.load(next));
         {{ t('events.releasedBanner') }}<span v-if="event.release_reason"> ({{ t(`events.releaseReasons.${event.release_reason}`, event.release_reason) }})</span>
       </v-alert>
 
-      <v-alert v-if="!plan" type="info" variant="tonal" density="compact">{{ t('events.noPlan') }}</v-alert>
+      <v-alert v-if="!plan" type="info" variant="tonal" density="compact" :class="{ 'mb-3': menuOn }">{{ t('events.noPlan') }}</v-alert>
 
-      <template v-else>
+      <template v-if="plan || menuOn">
         <v-tabs v-model="tab" color="primary" class="mb-3">
-          <v-tab value="plan" data-testid="tab-plan"><v-icon start>mdi-floor-plan</v-icon>{{ t('events.tabs.plan') }}</v-tab>
-          <v-tab value="seating" data-testid="tab-seating">
-            <v-icon start>mdi-account-group-outline</v-icon>{{ t('events.tabs.seating') }}
-            <v-chip size="x-small" class="ml-2" variant="tonal">{{ plan.seated_count }}/{{ plan.guest_count }}</v-chip>
-          </v-tab>
-          <v-tab v-if="plan.sells_seats" value="box-office" data-testid="tab-box-office">
-            <v-icon start>mdi-ticket-outline</v-icon>{{ t('events.tabs.boxOffice') }}
-            <v-chip size="x-small" class="ml-2" variant="tonal">{{ plan.sold_count }}</v-chip>
+          <template v-if="plan">
+            <v-tab value="plan" data-testid="tab-plan"><v-icon start>mdi-floor-plan</v-icon>{{ t('events.tabs.plan') }}</v-tab>
+            <v-tab value="seating" data-testid="tab-seating">
+              <v-icon start>mdi-account-group-outline</v-icon>{{ t('events.tabs.seating') }}
+              <v-chip size="x-small" class="ml-2" variant="tonal">{{ plan.seated_count }}/{{ plan.guest_count }}</v-chip>
+            </v-tab>
+            <v-tab v-if="plan.sells_seats" value="box-office" data-testid="tab-box-office">
+              <v-icon start>mdi-ticket-outline</v-icon>{{ t('events.tabs.boxOffice') }}
+              <v-chip size="x-small" class="ml-2" variant="tonal">{{ plan.sold_count }}</v-chip>
+            </v-tab>
+          </template>
+          <v-tab v-if="menuOn" value="menu" data-testid="tab-menu">
+            <v-icon start>mdi-silverware-fork-knife</v-icon>{{ t('events.tabs.menu') }}
+            <v-chip v-if="menu.view.value" size="x-small" class="ml-2" variant="tonal" :data-state="menu.view.value.state">{{ t(`menus.states.${menu.view.value.state}`) }}</v-chip>
           </v-tab>
         </v-tabs>
 
         <v-window v-model="tab">
-          <v-window-item value="plan">
-            <EventPlanTab :store="store" :editable="canEdit" />
-          </v-window-item>
-          <v-window-item value="seating">
-            <EventSeatingTab :store="store" :editable="canEdit" />
-          </v-window-item>
-          <v-window-item v-if="plan.sells_seats" value="box-office">
-            <EventBoxOfficeTab :store="store" :editable="canEdit" />
+          <template v-if="plan">
+            <v-window-item value="plan">
+              <EventPlanTab :store="store" :editable="canEdit" />
+            </v-window-item>
+            <v-window-item value="seating">
+              <EventSeatingTab :store="store" :editable="canEdit" :menu="menuOn ? menu.view.value : null" />
+            </v-window-item>
+            <v-window-item v-if="plan.sells_seats" value="box-office">
+              <EventBoxOfficeTab :store="store" :editable="canEdit" />
+            </v-window-item>
+          </template>
+          <v-window-item v-if="menuOn" value="menu">
+            <EventMenuTab :menu="menu" :editable="canEdit" />
           </v-window-item>
         </v-window>
       </template>
     </template>
+
+    <!-- The client portal's switches for this event (docs/30 §3.2). Named in the help corpus: "Client portal". -->
+    <v-dialog v-model="modulesOpen" max-width="520">
+      <v-card data-testid="event-portal-form">
+        <v-card-title>{{ t('events.portal.title') }}</v-card-title>
+        <v-card-text>
+          <p class="text-body-2 text-medium-emphasis mb-3">{{ t('events.portal.subtitle') }}</p>
+          <div v-for="key in PORTAL_MODULE_KEYS" :key="key" class="d-flex align-center flex-wrap ga-2 mb-2">
+            <span class="text-body-1" style="min-width: 120px">{{ t(`crm.pipelines.portal.${key}`) }}</span>
+            <v-btn-toggle
+              v-model="moduleChoice[key]"
+              mandatory
+              density="compact"
+              variant="outlined"
+              divided
+              color="primary"
+              :disabled="key === 'seating' && moduleChoice.guests === 'off'"
+              :data-testid="`event-portal-${key}`"
+            >
+              <v-btn value="inherit" size="small" :data-testid="`event-portal-${key}-inherit`">
+                {{ inherited(key) === null ? t('events.portal.inherit') : t('events.portal.inheritValue', { value: inherited(key) ? t('events.portal.on') : t('events.portal.off') }) }}
+              </v-btn>
+              <v-btn value="on" size="small" :data-testid="`event-portal-${key}-on`">{{ t('events.portal.on') }}</v-btn>
+              <v-btn value="off" size="small" :data-testid="`event-portal-${key}-off`">{{ t('events.portal.off') }}</v-btn>
+            </v-btn-toggle>
+          </div>
+          <p class="text-caption text-medium-emphasis mb-0">{{ t('events.portal.hint') }}</p>
+        </v-card-text>
+        <v-card-actions>
+          <v-btn v-if="portal.override" variant="text" :loading="saving" data-testid="event-portal-reset" @click="saveModules(true)">{{ t('events.portal.reset') }}</v-btn>
+          <v-spacer />
+          <v-btn variant="text" @click="modulesOpen = false">{{ t('common.actions.cancel') }}</v-btn>
+          <v-btn color="primary" variant="flat" :loading="saving" data-testid="event-portal-save" @click="saveModules()">{{ t('common.actions.save') }}</v-btn>
+        </v-card-actions>
+      </v-card>
+    </v-dialog>
 
     <v-dialog v-model="extending" max-width="400">
       <v-card>
