@@ -38,6 +38,7 @@ export default defineNuxtRouteMiddleware((to) => {
     '/settings/pipelines': ['deal-read', 'pipeline-manage'],
     '/settings/spaces': ['resource-read'],
     '/settings/spaces/catalogue': ['resource-read'],
+    '/settings/public-profile': ['setting-read'],
   }
 
   const requiredPermissions = routePermissions[to.path]

@@ -4,6 +4,7 @@ import type {
   ActivityDraft,
   ActivityRow,
   ContactAppointment,
+  ContactPortal,
   ContactDraft,
   ContactRow,
   CrmLookups,
@@ -43,6 +44,15 @@ export class CrmRepository {
 
   deleteContact(id: string): Promise<unknown> {
     return this.apiClient.delete(`/contacts/${id}`);
+  }
+
+  /** Asks the platform to e-mail the contact an invitation; a new one on every call. */
+  inviteToPortal(id: string): Promise<{ success: boolean; data: { portal: ContactPortal } }> {
+    return this.apiClient.post(`/contacts/${id}/portal-invite`, {});
+  }
+
+  endPortalAccess(id: string): Promise<{ success: boolean; data: { portal: ContactPortal } }> {
+    return this.apiClient.post(`/contacts/${id}/portal-end`, {});
   }
 
   // ── Deals ──────────────────────────────────────────────────────────────────

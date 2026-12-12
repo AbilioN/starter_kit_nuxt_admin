@@ -13,7 +13,9 @@
 #   2. Runs Playwright inside Docker. socat mirrors :3000 and :8006 into the
 #      container, so the page is served from localhost exactly as in a real
 #      browser: the app calls the API at localhost:8006, and any other origin
-#      changes CORS and what the browser sends.
+#      changes CORS and what the browser sends. It mirrors the customer
+#      platform (:8010) and its Mailpit (:8025) too, for the portal tests;
+#      those two need not be running for the rest of the suite.
 #
 # Environment:
 #   BACKEND_DIR  the backend checkout (default: ../starter_kit_backend)
@@ -30,6 +32,8 @@ PANEL_DIR="$(cd "$(dirname "$0")/.." && pwd)"
 BACKEND_DIR="${BACKEND_DIR:-$PANEL_DIR/../starter_kit_backend}"
 PANEL_PORT="${NUXT_PORT:-3000}"
 API_PORT=8006
+PLATFORM_PORT="${PLATFORM_PORT:-8010}"
+MAILPIT_PORT="${MAILPIT_PORT:-8025}"
 HOST_ADDR="${E2E_HOST:-host.docker.internal}"
 
 fail() { echo "e2e: $*" >&2; exit 1; }
@@ -62,9 +66,14 @@ exec docker run --rm --init --ipc=host \
   -e CI="${CI:-}" \
   -e E2E_BASE_URL="http://localhost:$PANEL_PORT" \
   -e E2E_API_URL="http://localhost:$API_PORT/api/admin" \
+  -e E2E_PLATFORM_URL="http://localhost:$PLATFORM_PORT" \
+  -e E2E_MAILPIT_URL="http://localhost:$MAILPIT_PORT" \
   -e PANEL_PORT="$PANEL_PORT" -e API_PORT="$API_PORT" -e HOST_ADDR="$HOST_ADDR" \
+  -e PLATFORM_PORT="$PLATFORM_PORT" -e MAILPIT_PORT="$MAILPIT_PORT" \
   "$IMAGE" sh -c '
     socat TCP-LISTEN:$PANEL_PORT,fork,reuseaddr TCP:$HOST_ADDR:$PANEL_PORT &
     socat TCP-LISTEN:$API_PORT,fork,reuseaddr TCP:$HOST_ADDR:$API_PORT &
+    socat TCP-LISTEN:$PLATFORM_PORT,fork,reuseaddr TCP:$HOST_ADDR:$PLATFORM_PORT &
+    socat TCP-LISTEN:$MAILPIT_PORT,fork,reuseaddr TCP:$HOST_ADDR:$MAILPIT_PORT &
     exec npx playwright test "$@"
   ' sh "$@"

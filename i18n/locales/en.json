@@ -25,6 +25,7 @@
     "deals": "Deals",
     "settingsPipelines": "Pipelines",
     "settingsSpaces": "Spaces",
+    "settingsPublicProfile": "Public profile",
     "events": "Events"
   },
   "profileMenu": {
@@ -1314,6 +1315,37 @@
         "lost": "Lost"
       },
       "starterHint": "It starts with New, Won and Lost. Rename them and add the stages in between."
+    },
+    "portal": {
+      "title": "Portal",
+      "statuses": {
+        "none": "Not invited",
+        "invited": "Invited",
+        "linked": "Linked",
+        "client": "Client",
+        "ended": "Access ended"
+      },
+      "explain": {
+        "none": "Not invited to the client portal yet.",
+        "invited": "Invited: waiting for them to accept the invitation.",
+        "linked": "They have a platform account, but none of their deals has reached a stage that opens the portal yet.",
+        "client": "They can open the client portal and follow their events.",
+        "ended": "Their access to the portal was ended. A deal entering a stage that opens the portal gives it back."
+      },
+      "invitedAt": "Last invited",
+      "linked": "Has a platform account",
+      "endedAt": "Access ended",
+      "pendingWaiting": "One of their deals is at a stage that opens the portal: waiting for them to accept the invitation.",
+      "pendingNoEmail": "One of their deals is at a stage that opens the portal, but there is no e-mail to invite. Add one, then use \"Invite\".",
+      "invite": "Invite",
+      "reinvite": "Send a new invitation",
+      "end": "End access",
+      "invited": "Invitation sent.",
+      "ended": "Portal access ended.",
+      "reinviteTitle": "Send a new invitation?",
+      "reinviteBody": "{email} will receive a new invitation e-mail.",
+      "endTitle": "End portal access?",
+      "endBody": "They lose access to the client portal at once. Their records stay, and a later deal entering a stage that opens the portal gives access again."
     }
   },
   "plans": {
@@ -1384,7 +1416,9 @@
       "bufferAfter": "Buffer after",
       "minutes": "min",
       "holdDays": "Pre-booking lasts (days)",
-      "holdDaysHint": "Used when availability arrives: how long a held date stays blocked."
+      "holdDaysHint": "Used when availability arrives: how long a held date stays blocked.",
+      "customerCanRearrange": "Clients may rearrange the furniture",
+      "customerCanRearrangeHint": "In the plan of their own event in this space. They never change the room's structure or your saved layouts."
     },
     "structure": {
       "title": "Structure",
@@ -1733,6 +1767,37 @@
     },
     "purchases": {
       "title": "Seat purchases"
+    }
+  },
+  "portal": {
+    "profile": {
+      "title": "Public profile",
+      "subtitle": "How your organisation appears in the customer platform's directory, where people find businesses and send them a message.",
+      "listed": "Listed in the directory",
+      "listedHint": "Saving publishes the profile; unticking this and saving removes you from the directory.",
+      "name": "Name",
+      "nameRequired": "A name is required.",
+      "kind": "Kind of business",
+      "kindHint": "Choose one or type your own word.",
+      "kinds": {
+        "weddings": "Weddings",
+        "corporate_events": "Corporate events",
+        "concerts": "Concerts",
+        "venues": "Venues",
+        "other": "Other"
+      },
+      "description": "Description",
+      "city": "City",
+      "publish": "Save and publish",
+      "published": "Public profile published.",
+      "unlisted": "Saved. You are not listed in the directory.",
+      "publishedAt": "Last published {date}",
+      "neverPublished": "Not published yet",
+      "branding": "Logo and colour",
+      "brandingHint": "These come from your organisation's branding; changing them there updates the profile too.",
+      "editBranding": "Edit in Settings > General",
+      "noColour": "No main colour",
+      "noLogo": "No logo yet"
     }
   }
 }

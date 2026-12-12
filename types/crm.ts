@@ -40,6 +40,25 @@ export interface ContactRow {
   masked: boolean;
   consent_given_at?: string | null;
   consent_source?: string | null;
+  /** On the contact's own page only (root docs/29 §5.4). */
+  portal?: ContactPortal;
+}
+
+/**
+ * Where a contact stands with the customer portal. `status` takes the first
+ * that applies: ended, client, linked (a platform account, no access yet),
+ * invited, none.
+ */
+export type PortalStatus = 'none' | 'invited' | 'linked' | 'client' | 'ended';
+
+export interface ContactPortal {
+  status: PortalStatus;
+  invited_at: string | null;
+  linked: boolean;
+  client: boolean;
+  ended_at: string | null;
+  /** A deal stands at a stage that opens the portal, and the contact has no access yet. Meaningful for none, invited and linked. */
+  pending_match: boolean;
 }
 
 export type DealOutcome = 'open' | 'won' | 'lost';

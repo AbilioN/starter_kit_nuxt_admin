@@ -23,13 +23,14 @@ const layouts = computed(() => (resource.value?.layouts ?? [])
 
 /* ── the resource's own data ─────────────────────────────────────────── */
 
-const form = reactive<Required<Pick<ResourceDraft, 'name' | 'description' | 'booking_unit' | 'buffer_before_minutes' | 'buffer_after_minutes' | 'default_hold_days'>>>({
+const form = reactive<Required<Pick<ResourceDraft, 'name' | 'description' | 'booking_unit' | 'buffer_before_minutes' | 'buffer_after_minutes' | 'default_hold_days' | 'customer_can_rearrange'>>>({
   name: '',
   description: '',
   booking_unit: 'day',
   buffer_before_minutes: 0,
   buffer_after_minutes: 0,
   default_hold_days: 7,
+  customer_can_rearrange: false,
 });
 
 watch(resource, (r) => {
@@ -41,6 +42,7 @@ watch(resource, (r) => {
     buffer_before_minutes: r.buffer_before_minutes,
     buffer_after_minutes: r.buffer_after_minutes,
     default_hold_days: r.default_hold_days,
+    customer_can_rearrange: !!r.customer_can_rearrange,
   });
 }, { immediate: true });
 
@@ -55,6 +57,8 @@ const saveData = async () => {
     buffer_before_minutes: Number(form.buffer_before_minutes) || 0,
     buffer_after_minutes: Number(form.buffer_after_minutes) || 0,
     default_hold_days: Math.max(1, Number(form.default_hold_days) || 7),
+    // An adaptable space (root docs/29 §5.5): only a room has a plan to rearrange.
+    ...(isSpace.value ? { customer_can_rearrange: !!form.customer_can_rearrange } : {}),
   }, true);
   if (ok) notification.success(t('common.saved'));
 };
@@ -134,10 +138,22 @@ onMounted(() => spaces.loadResource(id.value));
                 <v-text-field v-model.number="form.buffer_after_minutes" :label="t('plans.resources.bufferAfter')" type="number" min="0" :suffix="t('plans.resources.minutes')" variant="outlined" density="compact" :disabled="!canManage" />
               </div>
               <v-text-field v-model.number="form.default_hold_days" :label="t('plans.resources.holdDays')" :hint="t('plans.resources.holdDaysHint')" persistent-hint type="number" min="1" variant="outlined" density="compact" :disabled="!canManage" />
+              <!-- Named in the help corpus (backend resources/help/en/portal.md, "Adaptable spaces"). -->
+              <v-checkbox
+                v-if="isSpace"
+                v-model="form.customer_can_rearrange"
+                :label="t('plans.resources.customerCanRearrange')"
+                :hint="t('plans.resources.customerCanRearrangeHint')"
+                persistent-hint
+                density="compact"
+                class="mt-2"
+                :disabled="!canManage"
+                data-testid="space-rearrange"
+              />
             </v-card-text>
             <v-card-actions v-if="canManage">
               <v-spacer />
-              <v-btn color="primary" variant="flat" :loading="spaces.saving.value" :disabled="!form.name?.trim()" @click="saveData">{{ t('common.actions.save') }}</v-btn>
+              <v-btn color="primary" variant="flat" :loading="spaces.saving.value" :disabled="!form.name?.trim()" data-testid="resource-save" @click="saveData">{{ t('common.actions.save') }}</v-btn>
             </v-card-actions>
           </v-card>
         </v-col>

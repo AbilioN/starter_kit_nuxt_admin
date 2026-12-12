@@ -170,6 +170,8 @@ export interface Resource {
   default_hold_days: number;
   area_m2: number | string | null;
   structure_version: number;
+  /** Clients may move, add and remove furniture in their own event's plan (root docs/29 §5.5). */
+  customer_can_rearrange?: boolean;
   position: number;
   is_active: boolean;
   layout_count?: number;
@@ -179,7 +181,7 @@ export interface Resource {
 
 export type ResourceDraft = Partial<Pick<Resource,
   'name' | 'kind' | 'description' | 'booking_unit' | 'buffer_before_minutes'
-  | 'buffer_after_minutes' | 'default_hold_days' | 'position' | 'is_active'>>;
+  | 'buffer_after_minutes' | 'default_hold_days' | 'position' | 'is_active' | 'customer_can_rearrange'>>;
 
 export interface SpaceLayout {
   id: string;

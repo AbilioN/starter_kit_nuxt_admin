@@ -3,6 +3,7 @@ import type {
   ActivityDraft,
   ActivityRow,
   ContactDetail,
+  ContactPortal,
   ContactDraft,
   ContactListQuery,
   ContactRow,
@@ -94,6 +95,16 @@ export class CrmService {
 
   async deleteContact(id: string): Promise<void> {
     await this.repository.deleteContact(id);
+  }
+
+  // ── The customer portal (root docs/29 §5.4) ───────────────────────────────
+
+  async inviteToPortal(id: string): Promise<ContactPortal> {
+    return (await this.repository.inviteToPortal(id)).data.portal;
+  }
+
+  async endPortalAccess(id: string): Promise<ContactPortal> {
+    return (await this.repository.endPortalAccess(id)).data.portal;
   }
 
   // ── Deals ──────────────────────────────────────────────────────────────────

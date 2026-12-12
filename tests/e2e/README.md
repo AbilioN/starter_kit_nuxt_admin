@@ -30,7 +30,11 @@ npx playwright show-report         # the HTML report of the last run
 2. It runs Playwright in Docker (`tests/e2e/Dockerfile`), with socat mirroring
    :3000 and :8006 into the container. The page is then served from
    `localhost`, as in a real browser. The app calls the API at
-   `localhost:8006`, and any other origin changes CORS.
+   `localhost:8006`, and any other origin changes CORS. It also mirrors the
+   customer platform (:8010) and its Mailpit (:8025), which `portal.spec.ts`
+   reads from Node. When either is down, the two tests that need them are
+   skipped and the reason is printed. The platform keeps its own database,
+   so the `e2e` tenant's directory entry outlives the reset.
 
 A failed test leaves a screenshot and a trace in `test-results/`. Open the
 trace with `npx playwright show-trace <path>`.

@@ -25,6 +25,7 @@
     "deals": "Negócios",
     "settingsPipelines": "Funis",
     "settingsSpaces": "Espaços",
+    "settingsPublicProfile": "Perfil público",
     "events": "Eventos"
   },
   "profileMenu": {
@@ -1314,6 +1315,37 @@
         "lost": "Perdido"
       },
       "starterHint": "Começa com Novo, Ganho e Perdido. Mude-lhes o nome e acrescente as etapas intermédias."
+    },
+    "portal": {
+      "title": "Portal",
+      "statuses": {
+        "none": "Não convidado",
+        "invited": "Convidado",
+        "linked": "Ligado",
+        "client": "Cliente",
+        "ended": "Acesso terminado"
+      },
+      "explain": {
+        "none": "Ainda não foi convidado para o portal do cliente.",
+        "invited": "Convidado: à espera de que aceite o convite.",
+        "linked": "Tem conta na plataforma, mas nenhum dos seus negócios chegou ainda a uma etapa que abre o portal.",
+        "client": "Pode abrir o portal do cliente e acompanhar os seus eventos.",
+        "ended": "O acesso ao portal foi terminado. Um negócio que entre numa etapa que abre o portal devolve-o."
+      },
+      "invitedAt": "Último convite",
+      "linked": "Tem conta na plataforma",
+      "endedAt": "Acesso terminado",
+      "pendingWaiting": "Um dos seus negócios está numa etapa que abre o portal: à espera de que aceite o convite.",
+      "pendingNoEmail": "Um dos seus negócios está numa etapa que abre o portal, mas não há e-mail para convidar. Acrescente um e use \"Convidar\".",
+      "invite": "Convidar",
+      "reinvite": "Enviar um novo convite",
+      "end": "Terminar acesso",
+      "invited": "Convite enviado.",
+      "ended": "Acesso ao portal terminado.",
+      "reinviteTitle": "Enviar um novo convite?",
+      "reinviteBody": "{email} vai receber um novo e-mail de convite.",
+      "endTitle": "Terminar o acesso ao portal?",
+      "endBody": "Perde o acesso ao portal do cliente de imediato. Os seus registos ficam, e um negócio que entre mais tarde numa etapa que abre o portal volta a dar acesso."
     }
   },
   "plans": {
@@ -1384,7 +1416,9 @@
       "bufferAfter": "Margem depois",
       "minutes": "min",
       "holdDays": "Pré-reserva dura (dias)",
-      "holdDaysHint": "Usado quando a disponibilidade chegar: quanto tempo uma data em pré-reserva fica bloqueada."
+      "holdDaysHint": "Usado quando a disponibilidade chegar: quanto tempo uma data em pré-reserva fica bloqueada.",
+      "customerCanRearrange": "Os clientes podem reorganizar o mobiliário",
+      "customerCanRearrangeHint": "No plano do seu próprio evento neste espaço. Nunca alteram a estrutura da sala nem os layouts guardados."
     },
     "structure": {
       "title": "Estrutura",
@@ -1733,6 +1767,37 @@
     },
     "purchases": {
       "title": "Compras de lugares"
+    }
+  },
+  "portal": {
+    "profile": {
+      "title": "Perfil público",
+      "subtitle": "Como a sua organização aparece no diretório da plataforma de clientes, onde as pessoas encontram empresas e lhes enviam uma mensagem.",
+      "listed": "Listado no diretório",
+      "listedHint": "Guardar publica o perfil; desmarcar e guardar retira-o do diretório.",
+      "name": "Nome",
+      "nameRequired": "O nome é obrigatório.",
+      "kind": "Tipo de negócio",
+      "kindHint": "Escolha um ou escreva a sua própria palavra.",
+      "kinds": {
+        "weddings": "Casamentos",
+        "corporate_events": "Eventos corporativos",
+        "concerts": "Concertos",
+        "venues": "Espaços",
+        "other": "Outro"
+      },
+      "description": "Descrição",
+      "city": "Cidade",
+      "publish": "Guardar e publicar",
+      "published": "Perfil público publicado.",
+      "unlisted": "Guardado. Não está listado no diretório.",
+      "publishedAt": "Publicado pela última vez a {date}",
+      "neverPublished": "Ainda não publicado",
+      "branding": "Logótipo e cor",
+      "brandingHint": "Vêm da identidade visual da sua organização; alterá-los lá também atualiza o perfil.",
+      "editBranding": "Editar em Configurações > Geral",
+      "noColour": "Sem cor principal",
+      "noLogo": "Ainda sem logótipo"
     }
   }
 }

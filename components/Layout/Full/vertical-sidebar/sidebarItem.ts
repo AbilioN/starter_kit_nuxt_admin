@@ -161,6 +161,11 @@ const sidebarItem: menu[] = [
         to: "/settings/spaces",
         permission: "resource-read",
       },
+      {
+        title: "nav.settingsPublicProfile",
+        to: "/settings/public-profile",
+        permission: "setting-read",
+      },
     ],
   },
 ];

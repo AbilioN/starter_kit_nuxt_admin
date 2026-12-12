@@ -25,6 +25,7 @@
     "deals": "Negocios",
     "settingsPipelines": "Embudos",
     "settingsSpaces": "Espacios",
+    "settingsPublicProfile": "Perfil público",
     "events": "Eventos"
   },
   "profileMenu": {
@@ -1314,6 +1315,37 @@
         "lost": "Perdido"
       },
       "starterHint": "Empieza con Nuevo, Ganado y Perdido. Cámbiales el nombre y añade las etapas intermedias."
+    },
+    "portal": {
+      "title": "Portal",
+      "statuses": {
+        "none": "Sin invitar",
+        "invited": "Invitado",
+        "linked": "Vinculado",
+        "client": "Cliente",
+        "ended": "Acceso finalizado"
+      },
+      "explain": {
+        "none": "Aún no se le ha invitado al portal del cliente.",
+        "invited": "Invitado: a la espera de que acepte la invitación.",
+        "linked": "Tiene cuenta en la plataforma, pero ninguno de sus negocios ha llegado aún a una etapa que abra el portal.",
+        "client": "Puede abrir el portal del cliente y seguir sus eventos.",
+        "ended": "Se finalizó su acceso al portal. Un negocio que entre en una etapa que abre el portal se lo devuelve."
+      },
+      "invitedAt": "Última invitación",
+      "linked": "Tiene cuenta en la plataforma",
+      "endedAt": "Acceso finalizado",
+      "pendingWaiting": "Uno de sus negocios está en una etapa que abre el portal: a la espera de que acepte la invitación.",
+      "pendingNoEmail": "Uno de sus negocios está en una etapa que abre el portal, pero no hay e-mail al que invitar. Añada uno y use \"Invitar\".",
+      "invite": "Invitar",
+      "reinvite": "Enviar una nueva invitación",
+      "end": "Finalizar acceso",
+      "invited": "Invitación enviada.",
+      "ended": "Acceso al portal finalizado.",
+      "reinviteTitle": "¿Enviar una nueva invitación?",
+      "reinviteBody": "{email} recibirá un nuevo e-mail de invitación.",
+      "endTitle": "¿Finalizar el acceso al portal?",
+      "endBody": "Pierde el acceso al portal del cliente de inmediato. Sus registros se conservan, y un negocio que entre más tarde en una etapa que abre el portal le devuelve el acceso."
     }
   },
   "plans": {
@@ -1384,7 +1416,9 @@
       "bufferAfter": "Margen después",
       "minutes": "min",
       "holdDays": "La prerreserva dura (días)",
-      "holdDaysHint": "Se usará con la disponibilidad: cuánto tiempo queda bloqueada una fecha prerreservada."
+      "holdDaysHint": "Se usará con la disponibilidad: cuánto tiempo queda bloqueada una fecha prerreservada.",
+      "customerCanRearrange": "Los clientes pueden reorganizar el mobiliario",
+      "customerCanRearrangeHint": "En el plano de su propio evento en este espacio. Nunca cambian la estructura de la sala ni sus distribuciones guardadas."
     },
     "structure": {
       "title": "Estructura",
@@ -1733,6 +1767,37 @@
     },
     "purchases": {
       "title": "Compras de asientos"
+    }
+  },
+  "portal": {
+    "profile": {
+      "title": "Perfil público",
+      "subtitle": "Cómo aparece su organización en el directorio de la plataforma de clientes, donde la gente encuentra empresas y les envía un mensaje.",
+      "listed": "Incluido en el directorio",
+      "listedHint": "Guardar publica el perfil; desmarcarlo y guardar lo retira del directorio.",
+      "name": "Nombre",
+      "nameRequired": "El nombre es obligatorio.",
+      "kind": "Tipo de negocio",
+      "kindHint": "Elija uno o escriba su propia palabra.",
+      "kinds": {
+        "weddings": "Bodas",
+        "corporate_events": "Eventos corporativos",
+        "concerts": "Conciertos",
+        "venues": "Espacios",
+        "other": "Otro"
+      },
+      "description": "Descripción",
+      "city": "Ciudad",
+      "publish": "Guardar y publicar",
+      "published": "Perfil público publicado.",
+      "unlisted": "Guardado. No aparece en el directorio.",
+      "publishedAt": "Publicado por última vez el {date}",
+      "neverPublished": "Aún no publicado",
+      "branding": "Logotipo y color",
+      "brandingHint": "Proceden de la identidad visual de su organización; cambiarlos allí también actualiza el perfil.",
+      "editBranding": "Editar en Configuración > General",
+      "noColour": "Sin color principal",
+      "noLogo": "Aún sin logotipo"
     }
   }
 }

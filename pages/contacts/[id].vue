@@ -4,8 +4,9 @@ import ActivityTimeline from '~/components/crm/ActivityTimeline.vue';
 import ContactFormDialog from '~/components/crm/ContactFormDialog.vue';
 import DealFormDialog from '~/components/crm/DealFormDialog.vue';
 import ContactSeatPurchases from '~/components/events/ContactSeatPurchases.vue';
+import ContactPortalCard from '~/components/crm/ContactPortalCard.vue';
 import { formatDate, formatDateTime, formatMoney } from '~/utils/crm';
-import type { ContactDraft, DealDraft } from '~/types/crm';
+import type { ContactDraft, ContactPortal, DealDraft } from '~/types/crm';
 
 definePageMeta({ middleware: ['auth'] });
 
@@ -59,6 +60,14 @@ const saveDeal = async (draft: DealDraft) => {
     notification.success(t('crm.deals.created'));
     await load(id.value);
   }
+};
+
+/* ── the customer portal ─────────────────────────────────────────────── */
+
+/** The new status at once, then the page again: the client and platform chips follow it. */
+const onPortalChanged = (portal: ContactPortal) => {
+  if (detail.value) detail.value.contact.portal = portal;
+  load(id.value);
 };
 
 const otherValues = computed(() => (detail.value?.custom ?? [])
@@ -118,6 +127,15 @@ watch(id, (next) => load(next));
               </div>
             </v-card-text>
           </v-card>
+
+          <ContactPortalCard
+            v-if="contact.portal"
+            :contact-id="contact.id"
+            :email="contact.email"
+            :portal="contact.portal"
+            :can-edit="canEdit"
+            @changed="onPortalChanged"
+          />
 
           <v-card elevation="0" border class="mb-4" data-testid="contact-deals">
             <v-card-title class="d-flex align-center text-subtitle-1">

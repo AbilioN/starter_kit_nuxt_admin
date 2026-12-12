@@ -25,6 +25,7 @@
     "deals": "Affaires",
     "settingsPipelines": "Pipelines",
     "settingsSpaces": "Espaces",
+    "settingsPublicProfile": "Profil public",
     "events": "Événements"
   },
   "profileMenu": {
@@ -1314,6 +1315,37 @@
         "lost": "Perdue"
       },
       "starterHint": "Il commence avec Nouvelle, Gagnée et Perdue. Renommez-les et ajoutez les étapes intermédiaires."
+    },
+    "portal": {
+      "title": "Portail",
+      "statuses": {
+        "none": "Non invité",
+        "invited": "Invité",
+        "linked": "Lié",
+        "client": "Client",
+        "ended": "Accès terminé"
+      },
+      "explain": {
+        "none": "Pas encore invité au portail client.",
+        "invited": "Invité : en attente de l'acceptation de l'invitation.",
+        "linked": "Il a un compte sur la plateforme, mais aucune de ses affaires n'a encore atteint une étape qui ouvre le portail.",
+        "client": "Il peut ouvrir le portail client et suivre ses événements.",
+        "ended": "Son accès au portail a été terminé. Une affaire qui entre dans une étape qui ouvre le portail le lui rend."
+      },
+      "invitedAt": "Dernière invitation",
+      "linked": "A un compte sur la plateforme",
+      "endedAt": "Accès terminé",
+      "pendingWaiting": "Une de ses affaires est à une étape qui ouvre le portail : en attente de l'acceptation de l'invitation.",
+      "pendingNoEmail": "Une de ses affaires est à une étape qui ouvre le portail, mais il n'y a pas d'e-mail à inviter. Ajoutez-en un, puis utilisez « Inviter ».",
+      "invite": "Inviter",
+      "reinvite": "Envoyer une nouvelle invitation",
+      "end": "Mettre fin à l'accès",
+      "invited": "Invitation envoyée.",
+      "ended": "Accès au portail terminé.",
+      "reinviteTitle": "Envoyer une nouvelle invitation ?",
+      "reinviteBody": "{email} recevra un nouvel e-mail d'invitation.",
+      "endTitle": "Mettre fin à l'accès au portail ?",
+      "endBody": "Il perd immédiatement l'accès au portail client. Ses données restent, et une affaire qui entre plus tard dans une étape qui ouvre le portail lui rend l'accès."
     }
   },
   "plans": {
@@ -1384,7 +1416,9 @@
       "bufferAfter": "Marge après",
       "minutes": "min",
       "holdDays": "La pré-réservation dure (jours)",
-      "holdDaysHint": "Servira avec la disponibilité : combien de temps une date pré-réservée reste bloquée."
+      "holdDaysHint": "Servira avec la disponibilité : combien de temps une date pré-réservée reste bloquée.",
+      "customerCanRearrange": "Les clients peuvent réorganiser le mobilier",
+      "customerCanRearrangeHint": "Dans le plan de leur propre événement dans cet espace. Ils ne modifient jamais la structure de la salle ni vos plans enregistrés."
     },
     "structure": {
       "title": "Structure",
@@ -1733,6 +1767,37 @@
     },
     "purchases": {
       "title": "Achats de places"
+    }
+  },
+  "portal": {
+    "profile": {
+      "title": "Profil public",
+      "subtitle": "Comment votre organisation apparaît dans l'annuaire de la plateforme client, où l'on trouve des entreprises et leur envoie un message.",
+      "listed": "Référencé dans l'annuaire",
+      "listedHint": "Enregistrer publie le profil ; décocher et enregistrer vous retire de l'annuaire.",
+      "name": "Nom",
+      "nameRequired": "Le nom est obligatoire.",
+      "kind": "Type d'activité",
+      "kindHint": "Choisissez-en un ou saisissez votre propre mot.",
+      "kinds": {
+        "weddings": "Mariages",
+        "corporate_events": "Événements d'entreprise",
+        "concerts": "Concerts",
+        "venues": "Lieux",
+        "other": "Autre"
+      },
+      "description": "Description",
+      "city": "Ville",
+      "publish": "Enregistrer et publier",
+      "published": "Profil public publié.",
+      "unlisted": "Enregistré. Vous n'êtes pas référencé dans l'annuaire.",
+      "publishedAt": "Dernière publication le {date}",
+      "neverPublished": "Pas encore publié",
+      "branding": "Logo et couleur",
+      "brandingHint": "Ils viennent de l'identité visuelle de votre organisation ; les modifier là-bas met aussi le profil à jour.",
+      "editBranding": "Modifier dans Paramètres > Général",
+      "noColour": "Pas de couleur principale",
+      "noLogo": "Pas encore de logo"
     }
   }
 }
