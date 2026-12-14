@@ -23,6 +23,7 @@
     "dataTransfer": "Import & export",
     "contacts": "Contacts",
     "deals": "Deals",
+    "sales": "Sales dashboard",
     "settingsPipelines": "Pipelines",
     "settingsSpaces": "Spaces",
     "settingsMenus": "Menus",
@@ -2306,5 +2307,82 @@
       "staff.proposal_expired": "Expiry notice sent to the team",
       "staff.charge_overdue": "Overdue notice sent to the team"
     }
+  },
+  "sales": {
+    "title": "Sales dashboard",
+    "scope": {
+      "all": "Everyone's deals",
+      "own": "Your deals: assigned to you, or unassigned and created by you",
+      "person": "{name}'s deals"
+    },
+    "filters": {
+      "period": "Period",
+      "from": "From",
+      "to": "To",
+      "pipeline": "Pipeline",
+      "allPipelines": "All pipelines",
+      "person": "Person",
+      "everyone": "Everyone",
+      "presets": {
+        "last12": "Last 12 months",
+        "year": "This year",
+        "last90": "Last 90 days",
+        "custom": "Custom"
+      }
+    },
+    "tiles": {
+      "inquiries": "Inquiries",
+      "won": "Won",
+      "winRate": "Win rate",
+      "closed": "{won} won, {lost} lost",
+      "open": "Open pipeline",
+      "openHint": "now",
+      "daysToWin": "Days to win",
+      "days": "{n} days",
+      "median": "Median, creation to won"
+    },
+    "sources": {
+      "title": "Where inquiries come from",
+      "groupBy": "Group by",
+      "bySource": "Source",
+      "source": "Source",
+      "notSet": "Not set",
+      "inquiries": "Inquiries",
+      "won": "Won",
+      "winRate": "Win rate",
+      "value": "Value won"
+    },
+    "funnel": {
+      "title": "Conversion by stage",
+      "hint": "Deals that arrived in the period, by the furthest stage each one reached.",
+      "choosePipeline": "Choose a pipeline to see conversion by stage.",
+      "stage": "Stage",
+      "reached": "Reached",
+      "fromPrevious": "From previous",
+      "now": "There now",
+      "lost": "Lost",
+      "lostFrom": "{n} from {stage}",
+      "unknownStage": "an unknown stage",
+      "reasons": "Most common lost reasons"
+    },
+    "months": {
+      "countsTitle": "Inquiries and wins per month",
+      "valueTitle": "Value won per month ({currency})",
+      "inquiries": "Inquiries",
+      "won": "Won",
+      "value": "Value won ({currency})",
+      "otherCurrencies": "Deals won in {list} are in the table, not in this chart.",
+      "showTable": "Show the numbers",
+      "hideTable": "Hide the numbers",
+      "month": "Month"
+    },
+    "occupancy": {
+      "title": "Spaces, the next 12 months",
+      "hint": "Dates taken per space: confirmed, and held while the hold lasts.",
+      "space": "Space",
+      "held": "+{n} held",
+      "none": "No active spaces."
+    },
+    "empty": "No deals in this period."
   }
 }

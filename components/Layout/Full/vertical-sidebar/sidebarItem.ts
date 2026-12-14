@@ -71,6 +71,13 @@ const sidebarItem: menu[] = [
     permission: "deal-read",
   },
   {
+    // The sales dashboard (root docs/34): over the deals the reader can read.
+    title: "nav.sales",
+    icon: "graph-up-linear",
+    to: "/sales",
+    permission: "deal-read",
+  },
+  {
     // Named in the help corpus (backend resources/help/en/proposals.md): "Management > Proposals".
     title: "nav.proposals",
     icon: "file-text-linear",

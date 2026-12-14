@@ -23,6 +23,7 @@
     "dataTransfer": "Importer et exporter",
     "contacts": "Contacts",
     "deals": "Affaires",
+    "sales": "Indicateurs commerciaux",
     "settingsPipelines": "Pipelines",
     "settingsSpaces": "Espaces",
     "settingsMenus": "Menus",
@@ -2306,5 +2307,82 @@
       "staff.proposal_expired": "Avis d’expiration envoyé à l’équipe",
       "staff.charge_overdue": "Avis de retard envoyé à l’équipe"
     }
+  },
+  "sales": {
+    "title": "Indicateurs commerciaux",
+    "scope": {
+      "all": "Les affaires de tous",
+      "own": "Vos affaires : qui vous sont attribuées, ou sans responsable et créées par vous",
+      "person": "Les affaires de {name}"
+    },
+    "filters": {
+      "period": "Période",
+      "from": "Du",
+      "to": "Au",
+      "pipeline": "Pipeline",
+      "allPipelines": "Tous les pipelines",
+      "person": "Personne",
+      "everyone": "Tout le monde",
+      "presets": {
+        "last12": "12 derniers mois",
+        "year": "Cette année",
+        "last90": "90 derniers jours",
+        "custom": "Personnalisée"
+      }
+    },
+    "tiles": {
+      "inquiries": "Demandes",
+      "won": "Gagnées",
+      "winRate": "Taux de réussite",
+      "closed": "{won} gagnées, {lost} perdues",
+      "open": "Pipeline ouvert",
+      "openHint": "maintenant",
+      "daysToWin": "Jours pour gagner",
+      "days": "{n} jours",
+      "median": "Médiane, de la création au gain"
+    },
+    "sources": {
+      "title": "D’où viennent les demandes",
+      "groupBy": "Regrouper par",
+      "bySource": "Origine",
+      "source": "Origine",
+      "notSet": "Non renseigné",
+      "inquiries": "Demandes",
+      "won": "Gagnées",
+      "winRate": "Taux de réussite",
+      "value": "Valeur gagnée"
+    },
+    "funnel": {
+      "title": "Conversion par étape",
+      "hint": "Affaires arrivées dans la période, selon l’étape la plus avancée atteinte par chacune.",
+      "choosePipeline": "Choisissez un pipeline pour voir la conversion par étape.",
+      "stage": "Étape",
+      "reached": "Atteinte",
+      "fromPrevious": "Depuis la précédente",
+      "now": "Là maintenant",
+      "lost": "Perdues",
+      "lostFrom": "{n} à {stage}",
+      "unknownStage": "une étape inconnue",
+      "reasons": "Motifs de perte les plus fréquents"
+    },
+    "months": {
+      "countsTitle": "Demandes et affaires gagnées par mois",
+      "valueTitle": "Valeur gagnée par mois ({currency})",
+      "inquiries": "Demandes",
+      "won": "Gagnées",
+      "value": "Valeur gagnée ({currency})",
+      "otherCurrencies": "Les affaires gagnées en {list} sont dans le tableau, pas dans ce graphique.",
+      "showTable": "Afficher les chiffres",
+      "hideTable": "Masquer les chiffres",
+      "month": "Mois"
+    },
+    "occupancy": {
+      "title": "Espaces, les 12 prochains mois",
+      "hint": "Dates prises par espace : confirmées, et en option tant que l’option dure.",
+      "space": "Espace",
+      "held": "+{n} en option",
+      "none": "Aucun espace actif."
+    },
+    "empty": "Aucune affaire sur cette période."
   }
 }

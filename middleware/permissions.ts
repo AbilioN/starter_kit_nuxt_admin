@@ -34,6 +34,7 @@ export default defineNuxtRouteMiddleware((to) => {
     '/data': ['data-import', 'data-export'],
     '/contacts': ['contact-read'],
     '/deals': ['deal-read'],
+    '/sales': ['deal-read'],
     '/proposals': ['deal-read'],
     '/events': ['event-read', 'event-manage', 'seat-sell', 'deal-read'],
     '/settings/pipelines': ['deal-read', 'pipeline-manage'],
