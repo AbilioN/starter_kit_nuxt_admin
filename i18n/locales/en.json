@@ -31,7 +31,8 @@
     "events": "Events",
     "proposals": "Proposals",
     "settingsProposals": "Proposals",
-    "settingsReminders": "Reminders"
+    "settingsReminders": "Reminders",
+    "settingsLeadForms": "Lead forms"
   },
   "profileMenu": {
     "myProfile": "My Profile",
@@ -1193,7 +1194,8 @@
         "manual": "Added by hand",
         "import": "Imported",
         "platform": "Platform",
-        "api": "Integration"
+        "api": "Integration",
+        "form": "Website form"
       },
       "client": "Client",
       "clients": "Clients",
@@ -1221,7 +1223,13 @@
       "notYours": "This contact is assigned to someone else.",
       "deleted": "Contact deleted.",
       "deleteTitle": "Delete this contact?",
-      "deleteBody": "A contact with deals, or who is a client, cannot be deleted. Their activity stays in the audit log."
+      "deleteBody": "A contact with deals, or who is a client, cannot be deleted. Their activity stays in the audit log.",
+      "duplicates": {
+        "title": "Possible duplicates",
+        "hint": "Another contact has the same e-mail or phone. Nothing was merged: if it is the same person, move the deal to that contact by editing it.",
+        "email": "Same e-mail",
+        "phone": "Same phone"
+      }
     },
     "deals": {
       "title": "Deals",
@@ -1263,7 +1271,15 @@
       "notYours": "This deal is assigned to someone else.",
       "deleted": "Deal deleted.",
       "deleteTitle": "Delete this deal?",
-      "deleteBody": "It leaves the board and the lists. The audit log keeps a record."
+      "deleteBody": "It leaves the board and the lists. The audit log keeps a record.",
+      "lead": {
+        "title": "From the website form",
+        "form": "Form",
+        "sentAt": "Sent",
+        "page": "Page",
+        "campaign": "Campaign (UTM)",
+        "consent": "Agreed to"
+      }
     },
     "activities": {
       "title": "Activity",
@@ -2345,8 +2361,10 @@
       "title": "Where inquiries come from",
       "groupBy": "Group by",
       "bySource": "Source",
+      "byForm": "Form",
       "source": "Source",
       "notSet": "Not set",
+      "notFromForm": "Not from a form",
       "inquiries": "Inquiries",
       "won": "Won",
       "winRate": "Win rate",
@@ -2384,5 +2402,105 @@
       "none": "No active spaces."
     },
     "empty": "No deals in this period."
+  },
+  "leadForms": {
+    "list": {
+      "title": "Lead forms",
+      "subtitle": "Forms for your own website. Each request becomes a contact and a deal in the first stage, and the responsible person is told.",
+      "new": "New form",
+      "empty": "No forms yet. Create one and put it on your website.",
+      "defaultPipeline": "Default pipeline",
+      "nobody": "Nobody (the owner is told)",
+      "turnedOn": "“{name}” is accepting requests",
+      "turnedOff": "“{name}” is switched off",
+      "columns": {
+        "name": "Form",
+        "language": "Language",
+        "pipeline": "Pipeline",
+        "responsible": "Responsible",
+        "leads": "Leads",
+        "last": "Last lead",
+        "active": "On"
+      }
+    },
+    "sections": {
+      "details": "Details",
+      "fields": "Fields",
+      "texts": "Texts",
+      "share": "Put it on your website"
+    },
+    "details": {
+      "name": "Name",
+      "nameHint": "Only staff see it, e.g. “Website (PT)” or “Wedding fair”.",
+      "locale": "Language of the form",
+      "pipeline": "Pipeline",
+      "pipelineDefault": "The default pipeline",
+      "responsible": "Responsible person",
+      "responsibleNone": "Nobody: the owner is told",
+      "active": "Accepting requests",
+      "notifyByEmail": "Also by e-mail",
+      "notifyHint": "Deals open at the first stage, assigned to the responsible person, who gets the bell (and an e-mail when switched on)."
+    },
+    "fields": {
+      "hint": "The name is always asked. Each field can be required and reworded for this form.",
+      "needsReply": "Ask for an e-mail or a phone, or nobody can reply.",
+      "required": "Required",
+      "label": "Wording on the form",
+      "add": "Add a field",
+      "builtIn": "Built-in",
+      "unavailable": "No longer available",
+      "up": "Move up",
+      "down": "Move down",
+      "remove": "Remove",
+      "hosts": {
+        "deals": "On the deal",
+        "contacts": "On the contact"
+      }
+    },
+    "texts": {
+      "hint": "Shown in {language}. Leave a text blank to use the default shown in grey.",
+      "title": "Title",
+      "intro": "Introduction",
+      "submit_label": "Button",
+      "success_message": "Thank-you message",
+      "consent_label": "Consent sentence",
+      "privacy_url": "Privacy policy link",
+      "redirect_url": "Your own thank-you page",
+      "redirectHint": "Optional. After sending, the visitor goes there instead of seeing the message above."
+    },
+    "share": {
+      "saveFirst": "Save the form to get its link and snippets.",
+      "link": "Link",
+      "linkHint": "For Instagram, e-mail signatures or a QR code.",
+      "script": "Embed with a script",
+      "scriptHint": "Recommended. Fits its height, passes on the page and its UTM tags, and opens your thank-you page.",
+      "iframe": "Embed with an iframe",
+      "iframeHint": "For site builders that do not accept scripts.",
+      "frameTitle": "Contact form",
+      "developers": "For developers",
+      "developersHint": "Post form fields or JSON to this address (JSON answers 201). Field names, * required:",
+      "copy": "Copy",
+      "copied": "Copied",
+      "copyFailed": "Could not copy. Select the text and copy it by hand.",
+      "open": "Open",
+      "preview": "Preview",
+      "previewHint": "Sending the preview creates a real lead.",
+      "regenerate": "New link",
+      "regenerateTitle": "Replace the link?",
+      "regenerateBody": "The current link, script and iframe stop working at once: anyone using them will see “This form is not available”. Use this when a form is being flooded with spam.",
+      "regenerated": "New link ready. Update it on your website."
+    },
+    "editor": {
+      "newTitle": "New lead form",
+      "back": "Back to lead forms",
+      "save": "Save",
+      "saved": "Form saved",
+      "created": "Form created",
+      "notFound": "This form does not exist or was deleted.",
+      "delete": "Delete",
+      "deleteTitle": "Delete this form?",
+      "deleteBody": "The form stops answering at once. The leads it brought stay, and keep saying where they came from.",
+      "deleted": "Form deleted"
+    }
   }
 }

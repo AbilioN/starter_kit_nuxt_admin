@@ -33,7 +33,7 @@ const assignedItems = computed(() => [
 
 const sourceItems = computed(() => [
   { value: '', title: t('crm.common.any') },
-  ...(['manual', 'import', 'platform', 'api'] as ContactSource[]).map(s => ({ value: s, title: t(`crm.contacts.sources.${s}`) })),
+  ...(['manual', 'import', 'platform', 'form', 'api'] as ContactSource[]).map(s => ({ value: s, title: t(`crm.contacts.sources.${s}`) })),
 ]);
 
 const onSort = ({ sort, direction }: { sort: string; direction: 'asc' | 'desc' }) =>

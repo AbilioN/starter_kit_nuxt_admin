@@ -31,7 +31,8 @@
     "events": "Événements",
     "proposals": "Propositions",
     "settingsProposals": "Propositions",
-    "settingsReminders": "Rappels"
+    "settingsReminders": "Rappels",
+    "settingsLeadForms": "Formulaires de demandes"
   },
   "profileMenu": {
     "myProfile": "Mon Profil",
@@ -1193,7 +1194,8 @@
         "manual": "Ajouté à la main",
         "import": "Importé",
         "platform": "Plateforme",
-        "api": "Intégration"
+        "api": "Intégration",
+        "form": "Formulaire du site"
       },
       "client": "Client",
       "clients": "Clients",
@@ -1221,7 +1223,13 @@
       "notYours": "Ce contact est attribué à quelqu'un d'autre.",
       "deleted": "Contact supprimé.",
       "deleteTitle": "Supprimer ce contact ?",
-      "deleteBody": "Un contact qui a des affaires, ou qui est client, ne peut pas être supprimé. Son activité reste dans le journal d'audit."
+      "deleteBody": "Un contact qui a des affaires, ou qui est client, ne peut pas être supprimé. Son activité reste dans le journal d'audit.",
+      "duplicates": {
+        "title": "Doublons possibles",
+        "hint": "Un autre contact a le même e-mail ou téléphone. Rien n’a été fusionné : s’il s’agit de la même personne, déplacez l’affaire vers ce contact en la modifiant.",
+        "email": "Même e-mail",
+        "phone": "Même téléphone"
+      }
     },
     "deals": {
       "title": "Affaires",
@@ -1263,7 +1271,15 @@
       "notYours": "Cette affaire est attribuée à quelqu'un d'autre.",
       "deleted": "Affaire supprimée.",
       "deleteTitle": "Supprimer cette affaire ?",
-      "deleteBody": "Elle quitte le tableau et les listes. Le journal d'audit en garde une trace."
+      "deleteBody": "Elle quitte le tableau et les listes. Le journal d'audit en garde une trace.",
+      "lead": {
+        "title": "Depuis le formulaire du site",
+        "form": "Formulaire",
+        "sentAt": "Envoyé",
+        "page": "Page",
+        "campaign": "Campagne (UTM)",
+        "consent": "A accepté"
+      }
     },
     "activities": {
       "title": "Activité",
@@ -2345,8 +2361,10 @@
       "title": "D’où viennent les demandes",
       "groupBy": "Regrouper par",
       "bySource": "Origine",
+      "byForm": "Formulaire",
       "source": "Origine",
       "notSet": "Non renseigné",
+      "notFromForm": "Hors formulaire",
       "inquiries": "Demandes",
       "won": "Gagnées",
       "winRate": "Taux de réussite",
@@ -2384,5 +2402,105 @@
       "none": "Aucun espace actif."
     },
     "empty": "Aucune affaire sur cette période."
+  },
+  "leadForms": {
+    "list": {
+      "title": "Formulaires de demandes",
+      "subtitle": "Des formulaires pour votre propre site. Chaque demande devient un contact et une affaire à la première étape, et la personne responsable est prévenue.",
+      "new": "Nouveau formulaire",
+      "empty": "Aucun formulaire pour l’instant. Créez-en un et placez-le sur votre site.",
+      "defaultPipeline": "Pipeline par défaut",
+      "nobody": "Personne (le titulaire est prévenu)",
+      "turnedOn": "« {name} » reçoit des demandes",
+      "turnedOff": "« {name} » est désactivé",
+      "columns": {
+        "name": "Formulaire",
+        "language": "Langue",
+        "pipeline": "Pipeline",
+        "responsible": "Responsable",
+        "leads": "Demandes",
+        "last": "Dernière demande",
+        "active": "Actif"
+      }
+    },
+    "sections": {
+      "details": "Détails",
+      "fields": "Champs",
+      "texts": "Textes",
+      "share": "Le placer sur votre site"
+    },
+    "details": {
+      "name": "Nom",
+      "nameHint": "Visible uniquement par l’équipe, par exemple « Site (FR) » ou « Salon du mariage ».",
+      "locale": "Langue du formulaire",
+      "pipeline": "Pipeline",
+      "pipelineDefault": "Le pipeline par défaut",
+      "responsible": "Personne responsable",
+      "responsibleNone": "Personne : le titulaire est prévenu",
+      "active": "Reçoit des demandes",
+      "notifyByEmail": "Aussi par e-mail",
+      "notifyHint": "Les affaires s’ouvrent à la première étape, attribuées à la personne responsable, qui reçoit la cloche (et un e-mail si activé)."
+    },
+    "fields": {
+      "hint": "Le nom est toujours demandé. Chaque champ peut être obligatoire et reformulé pour ce formulaire.",
+      "needsReply": "Demandez un e-mail ou un téléphone, sinon personne ne pourra répondre.",
+      "required": "Obligatoire",
+      "label": "Libellé sur le formulaire",
+      "add": "Ajouter un champ",
+      "builtIn": "De base",
+      "unavailable": "N’est plus disponible",
+      "up": "Monter",
+      "down": "Descendre",
+      "remove": "Retirer",
+      "hosts": {
+        "deals": "Sur l’affaire",
+        "contacts": "Sur le contact"
+      }
+    },
+    "texts": {
+      "hint": "Affiché en {language}. Laissez un texte vide pour utiliser celui par défaut, en gris.",
+      "title": "Titre",
+      "intro": "Introduction",
+      "submit_label": "Bouton",
+      "success_message": "Message de remerciement",
+      "consent_label": "Phrase de consentement",
+      "privacy_url": "Lien vers la politique de confidentialité",
+      "redirect_url": "Votre propre page de remerciement",
+      "redirectHint": "Facultatif. Après l’envoi, le visiteur y est conduit au lieu de voir le message ci-dessus."
+    },
+    "share": {
+      "saveFirst": "Enregistrez le formulaire pour obtenir son lien et ses codes.",
+      "link": "Lien",
+      "linkHint": "Pour Instagram, les signatures d’e-mail ou un QR code.",
+      "script": "Intégrer avec un script",
+      "scriptHint": "Recommandé. Ajuste sa hauteur, transmet la page et ses balises UTM, et ouvre votre page de remerciement.",
+      "iframe": "Intégrer avec une iframe",
+      "iframeHint": "Pour les créateurs de sites qui n’acceptent pas les scripts.",
+      "frameTitle": "Formulaire de contact",
+      "developers": "Pour les développeurs",
+      "developersHint": "Envoyez des champs de formulaire ou du JSON à cette adresse (le JSON répond 201). Noms des champs, * obligatoire :",
+      "copy": "Copier",
+      "copied": "Copié",
+      "copyFailed": "Impossible de copier. Sélectionnez le texte et copiez-le à la main.",
+      "open": "Ouvrir",
+      "preview": "Aperçu",
+      "previewHint": "Envoyer l’aperçu crée une vraie demande.",
+      "regenerate": "Nouveau lien",
+      "regenerateTitle": "Remplacer le lien ?",
+      "regenerateBody": "Le lien, le script et l’iframe actuels cessent de fonctionner immédiatement : leurs utilisateurs verront « Ce formulaire n’est pas disponible ». À utiliser quand un formulaire reçoit du spam.",
+      "regenerated": "Nouveau lien prêt. Mettez-le à jour sur votre site."
+    },
+    "editor": {
+      "newTitle": "Nouveau formulaire de demandes",
+      "back": "Retour aux formulaires",
+      "save": "Enregistrer",
+      "saved": "Formulaire enregistré",
+      "created": "Formulaire créé",
+      "notFound": "Ce formulaire n’existe pas ou a été supprimé.",
+      "delete": "Supprimer",
+      "deleteTitle": "Supprimer ce formulaire ?",
+      "deleteBody": "Le formulaire cesse de répondre immédiatement. Les demandes qu’il a apportées restent, et indiquent toujours leur origine.",
+      "deleted": "Formulaire supprimé"
+    }
   }
 }

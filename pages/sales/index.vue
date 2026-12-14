@@ -116,12 +116,12 @@ const scopeLine = computed(() => {
 });
 
 const sourceLabel = (row: { key: string | null; label: string | null }) => {
-  if (row.key === null) return t('sales.sources.notSet');
+  if (row.key === null) return query.value.group === 'form' ? t('sales.sources.notFromForm') : t('sales.sources.notSet');
   if (row.label) return row.label;
   return query.value.group === 'source' ? t(`crm.contacts.sources.${row.key}`) : row.key;
 };
 const groupItems = computed(() => (data.value?.sources.options ?? []).map(o => ({
-  title: o.key === 'source' ? t('sales.sources.bySource') : (o.label ?? o.key),
+  title: o.key === 'source' ? t('sales.sources.bySource') : o.key === 'form' ? t('sales.sources.byForm') : (o.label ?? o.key),
   value: o.key,
 })));
 const maxInquiries = computed(() => Math.max(1, ...(data.value?.sources.rows ?? []).map(r => r.inquiries)));

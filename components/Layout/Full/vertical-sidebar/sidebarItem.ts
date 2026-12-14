@@ -191,6 +191,11 @@ const sidebarItem: menu[] = [
         permission: "setting-read",
       },
       {
+        title: "nav.settingsLeadForms",
+        to: "/settings/lead-forms",
+        permission: "lead-form-manage",
+      },
+      {
         title: "nav.settingsPublicProfile",
         to: "/settings/public-profile",
         permission: "setting-read",

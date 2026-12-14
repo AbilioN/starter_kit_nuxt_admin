@@ -155,6 +155,26 @@ watch(id, (next) => load(next));
             </v-card-text>
           </v-card>
 
+          <!-- Which website form brought it, from where (root docs/35 §5). -->
+          <v-card v-if="deal.lead" elevation="0" border class="mb-4" data-testid="deal-lead">
+            <v-card-title class="text-subtitle-1">{{ t('crm.deals.lead.title') }}</v-card-title>
+            <v-card-text>
+              <v-list density="compact" class="py-0">
+                <v-list-item prepend-icon="mdi-form-select" :title="deal.lead.form_name ?? '—'" :subtitle="t('crm.deals.lead.form')" data-testid="deal-lead-form" />
+                <v-list-item v-if="deal.lead.submitted_at" prepend-icon="mdi-send-outline" :title="formatDateTime(deal.lead.submitted_at, locale)" :subtitle="t('crm.deals.lead.sentAt')" />
+                <v-list-item v-if="deal.lead.page_url" prepend-icon="mdi-web" :subtitle="t('crm.deals.lead.page')">
+                  <v-list-item-title class="text-wrap"><a :href="deal.lead.page_url" target="_blank" rel="noopener noreferrer">{{ deal.lead.page_url }}</a></v-list-item-title>
+                </v-list-item>
+                <v-list-item v-if="deal.lead.utm" prepend-icon="mdi-bullhorn-outline" :subtitle="t('crm.deals.lead.campaign')">
+                  <v-list-item-title class="text-wrap" data-testid="deal-lead-utm">{{ Object.entries(deal.lead.utm).map(([k, v]) => `${k}: ${v}`).join(' · ') }}</v-list-item-title>
+                </v-list-item>
+                <v-list-item v-if="deal.lead.consent_text" prepend-icon="mdi-shield-check-outline" :subtitle="t('crm.deals.lead.consent')">
+                  <v-list-item-title class="text-wrap">“{{ deal.lead.consent_text }}”</v-list-item-title>
+                </v-list-item>
+              </v-list>
+            </v-card-text>
+          </v-card>
+
           <DealEventsCard v-if="canSeeEvents" :deal-id="deal.id" :can-book="canEdit && deal.outcome !== 'lost'" />
 
           <DealProposalsCard :deal-id="deal.id" :deal-title="deal.title" :can-create="canPropose && deal.outcome !== 'lost'" />

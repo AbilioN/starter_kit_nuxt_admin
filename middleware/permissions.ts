@@ -44,6 +44,8 @@ export default defineNuxtRouteMiddleware((to) => {
     '/settings/menus': ['menu-manage'],
     '/settings/proposals': ['setting-read'],
     '/settings/reminders': ['setting-read'],
+    '/settings/lead-forms': ['lead-form-manage'],
+    '/settings/lead-forms/new': ['lead-form-manage'],
   }
 
   const requiredPermissions = routePermissions[to.path]

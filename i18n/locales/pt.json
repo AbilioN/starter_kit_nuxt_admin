@@ -31,7 +31,8 @@
     "events": "Eventos",
     "proposals": "Propostas",
     "settingsProposals": "Propostas",
-    "settingsReminders": "Lembretes"
+    "settingsReminders": "Lembretes",
+    "settingsLeadForms": "Formulários de pedidos"
   },
   "profileMenu": {
     "myProfile": "Meu Perfil",
@@ -1193,7 +1194,8 @@
         "manual": "Adicionado à mão",
         "import": "Importado",
         "platform": "Plataforma",
-        "api": "Integração"
+        "api": "Integração",
+        "form": "Formulário do site"
       },
       "client": "Cliente",
       "clients": "Clientes",
@@ -1221,7 +1223,13 @@
       "notYours": "Este contacto está atribuído a outra pessoa.",
       "deleted": "Contacto eliminado.",
       "deleteTitle": "Eliminar este contacto?",
-      "deleteBody": "Um contacto com negócios, ou que seja cliente, não pode ser eliminado. A sua atividade fica no registo de auditoria."
+      "deleteBody": "Um contacto com negócios, ou que seja cliente, não pode ser eliminado. A sua atividade fica no registo de auditoria.",
+      "duplicates": {
+        "title": "Possíveis duplicados",
+        "hint": "Outro contacto tem o mesmo e-mail ou telefone. Nada foi juntado: se for a mesma pessoa, passe o negócio para esse contacto editando-o.",
+        "email": "Mesmo e-mail",
+        "phone": "Mesmo telefone"
+      }
     },
     "deals": {
       "title": "Negócios",
@@ -1263,7 +1271,15 @@
       "notYours": "Este negócio está atribuído a outra pessoa.",
       "deleted": "Negócio eliminado.",
       "deleteTitle": "Eliminar este negócio?",
-      "deleteBody": "Sai do quadro e das listas. O registo de auditoria guarda um registo."
+      "deleteBody": "Sai do quadro e das listas. O registo de auditoria guarda um registo.",
+      "lead": {
+        "title": "Do formulário do site",
+        "form": "Formulário",
+        "sentAt": "Enviado",
+        "page": "Página",
+        "campaign": "Campanha (UTM)",
+        "consent": "Aceitou"
+      }
     },
     "activities": {
       "title": "Atividade",
@@ -2345,8 +2361,10 @@
       "title": "De onde vêm os pedidos",
       "groupBy": "Agrupar por",
       "bySource": "Origem",
+      "byForm": "Formulário",
       "source": "Origem",
       "notSet": "Não indicado",
+      "notFromForm": "Não veio de um formulário",
       "inquiries": "Pedidos",
       "won": "Ganhos",
       "winRate": "Taxa de sucesso",
@@ -2384,5 +2402,105 @@
       "none": "Não há espaços ativos."
     },
     "empty": "Não há negócios neste período."
+  },
+  "leadForms": {
+    "list": {
+      "title": "Formulários de pedidos",
+      "subtitle": "Formulários para o seu próprio site. Cada pedido torna-se um contacto e um negócio na primeira etapa, e a pessoa responsável é avisada.",
+      "new": "Novo formulário",
+      "empty": "Ainda não há formulários. Crie um e coloque-o no seu site.",
+      "defaultPipeline": "Pipeline predefinido",
+      "nobody": "Ninguém (o titular é avisado)",
+      "turnedOn": "“{name}” está a receber pedidos",
+      "turnedOff": "“{name}” está desativado",
+      "columns": {
+        "name": "Formulário",
+        "language": "Idioma",
+        "pipeline": "Pipeline",
+        "responsible": "Responsável",
+        "leads": "Pedidos",
+        "last": "Último pedido",
+        "active": "Ativo"
+      }
+    },
+    "sections": {
+      "details": "Detalhes",
+      "fields": "Campos",
+      "texts": "Textos",
+      "share": "Colocar no seu site"
+    },
+    "details": {
+      "name": "Nome",
+      "nameHint": "Só a equipa o vê, por exemplo “Site (PT)” ou “Feira de casamentos”.",
+      "locale": "Idioma do formulário",
+      "pipeline": "Pipeline",
+      "pipelineDefault": "O pipeline predefinido",
+      "responsible": "Pessoa responsável",
+      "responsibleNone": "Ninguém: o titular é avisado",
+      "active": "A receber pedidos",
+      "notifyByEmail": "Também por e-mail",
+      "notifyHint": "Os negócios abrem na primeira etapa, atribuídos à pessoa responsável, que recebe o aviso no sino (e um e-mail, se estiver ligado)."
+    },
+    "fields": {
+      "hint": "O nome é sempre pedido. Cada campo pode ser obrigatório e ter outro texto neste formulário.",
+      "needsReply": "Peça um e-mail ou um telefone, senão ninguém pode responder.",
+      "required": "Obrigatório",
+      "label": "Texto no formulário",
+      "add": "Acrescentar um campo",
+      "builtIn": "Base",
+      "unavailable": "Já não está disponível",
+      "up": "Subir",
+      "down": "Descer",
+      "remove": "Retirar",
+      "hosts": {
+        "deals": "No negócio",
+        "contacts": "No contacto"
+      }
+    },
+    "texts": {
+      "hint": "Mostrado em {language}. Deixe um texto em branco para usar o predefinido, a cinzento.",
+      "title": "Título",
+      "intro": "Introdução",
+      "submit_label": "Botão",
+      "success_message": "Mensagem de agradecimento",
+      "consent_label": "Frase de consentimento",
+      "privacy_url": "Ligação para a política de privacidade",
+      "redirect_url": "A sua própria página de agradecimento",
+      "redirectHint": "Opcional. Depois de enviar, o visitante vai para lá em vez de ver a mensagem acima."
+    },
+    "share": {
+      "saveFirst": "Guarde o formulário para obter a ligação e os códigos.",
+      "link": "Ligação",
+      "linkHint": "Para o Instagram, assinaturas de e-mail ou um código QR.",
+      "script": "Incorporar com um script",
+      "scriptHint": "Recomendado. Ajusta a altura, transmite a página e as etiquetas UTM, e abre a sua página de agradecimento.",
+      "iframe": "Incorporar com um iframe",
+      "iframeHint": "Para criadores de sites que não aceitam scripts.",
+      "frameTitle": "Formulário de contacto",
+      "developers": "Para programadores",
+      "developersHint": "Envie campos de formulário ou JSON para este endereço (JSON responde 201). Nomes dos campos, * obrigatório:",
+      "copy": "Copiar",
+      "copied": "Copiado",
+      "copyFailed": "Não foi possível copiar. Selecione o texto e copie-o à mão.",
+      "open": "Abrir",
+      "preview": "Pré-visualização",
+      "previewHint": "Enviar a pré-visualização cria um pedido real.",
+      "regenerate": "Nova ligação",
+      "regenerateTitle": "Substituir a ligação?",
+      "regenerateBody": "A ligação, o script e o iframe atuais deixam de funcionar de imediato: quem os usar verá “Este formulário não está disponível”. Use isto quando um formulário estiver a receber spam.",
+      "regenerated": "Nova ligação pronta. Atualize-a no seu site."
+    },
+    "editor": {
+      "newTitle": "Novo formulário de pedidos",
+      "back": "Voltar aos formulários",
+      "save": "Guardar",
+      "saved": "Formulário guardado",
+      "created": "Formulário criado",
+      "notFound": "Este formulário não existe ou foi apagado.",
+      "delete": "Apagar",
+      "deleteTitle": "Apagar este formulário?",
+      "deleteBody": "O formulário deixa de responder de imediato. Os pedidos que trouxe ficam, e continuam a dizer de onde vieram.",
+      "deleted": "Formulário apagado"
+    }
   }
 }

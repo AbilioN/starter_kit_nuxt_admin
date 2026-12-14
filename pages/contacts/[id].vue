@@ -128,6 +128,25 @@ watch(id, (next) => load(next));
             </v-card-text>
           </v-card>
 
+          <!-- Same e-mail or phone: flagged, never merged (root docs/35 §1.3). -->
+          <v-card v-if="contact.possible_duplicates?.length" elevation="0" border color="warning" variant="tonal" class="mb-4" data-testid="contact-duplicates">
+            <v-card-title class="text-subtitle-1 d-flex align-center"><v-icon start size="small">mdi-account-multiple-outline</v-icon>{{ t('crm.contacts.duplicates.title') }}</v-card-title>
+            <v-card-text>
+              <p class="text-body-2 mb-2">{{ t('crm.contacts.duplicates.hint') }}</p>
+              <v-list density="compact" bg-color="transparent" class="py-0">
+                <v-list-item
+                  v-for="other in contact.possible_duplicates"
+                  :key="other.id"
+                  :to="`/contacts/${other.id}`"
+                  prepend-icon="mdi-account-outline"
+                  :title="other.name"
+                  :subtitle="`${t(`crm.contacts.duplicates.${other.matched_on}`)} · ${other.matched_on === 'email' ? other.email : other.phone}`"
+                  :data-testid="`contact-duplicate-${other.matched_on}`"
+                />
+              </v-list>
+            </v-card-text>
+          </v-card>
+
           <ContactPortalCard
             v-if="contact.portal"
             :contact-id="contact.id"

@@ -1,3 +1,4 @@
+import type { DealLead, PossibleDuplicate } from '~/types/leadForms';
 import type { CustomFieldDescriptor, CustomFieldValue } from '~/types/custom-fields';
 import type { PortalModuleSettings } from '~/types/menus';
 
@@ -20,7 +21,7 @@ export interface CrmPagination {
   to: number | null;
 }
 
-export type ContactSource = 'manual' | 'import' | 'platform' | 'api';
+export type ContactSource = 'manual' | 'import' | 'platform' | 'api' | 'form';
 
 export interface ContactRow {
   id: string;
@@ -43,6 +44,8 @@ export interface ContactRow {
   consent_source?: string | null;
   /** On the contact's own page only (root docs/29 §5.4). */
   portal?: ContactPortal;
+  /** On the contact's own page only: same e-mail or phone, readable ones (root docs/35 §1.3). */
+  possible_duplicates?: PossibleDuplicate[];
 }
 
 /**
@@ -85,6 +88,8 @@ export interface DealRow {
   custom: CustomFieldValue[];
   masked: boolean;
   pipeline?: { id: string; name: string };
+  /** On the deal's own page only: the website form it came through (root docs/35 §4). */
+  lead?: DealLead | null;
 }
 
 export interface PipelineStage {
