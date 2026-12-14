@@ -29,7 +29,8 @@
     "settingsPublicProfile": "Profil public",
     "events": "Événements",
     "proposals": "Propositions",
-    "settingsProposals": "Propositions"
+    "settingsProposals": "Propositions",
+    "settingsReminders": "Rappels"
   },
   "profileMenu": {
     "myProfile": "Mon Profil",
@@ -419,7 +420,8 @@
       "noNotifications": "Aucune notification{suffix}",
       "unreadSuffix": " (non lues)",
       "allCaughtUp": "Vous êtes à jour !",
-      "new": "Nouveau"
+      "new": "Nouveau",
+      "viewAll": "Tout voir"
     },
     "profile": {
       "title": "Mon Profil",
@@ -2270,5 +2272,39 @@
     },
     "draftExists": "Un brouillon de cette proposition existe déjà : le voici.",
     "createdBy": "par {name}"
+  },
+  "reminders": {
+    "settings": {
+      "title": "Rappels",
+      "subtitle": "Ce que le produit dit à vos clients et à votre équipe quand les dates approchent ou passent.",
+      "customers": "Clients, par e-mail",
+      "customersHint": "Envoyés depuis vos modèles d’e-mail, dans la langue de chaque client. Un client n’est rappelé d’un paiement ou du menu que s’il peut s’en occuper dans le portail.",
+      "staff": "Votre équipe, dans la cloche",
+      "staffHint": "À la personne responsable de l’affaire, ou au propriétaire quand personne ne l’est.",
+      "proposalExpiring": "Proposition bientôt expirée",
+      "menuClosing": "Choix du menu bientôt clos",
+      "chargeDue": "Paiement bientôt dû",
+      "chargeOverdue": "Paiement en retard (le lendemain)",
+      "holdExpiring": "Option bientôt expirée",
+      "holdLapsed": "Option expirée",
+      "proposalExpired": "Proposition expirée sans réponse",
+      "staffEmail": "Les envoyer aussi à l’équipe par e-mail",
+      "daysBefore": "jours avant",
+      "hoursBefore": "heures avant",
+      "rules": "Les rappels partent entre {from} h et {to} h dans votre fuseau horaire. Rien ne part le premier jour après la création d’un enregistrement, ni avec plus de {days} jours de retard.",
+      "templates": "Modifier les e-mails dans Modèles",
+      "saved": "Rappels enregistrés"
+    },
+    "sentLine": "{what} : {date}",
+    "kinds": {
+      "customer.proposal_expiring": "Rappel d’expiration envoyé au client",
+      "customer.menu_closing": "Rappel du menu envoyé au client",
+      "customer.charge_due": "Rappel d’échéance envoyé au client",
+      "customer.charge_overdue": "Rappel de retard envoyé au client",
+      "staff.hold_expiring": "Avis d’option bientôt expirée envoyé à l’équipe",
+      "staff.hold_lapsed": "Avis d’option expirée envoyé à l’équipe",
+      "staff.proposal_expired": "Avis d’expiration envoyé à l’équipe",
+      "staff.charge_overdue": "Avis de retard envoyé à l’équipe"
+    }
   }
 }

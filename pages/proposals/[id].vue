@@ -287,6 +287,9 @@ onBeforeUnmount(() => { if (pdfUrl.value) URL.revokeObjectURL(pdfUrl.value); });
             <template v-if="proposal.valid_until"> · {{ t('proposals.validUntil', { date: formatDate(proposal.valid_until, locale) }) }}</template>
             <template v-if="proposal.created_by?.name"> · {{ t('proposals.createdBy', { name: proposal.created_by.name }) }}</template>
           </div>
+          <div v-if="proposal.reminders?.length" class="text-caption text-medium-emphasis mt-1" data-testid="proposal-reminded" :data-kind="proposal.reminders[0].kind">
+            <v-icon size="small" class="mr-1">mdi-bell-ring-outline</v-icon>{{ t('reminders.sentLine', { what: t(`reminders.kinds.${proposal.reminders[0].kind}`), date: formatDate(proposal.reminders[0].sent_at, locale) }) }}
+          </div>
         </div>
         <v-spacer />
         <div class="d-flex flex-wrap ga-2">

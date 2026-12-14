@@ -298,6 +298,7 @@ const createPlan = async () => {
                   <span v-if="charge.reference" data-testid="charge-reference">· {{ t('payments.reference', { ref: charge.reference }) }}</span>
                 </template>
                 <span v-else-if="charge.state === 'cancelled' && charge.cancelled_at">· {{ t('payments.cancelledOn', { date: day(charge.cancelled_at) }) }}</span>
+                <span v-if="charge.reminders?.length" data-testid="charge-reminded" :data-kind="charge.reminders[0].kind">· {{ t('reminders.sentLine', { what: t(`reminders.kinds.${charge.reminders[0].kind}`), date: day(charge.reminders[0].sent_at) }) }}</span>
               </div>
             </div>
             <div class="text-body-1 font-weight-bold text-no-wrap" data-testid="charge-amount" :data-amount="charge.amount">{{ money(charge.amount) }}</div>

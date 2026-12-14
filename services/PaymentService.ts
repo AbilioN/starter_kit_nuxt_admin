@@ -41,6 +41,7 @@ export const normaliseCharge = (charge: Charge): Charge => ({
   cancelled_at: charge.cancelled_at ?? null,
   created_by: personOf(charge.created_by),
   attempts: (charge.attempts ?? []).map(normaliseAttempt),
+  reminders: charge.reminders ?? [],
 });
 
 const normalise = (view: EventCharges): EventCharges => ({

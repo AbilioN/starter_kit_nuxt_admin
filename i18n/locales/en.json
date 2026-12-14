@@ -29,7 +29,8 @@
     "settingsPublicProfile": "Public profile",
     "events": "Events",
     "proposals": "Proposals",
-    "settingsProposals": "Proposals"
+    "settingsProposals": "Proposals",
+    "settingsReminders": "Reminders"
   },
   "profileMenu": {
     "myProfile": "My Profile",
@@ -419,7 +420,8 @@
       "noNotifications": "No notifications{suffix}",
       "unreadSuffix": " (unread)",
       "allCaughtUp": "You're all caught up!",
-      "new": "New"
+      "new": "New",
+      "viewAll": "View all"
     },
     "profile": {
       "title": "My Profile",
@@ -2270,5 +2272,39 @@
     },
     "draftExists": "A draft of this proposal already exists: here it is.",
     "createdBy": "by {name}"
+  },
+  "reminders": {
+    "settings": {
+      "title": "Reminders",
+      "subtitle": "What the product tells your customers and your team as dates come close or go by.",
+      "customers": "Customers, by e-mail",
+      "customersHint": "Sent from your e-mail templates, in each customer’s language. A customer is reminded of a payment or of the menu only when they can deal with it in the portal.",
+      "staff": "Your team, in the bell",
+      "staffHint": "To the person responsible for the deal, or to the owner when nobody is.",
+      "proposalExpiring": "Proposal about to expire",
+      "menuClosing": "Menu choice about to close",
+      "chargeDue": "Payment about to fall due",
+      "chargeOverdue": "Payment overdue (the next day)",
+      "holdExpiring": "Hold about to end",
+      "holdLapsed": "Hold lapsed",
+      "proposalExpired": "Proposal expired without an answer",
+      "staffEmail": "Also send these to the team by e-mail",
+      "daysBefore": "days before",
+      "hoursBefore": "hours before",
+      "rules": "Reminders go out between {from}:00 and {to}:00 in your time zone. Nothing goes out in the first day after a record is created, and nothing more than {days} days late.",
+      "templates": "Edit the e-mails in Templates",
+      "saved": "Reminders saved"
+    },
+    "sentLine": "{what}: {date}",
+    "kinds": {
+      "customer.proposal_expiring": "Expiry reminder sent to the client",
+      "customer.menu_closing": "Menu reminder sent to the client",
+      "customer.charge_due": "Due-date reminder sent to the client",
+      "customer.charge_overdue": "Overdue reminder sent to the client",
+      "staff.hold_expiring": "Hold-ending notice sent to the team",
+      "staff.hold_lapsed": "Hold-lapsed notice sent to the team",
+      "staff.proposal_expired": "Expiry notice sent to the team",
+      "staff.charge_overdue": "Overdue notice sent to the team"
+    }
   }
 }

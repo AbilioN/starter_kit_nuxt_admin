@@ -5,7 +5,7 @@ import UiChildCard from '@/components/shared/UiChildCard.vue';
 definePageMeta({ middleware: 'auth' });
 
 const { t } = useI18n();
-const { notifications, unreadCount, loading, error, loadNotifications, markRead, markAllRead, formatTimeAgo } =
+const { notifications, unreadCount, loading, error, loadNotifications, open, markAllRead, formatTimeAgo } =
   useAdminNotifications();
 
 const unreadOnly = ref(false);
@@ -71,8 +71,8 @@ watch(unreadOnly, () => loadNotifications(unreadOnly.value));
               <v-divider v-if="i > 0" />
               <v-list-item
                 :class="{ 'bg-blue-lighten-5': !n.read_at }"
-                @click="markRead(n.id)"
                 style="cursor: pointer;"
+                @click="open(n)"
               >
                 <template #prepend>
                   <v-avatar size="44" :color="n.read_at ? 'grey-lighten-3' : 'primary'" class="mr-3">

@@ -179,6 +179,11 @@ const sidebarItem: menu[] = [
         permission: "setting-read",
       },
       {
+        title: "nav.settingsReminders",
+        to: "/settings/reminders",
+        permission: "setting-read",
+      },
+      {
         title: "nav.settingsPublicProfile",
         to: "/settings/public-profile",
         permission: "setting-read",

@@ -42,6 +42,7 @@ export default defineNuxtRouteMiddleware((to) => {
     '/settings/public-profile': ['setting-read'],
     '/settings/menus': ['menu-manage'],
     '/settings/proposals': ['setting-read'],
+    '/settings/reminders': ['setting-read'],
   }
 
   const requiredPermissions = routePermissions[to.path]

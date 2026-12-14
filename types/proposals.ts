@@ -6,6 +6,7 @@
  * without a time are YYYY-MM-DD.
  */
 import type { Translations } from '~/types/menus';
+import type { ReminderSent } from '~/types/reminders';
 
 /** `expired` is never stored: a sent proposal past `valid_until` reads so. */
 export type ProposalState = 'draft' | 'sent' | 'accepted' | 'declined' | 'withdrawn' | 'expired';
@@ -133,6 +134,8 @@ export interface Proposal extends Omit<ProposalRow, 'contact'> {
   acceptance: ProposalAcceptance | null;
   files: { pdf: ProposalFile | null; signed_pdf: ProposalFile | null };
   created_by: { id: string; name: string | null } | null;
+  /** The reminders sent about it (root docs/33 §7), newest first. */
+  reminders?: ReminderSent[];
   can: ProposalCan;
 }
 

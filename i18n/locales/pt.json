@@ -29,7 +29,8 @@
     "settingsPublicProfile": "Perfil público",
     "events": "Eventos",
     "proposals": "Propostas",
-    "settingsProposals": "Propostas"
+    "settingsProposals": "Propostas",
+    "settingsReminders": "Lembretes"
   },
   "profileMenu": {
     "myProfile": "Meu Perfil",
@@ -419,7 +420,8 @@
       "noNotifications": "Sem notificações{suffix}",
       "unreadSuffix": " (não lidas)",
       "allCaughtUp": "Está tudo em dia!",
-      "new": "Nova"
+      "new": "Nova",
+      "viewAll": "Ver todas"
     },
     "profile": {
       "title": "Meu Perfil",
@@ -2270,5 +2272,39 @@
     },
     "draftExists": "Já existe um rascunho desta proposta: aqui está.",
     "createdBy": "por {name}"
+  },
+  "reminders": {
+    "settings": {
+      "title": "Lembretes",
+      "subtitle": "O que o produto diz aos seus clientes e à sua equipa quando as datas se aproximam ou passam.",
+      "customers": "Clientes, por e-mail",
+      "customersHint": "Enviados a partir dos seus templates de e-mail, na língua de cada cliente. Um cliente só é lembrado de um pagamento ou do menu quando pode tratar disso no portal.",
+      "staff": "A sua equipa, no sino",
+      "staffHint": "Para a pessoa responsável pelo negócio, ou para o proprietário quando não há ninguém.",
+      "proposalExpiring": "Proposta prestes a expirar",
+      "menuClosing": "Escolha do menu prestes a fechar",
+      "chargeDue": "Pagamento prestes a vencer",
+      "chargeOverdue": "Pagamento em atraso (no dia seguinte)",
+      "holdExpiring": "Reserva prestes a expirar",
+      "holdLapsed": "Reserva expirada",
+      "proposalExpired": "Proposta expirada sem resposta",
+      "staffEmail": "Enviar também à equipa por e-mail",
+      "daysBefore": "dias antes",
+      "hoursBefore": "horas antes",
+      "rules": "Os lembretes saem entre as {from}:00 e as {to}:00 no seu fuso horário. Nada sai no primeiro dia depois de um registo ser criado, nem com mais de {days} dias de atraso.",
+      "templates": "Editar os e-mails em Templates",
+      "saved": "Lembretes guardados"
+    },
+    "sentLine": "{what}: {date}",
+    "kinds": {
+      "customer.proposal_expiring": "Lembrete de expiração enviado ao cliente",
+      "customer.menu_closing": "Lembrete do menu enviado ao cliente",
+      "customer.charge_due": "Lembrete de vencimento enviado ao cliente",
+      "customer.charge_overdue": "Lembrete de atraso enviado ao cliente",
+      "staff.hold_expiring": "Aviso de reserva a expirar enviado à equipa",
+      "staff.hold_lapsed": "Aviso de reserva expirada enviado à equipa",
+      "staff.proposal_expired": "Aviso de expiração enviado à equipa",
+      "staff.charge_overdue": "Aviso de atraso enviado à equipa"
+    }
   }
 }

@@ -29,7 +29,8 @@
     "settingsPublicProfile": "Perfil público",
     "events": "Eventos",
     "proposals": "Propuestas",
-    "settingsProposals": "Propuestas"
+    "settingsProposals": "Propuestas",
+    "settingsReminders": "Recordatorios"
   },
   "profileMenu": {
     "myProfile": "Mi Perfil",
@@ -419,7 +420,8 @@
       "noNotifications": "Sin notificaciones{suffix}",
       "unreadSuffix": " (no leídas)",
       "allCaughtUp": "¡Estás al día!",
-      "new": "Nueva"
+      "new": "Nueva",
+      "viewAll": "Ver todas"
     },
     "profile": {
       "title": "Mi Perfil",
@@ -2270,5 +2272,39 @@
     },
     "draftExists": "Ya existe un borrador de esta propuesta: aquí está.",
     "createdBy": "por {name}"
+  },
+  "reminders": {
+    "settings": {
+      "title": "Recordatorios",
+      "subtitle": "Lo que el producto dice a sus clientes y a su equipo cuando las fechas se acercan o pasan.",
+      "customers": "Clientes, por correo",
+      "customersHint": "Se envían desde sus plantillas de correo, en el idioma de cada cliente. A un cliente solo se le recuerda un pago o el menú cuando puede gestionarlo en el portal.",
+      "staff": "Su equipo, en la campana",
+      "staffHint": "A la persona responsable del negocio, o al propietario cuando no hay nadie.",
+      "proposalExpiring": "Propuesta a punto de caducar",
+      "menuClosing": "Elección del menú a punto de cerrarse",
+      "chargeDue": "Pago a punto de vencer",
+      "chargeOverdue": "Pago vencido (al día siguiente)",
+      "holdExpiring": "Reserva a punto de vencer",
+      "holdLapsed": "Reserva vencida",
+      "proposalExpired": "Propuesta caducada sin respuesta",
+      "staffEmail": "Enviarlos también al equipo por correo",
+      "daysBefore": "días antes",
+      "hoursBefore": "horas antes",
+      "rules": "Los recordatorios salen entre las {from}:00 y las {to}:00 en su zona horaria. Nada sale el primer día después de crear un registro, ni con más de {days} días de retraso.",
+      "templates": "Editar los correos en Plantillas",
+      "saved": "Recordatorios guardados"
+    },
+    "sentLine": "{what}: {date}",
+    "kinds": {
+      "customer.proposal_expiring": "Recordatorio de caducidad enviado al cliente",
+      "customer.menu_closing": "Recordatorio del menú enviado al cliente",
+      "customer.charge_due": "Recordatorio de vencimiento enviado al cliente",
+      "customer.charge_overdue": "Recordatorio de retraso enviado al cliente",
+      "staff.hold_expiring": "Aviso de reserva a punto de vencer enviado al equipo",
+      "staff.hold_lapsed": "Aviso de reserva vencida enviado al equipo",
+      "staff.proposal_expired": "Aviso de caducidad enviado al equipo",
+      "staff.charge_overdue": "Aviso de retraso enviado al equipo"
+    }
   }
 }

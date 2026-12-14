@@ -6,6 +6,8 @@
  * strings with two decimals, as every price in the panel.
  */
 
+import type { ReminderSent } from '~/types/reminders';
+
 export type ChargeState = 'pending' | 'paid' | 'cancelled';
 
 /** `portal`: the client paid in the portal (simulated); `manual`: marked by hand. */
@@ -41,6 +43,8 @@ export interface Charge {
   /** Who created it, when the server says. */
   created_by: string | null;
   attempts: ChargeAttempt[];
+  /** The reminders sent about it (root docs/33 §7), newest first; staff views only. */
+  reminders?: ReminderSent[];
 }
 
 export interface ChargeTotals {

@@ -31,7 +31,13 @@ const canEdit = computed(() => !!event.value?.can.edit && event.value.state !== 
 const plan = computed(() => event.value?.plan ?? null);
 
 type Tab = 'plan' | 'seating' | 'box-office' | 'menu' | 'payments';
-const tab = ref<Tab>('plan');
+const TABS: Tab[] = ['plan', 'seating', 'box-office', 'menu', 'payments'];
+/** `?tab=` names the tab to open, as the bell's links do (root docs/33 §8). */
+const requestedTab = (): Tab | null => {
+  const asked = route.query.tab;
+  return typeof asked === 'string' && (TABS as string[]).includes(asked) ? asked as Tab : null;
+};
+const tab = ref<Tab>(requestedTab() ?? 'plan');
 
 /* ── the client portal's modules, and the menu (docs/30) ─────────────── */
 
@@ -77,6 +83,11 @@ const tabs = computed<Tab[]>(() => [
 watch(tabs, (list) => {
   if (list.length && !list.includes(tab.value)) tab.value = list[0];
 }, { immediate: true });
+// A link to this same event with another tab, followed from the bell.
+watch(() => route.query.tab, () => {
+  const asked = requestedTab();
+  if (asked && tabs.value.includes(asked)) tab.value = asked;
+});
 
 const modulesOpen = ref(false);
 const moduleChoice = reactive<Record<PortalModuleKey, PortalModuleChoice>>({ guests: 'inherit', seating: 'inherit', menu: 'inherit', payments: 'inherit' });

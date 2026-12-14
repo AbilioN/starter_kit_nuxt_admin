@@ -148,6 +148,7 @@ const normalise = (p: Proposal): Proposal => {
     acceptance: normaliseAcceptance(p.acceptance),
     files: { pdf: fileOf(files.pdf), signed_pdf: fileOf(files.signed_pdf) },
     created_by: idName(p.created_by),
+    reminders: p.reminders ?? [],
     can: {
       edit: !!can.edit,
       send: !!can.send,

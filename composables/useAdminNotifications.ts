@@ -10,6 +10,7 @@ export interface DbNotification {
 }
 
 export const useAdminNotifications = () => {
+  const { locale } = useI18n();
   const notifications = ref<DbNotification[]>([]);
   const unreadCount = ref(0);
   const loading = ref(false);
@@ -36,7 +37,8 @@ export const useAdminNotifications = () => {
       );
       if (res.success) {
         notifications.value = res.data;
-        unreadCount.value = res.data.filter(n => !n.read_at).length;
+        // The page holds only the first few: the count comes from the server.
+        await loadUnreadCount();
       }
     } catch (err: any) {
       error.value = err.message ?? 'Failed to load notifications.';
@@ -68,14 +70,28 @@ export const useAdminNotifications = () => {
     }
   };
 
+  /**
+   * Marks it read and opens what it is about (root docs/33 §8). Only a
+   * panel path is followed: a notification never sends anyone off the
+   * panel.
+   */
+  const open = async (n: DbNotification) => {
+    await markRead(n.id);
+    const target = n.data.action_url;
+    if (typeof target === 'string' && target.startsWith('/') && !target.startsWith('//')) {
+      await navigateTo(target);
+    }
+  };
+
+  /** "5 minutes ago", in the panel's language. */
   const formatTimeAgo = (dateStr: string) => {
-    const diff = Date.now() - new Date(dateStr).getTime();
-    const mins = Math.floor(diff / 60000);
-    if (mins < 1) return 'Just now';
-    if (mins < 60) return `${mins}m ago`;
-    const hrs = Math.floor(mins / 60);
-    if (hrs < 24) return `${hrs}h ago`;
-    return `${Math.floor(hrs / 24)}d ago`;
+    const seconds = Math.round((new Date(dateStr).getTime() - Date.now()) / 1000);
+    const format = new Intl.RelativeTimeFormat(locale.value, { numeric: 'auto' });
+    const abs = Math.abs(seconds);
+    if (abs < 60) return format.format(0, 'second');
+    if (abs < 3600) return format.format(Math.round(seconds / 60), 'minute');
+    if (abs < 86400) return format.format(Math.round(seconds / 3600), 'hour');
+    return format.format(Math.round(seconds / 86400), 'day');
   };
 
   return {
@@ -87,6 +103,7 @@ export const useAdminNotifications = () => {
     loadNotifications,
     markRead,
     markAllRead,
+    open,
     formatTimeAgo,
   };
 };
