@@ -307,7 +307,8 @@
       "edited": "edited",
       "deleted": "deleted",
       "messageDeleted": "Message deleted",
-      "messagesLoaded": "{count} messages loaded"
+      "messagesLoaded": "{count} messages loaded",
+      "newConversation": "New conversation: {name}"
     },
     "files": {
       "title": "Files",

@@ -31,6 +31,16 @@ export interface PusherMessageDeletedEvent {
   chat_id: string;
 }
 
+/**
+ * A chat now exists for you (a group you were put in at creation or added
+ * to). Only the id: the row is fetched from GET /api/chats, because its name
+ * and counts depend on who is looking.
+ */
+export interface PusherChatCreatedEvent {
+  chat_id: string;
+  type: 'private' | 'group';
+}
+
 export interface PusherChatEvent {
   chat_id: string;
   chat: {

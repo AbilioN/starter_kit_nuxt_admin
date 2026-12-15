@@ -307,7 +307,8 @@
       "edited": "editado",
       "deleted": "eliminado",
       "messageDeleted": "Mensaje eliminado",
-      "messagesLoaded": "{count} mensajes cargados"
+      "messagesLoaded": "{count} mensajes cargados",
+      "newConversation": "Nueva conversación: {name}"
     },
     "files": {
       "title": "Archivos",

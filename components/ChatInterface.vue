@@ -334,6 +334,7 @@ let searchTimeout: ReturnType<typeof setTimeout> | null = null;
 
 const {
   chats,
+  visibleChats,
   currentChat,
   messages,
   loading,
@@ -357,17 +358,11 @@ const {
 } = useChatManager();
 
 const { assistants, chatAgents, loadAssistants } = useAssistants();
-const { helperChatIds, helper } = useAiHelper();
 const { isFeatureEnabled, featureFlags, loadSettings } = useSettings();
 const showAiAgents = computed(() => isFeatureEnabled('ai_agent') && chatAgents.value.length > 0);
 
-// Conversations with the panel helper live in the top bar's drawer. Matched by
-// the ids the drawer opened and, for older ones, by name — the same way
-// currentChatAssistant below tells an agent chat apart.
-const visibleChats = computed(() => chats.value.filter(chat =>
-  !helperChatIds.value.includes(chat.id)
-  && !(chat.type === 'private' && helper.value && chat.name === helper.value.name),
-));
+// Conversations with the panel helper are left out of the list: the rule
+// lives in useChatManager, which counts the unread badge from the same list.
 
 const startChatWithAgent = async (assistant: { id: string; name: string; description: string | null }) => {
   await startChatWithUser(assistant.id, 'assistant');

@@ -13,7 +13,7 @@ Este arquivo dá contexto de **arquitetura** e **convenções** para um assisten
   - `services/*` (orquestração + normalização de retorno)
   - `composables/use*.ts` (estado de tela + carregamento + paginação)
 - **RBAC**: permissões + "super admin" em `composables/usePermissions.ts` e middleware.
-- **Realtime/Chat**: Pusher plugin (`plugins/echo.client.ts`) + consumo via `useChat()` (usa `$echo`).
+- **Realtime/Chat**: Pusher plugin (`plugins/echo.client.ts`) + consumo via `useChatManager()` (usa `$echo`; estado global em `useState`).
 
 ## Como o app "sobe" e roda
 
@@ -45,7 +45,7 @@ Arquivo: `nuxt.config.ts`
 - **`components/`**: componentes visuais e de layout.
   - Menu lateral: `components/Layout/Full/vertical-sidebar/sidebarItem.ts` (inclui `permission?: string`)
 - **`composables/`**: "view-models" de tela.
-  - Ex.: `useUsers`, `useAdmins`, `useRoles`, `useAudit`, `useChat`, `useNotification`, `useAuth`, `usePermissions`
+  - Ex.: `useUsers`, `useAdmins`, `useRoles`, `useAudit`, `useChatManager`, `useNotification`, `useAuth`, `usePermissions`
 - **`services/`**: casos de uso/serviços de domínio (chamam repositórios).
   - `AuthService`, `AdminService`, `AuditService`, `ChatService`
 - **`infrastructure/`**: acesso a dados.
@@ -145,10 +145,11 @@ Arquivo: `components/Layout/Full/vertical-sidebar/sidebarItem.ts`
 
 - Pusher plugin: `plugins/echo.client.ts`
   - injeta `provide: { pusher }`
-- `useChat()` usa `const { $echo } = useNuxtApp()` para ouvir eventos.
+- `useChatManager()` usa `const { $echo } = useNuxtApp()` para ouvir eventos no canal pessoal (`user.admin.{id}`): `MessageSent`, `MessageRead`, `MessageEdited`, `MessageDeleted` e `ChatCreated` (um grupo em que a pessoa entrou). Carrega a lista uma vez por login, para o botão flutuante mostrar as não lidas.
+- Testes de navegador do chat: `tests/e2e/chat.spec.ts` (passa pelo Pusher real).
 - Config do Pusher:
-  - `config/pusher.ts` (tem chaves hardcoded)
-  - `nuxt.config.ts` também define chaves em `runtimeConfig.public` (com defaults)
+  - `config/pusher.ts` (key e cluster; sem segredo)
+  - `nuxt.config.ts` define key/cluster/app id em `runtimeConfig.public`. **Nunca o secret**: tudo em `public` vai para o navegador (até 2026-12-15 ia, e precisa ser rotacionado).
 
 ## Configuração de API (backend)
 

@@ -40,7 +40,19 @@ export class Api {
   }
 
   async call(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, data?: Json): Promise<Json> {
-    const response = await this.context.fetch(`${API_URL}${withTenant(path)}`, { method, data });
+    return this.fetchJson(`${API_URL}${withTenant(path)}`, method, path, data);
+  }
+
+  /**
+   * A route outside `/api/admin`. The chat (`/api/chat/...`, `/api/chats`)
+   * lives there because the users' app shares it.
+   */
+  async callShared(method: 'GET' | 'POST' | 'PUT' | 'PATCH' | 'DELETE', path: string, data?: Json): Promise<Json> {
+    return this.fetchJson(`${API_URL.replace(/\/admin$/, '')}${withTenant(path)}`, method, path, data);
+  }
+
+  private async fetchJson(url: string, method: string, path: string, data?: Json): Promise<Json> {
+    const response = await this.context.fetch(url, { method, data });
     if (!response.ok()) {
       throw new Error(`${method} ${path} -> ${response.status()}: ${await response.text()}`);
     }

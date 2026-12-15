@@ -1,12 +1,17 @@
 import { ref, computed, readonly, watch, onUnmounted } from 'vue';
 import { ChatService } from '~/services/ChatService';
 import type { ChatMessage, Chat, ChatsResponse } from '~/types/chat';
-import type { PusherMessageSentEvent, PusherTypingEvent, PusherMessageReadEvent, PusherMessageEditedEvent, PusherMessageDeletedEvent } from '~/types/pusher';
+import type { PusherMessageSentEvent, PusherTypingEvent, PusherMessageReadEvent, PusherMessageEditedEvent, PusherMessageDeletedEvent, PusherChatCreatedEvent } from '~/types/pusher';
 import { PUSHER_EVENTS } from '~/config/pusher-events';
 
 // Module-level guard: prevents duplicate personal channel subscriptions across
 // multiple useChatManager() calls (e.g. ChatWidget + ChatInterface both mounted).
 let _subscribedPersonalChannel: string | null = null;
+// Whose chat list has been fetched since login. Module-level, like the
+// channel above: useChatManager() is called by several components, and the
+// fetch must happen once per login, never once per call (a call-time side
+// effect is what froze the chat in August, see useAuth).
+let _listLoadedFor: string | null = null;
 
 export const useChatManager = () => {
   // Globally shared via useState so every component instance (ChatWidget badge,
@@ -28,6 +33,9 @@ export const useChatManager = () => {
   const currentUser = useAuth().user;
   const chatService = new ChatService();
   const notification = useNotification();
+  // Through the app instance, not useI18n(): the Echo callbacks below run
+  // long after any component's setup.
+  const t = (key: string, params?: Record<string, unknown>) => (useNuxtApp().$i18n as any).t(key, params) as string;
 
   // ── Personal channel (all MessageSent events across all chats) ──────────
 
@@ -126,30 +134,46 @@ export const useChatManager = () => {
             notification.info(`${chatName} — ${senderLabel}: ${preview}`, 5000);
           }
         } else {
-          // Unknown chat_id — a new conversation was created. Refresh the list
-          // so the new chat appears without requiring a manual page reload.
-          try {
-            const response = await chatService.getChats(1);
-            if (response.chats?.length) {
-              const existingIds = new Set(chats.value.map(c => c.id));
-              const incoming = response.chats.filter(c => !existingIds.has(c.id));
-              if (incoming.length) {
-                chats.value = [...incoming, ...chats.value];
-                const newChat = incoming.find(c => c.id === event.chat_id);
-                if (newChat) {
-                  const chatName = chatService.getChatDisplayName(newChat);
-                  const preview = event.content.length > 60
-                    ? event.content.slice(0, 60) + '…'
-                    : event.content;
-                  notification.info(`Nova conversa — ${chatName}: ${preview}`, 6000);
-                }
-              }
-            }
-          } catch (err) {
-            console.error('Failed to refresh chat list after unknown chat_id:', err);
+          // Unknown chat_id: a private conversation someone just started with
+          // us (those send no ChatCreated, they appear with their first
+          // message). Fetch it so it shows up without a reload.
+          const newChat = await mergeNewChatsFromServer(event.chat_id);
+          if (newChat) {
+            const chatName = chatService.getChatDisplayName(newChat);
+            const preview = event.content.length > 60
+              ? event.content.slice(0, 60) + '…'
+              : event.content;
+            notification.info(`${t('pages.chats.newConversation', { name: chatName })} — ${preview}`, 6000);
           }
         }
+      })
+      .listen(`.${PUSHER_EVENTS.CHAT_CREATED}`, async (event: PusherChatCreatedEvent) => {
+        // A group we were put in, at creation or later. It may have no
+        // message yet, so MessageSent would never have brought it.
+        if (chats.value.some(c => c.id === event.chat_id)) return;
+        const newChat = await mergeNewChatsFromServer(event.chat_id);
+        if (newChat) {
+          notification.info(t('pages.chats.newConversation', { name: chatService.getChatDisplayName(newChat) }), 6000);
+        }
       });
+  };
+
+  /**
+   * Fetches the first page of the list and puts any chat we did not have on
+   * top, in the shape the server built for us (name and unread count depend
+   * on the viewer). Returns the chat asked for, if it came back.
+   */
+  const mergeNewChatsFromServer = async (chatId: string): Promise<Chat | null> => {
+    try {
+      const response = await chatService.getChats(1);
+      const existingIds = new Set(chats.value.map(c => c.id));
+      const incoming = (response.chats ?? []).filter(c => !existingIds.has(c.id));
+      if (incoming.length) chats.value = [...incoming, ...chats.value];
+      return incoming.find(c => c.id === chatId) ?? null;
+    } catch (err) {
+      console.error('Failed to refresh the chat list for a new conversation:', err);
+      return null;
+    }
   };
 
   // ── Per-chat typing channel ─────────────────────────────────────────────
@@ -204,20 +228,6 @@ export const useChatManager = () => {
     });
   };
 
-  // ── Subscribe to personal channel when user is authenticated ───────────
-
-  watch(
-    () => currentUser.value,
-    (adminUser) => {
-      if (!adminUser) return;
-      // Fall back to derived channel name if the stored user object pre-dates
-      // the channel field being added to the login response.
-      const channel = adminUser.channel ?? `user.admin.${adminUser.id}`;
-      subscribeToPersonalChannel(channel);
-    },
-    { immediate: true },
-  );
-
   // ── Chat operations ─────────────────────────────────────────────────────
 
   const loadChats = async (page: number = 1): Promise<void> => {
@@ -234,6 +244,34 @@ export const useChatManager = () => {
       loading.value = false;
     }
   };
+
+  // ── Subscribe to personal channel when user is authenticated ───────────
+  // Below loadChats on purpose: `immediate` runs this at once, and a const
+  // declared after it would still be in its temporal dead zone.
+
+  watch(
+    () => currentUser.value,
+    (adminUser) => {
+      if (!adminUser) {
+        _listLoadedFor = null;
+        return;
+      }
+      // Fall back to derived channel name if the stored user object pre-dates
+      // the channel field being added to the login response.
+      const channel = adminUser.channel ?? `user.admin.${adminUser.id}`;
+      subscribeToPersonalChannel(channel);
+
+      // The list feeds the floating button's unread count. Fetched only when
+      // the widget opened, the button said nothing after a login or a reload
+      // however many messages were waiting.
+      if (_listLoadedFor !== adminUser.id) {
+        _listLoadedFor = adminUser.id;
+        loadChats();
+      }
+    },
+    { immediate: true },
+  );
+
 
   const startChatWithUser = async (userId: string | number, userType: 'user' | 'admin' | 'assistant' = 'user', newConversation = false) => {
     loading.value = true;
@@ -408,9 +446,23 @@ export const useChatManager = () => {
   const formatMessage = (message: ChatMessage) => chatService.formatMessage(message);
   const isOwnMessage = (message: ChatMessage): boolean => message.sender_id === currentUser.value?.id;
 
-  const unreadChats = computed(() => chats.value.filter(chat => chat.unread_count > 0));
+  // Conversations with the panel helper live in the top bar's drawer, not in
+  // the widget: matched by the ids the drawer opened and, for older ones, by
+  // the helper's name. The widget's list and its unread count both use this,
+  // so the button never counts messages the list does not show (the helper
+  // never marks its replies read, so its chats always carry unread ones).
+  const { assistants } = useAssistants();
+  const helperName = computed(() =>
+    assistants.value.find(a => a.is_panel_helper && a.is_active)?.name ?? null,
+  );
+  const visibleChats = computed(() => chats.value.filter(chat =>
+    !aiHelperChatIds.value.includes(chat.id)
+    && !(chat.type === 'private' && helperName.value && chat.name === helperName.value),
+  ));
+
+  const unreadChats = computed(() => visibleChats.value.filter(chat => chat.unread_count > 0));
   const totalUnread = computed(() =>
-    chats.value.reduce((total, chat) => total + (chat.unread_count || 0), 0),
+    visibleChats.value.reduce((total, chat) => total + (chat.unread_count || 0), 0),
   );
   const formattedMessages = computed(() => messages.value.map(message => formatMessage(message)));
   const typingUserNames = computed(() => Array.from(typingUsers.value.values()));
@@ -431,6 +483,7 @@ export const useChatManager = () => {
     pagination: readonly(pagination),
     typingUserNames,
 
+    visibleChats,
     unreadChats,
     totalUnread,
     formattedMessages,
