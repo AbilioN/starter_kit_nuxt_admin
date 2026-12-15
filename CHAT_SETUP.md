@@ -8,7 +8,7 @@ O chat já está configurado com as seguintes credenciais do Pusher:
 PUSHER_APP_KEY=b395ac035994ca7af583
 PUSHER_APP_CLUSTER=eu
 PUSHER_APP_ID=1553073
-PUSHER_APP_SECRET=8a20e39fc3f1ab6111af
+PUSHER_APP_SECRET=<your-pusher-app-secret>
 ```
 
 ## 🚀 Como Testar
@@ -34,7 +34,7 @@ No arquivo `config/broadcasting.php`:
 'pusher' => [
     'driver' => 'pusher',
     'key' => env('PUSHER_APP_KEY', 'b395ac035994ca7af583'),
-    'secret' => env('PUSHER_APP_SECRET', '8a20e39fc3f1ab6111af'),
+    'secret' => env('PUSHER_APP_SECRET', '<your-pusher-app-secret>'),
     'app_id' => env('PUSHER_APP_ID', '1553073'),
     'options' => [
         'cluster' => env('PUSHER_APP_CLUSTER', 'eu'),

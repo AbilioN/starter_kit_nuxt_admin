@@ -11,7 +11,7 @@ Este documento descreve a configuração centralizada do Pusher para o sistema d
 export const PUSHER_CONFIG = {
   appId: '1553073',
   appKey: 'b395ac035994ca7af583',
-  appSecret: '8a20e39fc3f1ab6111af',
+  appSecret: '<your-pusher-app-secret>',
   cluster: 'eu',
   host: '',
   port: 443,
@@ -43,7 +43,7 @@ runtimeConfig: {
     pusherKey: process.env.PUSHER_APP_KEY || 'b395ac035994ca7af583',
     pusherCluster: process.env.PUSHER_APP_CLUSTER || 'eu',
     pusherAppId: process.env.PUSHER_APP_ID || '1553073',
-    pusherSecret: process.env.PUSHER_APP_SECRET || '8a20e39fc3f1ab6111af'
+    pusherSecret: process.env.PUSHER_APP_SECRET || '<your-pusher-app-secret>'
   }
 }
 ```
@@ -82,7 +82,7 @@ $echo.channel(`chat.${chatId}`)
 class PusherConfig {
   static const String appId = '1553073';
   static const String appKey = 'b395ac035994ca7af583';
-  static const String appSecret = '8a20e39fc3f1ab6111af';
+  static const String appSecret = '<your-pusher-app-secret>';
   static const String cluster = 'eu';
   static const String host = '';
   static const int port = 443;
@@ -162,7 +162,7 @@ class ChatService {
 PUSHER_APP_KEY=b395ac035994ca7af583
 PUSHER_APP_CLUSTER=eu
 PUSHER_APP_ID=1553073
-PUSHER_APP_SECRET=8a20e39fc3f1ab6111af
+PUSHER_APP_SECRET=<your-pusher-app-secret>
 ```
 
 ### Fallback Values

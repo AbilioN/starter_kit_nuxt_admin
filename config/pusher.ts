@@ -7,7 +7,6 @@ export const PUSHER_CONFIG = {
   // Credenciais principais
   appId: '1553073',
   appKey: 'b395ac035994ca7af583',
-  appSecret: '8a20e39fc3f1ab6111af',
   cluster: 'eu',
   
   // Configurações de conexão
@@ -44,7 +43,6 @@ export const getPusherConfig = () => ({
 export const getFlutterPusherConfig = () => ({
   appId: PUSHER_CONFIG.appId,
   appKey: PUSHER_CONFIG.appKey,
-  appSecret: PUSHER_CONFIG.appSecret,
   cluster: PUSHER_CONFIG.cluster,
   host: PUSHER_CONFIG.host,
   port: PUSHER_CONFIG.port,

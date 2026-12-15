@@ -88,7 +88,7 @@ cp .env.example .env
 PUSHER_APP_KEY=b395ac035994ca7af583
 PUSHER_APP_CLUSTER=eu
 PUSHER_APP_ID=1553073
-PUSHER_APP_SECRET=8a20e39fc3f1ab6111af
+PUSHER_APP_SECRET=<your-pusher-app-secret>
 ```
 
 ### 3. Executar o Projeto
@@ -163,7 +163,7 @@ npm run dev
 ```typescript
 appId: '1553073',
 appKey: 'b395ac035994ca7af583',
-appSecret: '8a20e39fc3f1ab6111af',
+appSecret: '<your-pusher-app-secret>',
 cluster: 'eu'
 ```
 

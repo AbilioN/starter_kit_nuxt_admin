@@ -17,7 +17,7 @@ As credenciais estão configuradas centralmente em `config/pusher.ts` e são com
 ```typescript
 appId: '1553073',
 appKey: 'b395ac035994ca7af583',
-appSecret: '8a20e39fc3f1ab6111af',
+appSecret: '<your-pusher-app-secret>',
 cluster: 'eu',
 host: '',
 port: 443,
