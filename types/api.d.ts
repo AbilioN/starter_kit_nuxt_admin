@@ -359,6 +359,8 @@ export interface PublicSignupRequest {
   admin_email: string;
   admin_password: string;
   admin_password_confirmation: string;
+  /** The new tenant's default language; its first pipeline is named in it. */
+  locale?: string;
 }
 
 export interface PublicSignupResult {

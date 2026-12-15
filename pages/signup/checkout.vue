@@ -9,6 +9,8 @@ definePageMeta({
 
 const route = useRoute();
 const plansService = new PublicPlansService();
+// The language the person is reading this page in becomes the tenant's own.
+const { locale } = useI18n();
 
 const planSlug = computed(() => (typeof route.query.plan === 'string' ? route.query.plan : null));
 const plan = ref<PublicSubscriptionPlan | null>(null);
@@ -64,6 +66,7 @@ const submit = async () => {
     admin_email: form.admin_email,
     admin_password: form.admin_password,
     admin_password_confirmation: form.admin_password_confirmation,
+    locale: locale.value,
   });
 
   submitting.value = false;
