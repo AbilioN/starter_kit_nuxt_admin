@@ -1307,6 +1307,28 @@
       "deleteTitle": "Delete this entry?",
       "deleteBody": "It disappears from the timeline. The audit log keeps a record."
     },
+    "conversation": {
+      "title": "Conversation",
+      "customer": "The customer",
+      "staff": "Staff",
+      "unread": "{n} unread",
+      "older": "Earlier messages",
+      "empty": "No messages yet. What you write here appears in {name}'s portal.",
+      "placeholder": "Write to {name}…",
+      "send": "Send",
+      "sendHint": "Ctrl+Enter sends. {name} reads it in the portal.",
+      "read": "Read",
+      "scopeDeal": "Only the messages about this deal: you cannot read the rest of this contact's conversation.",
+      "via": {
+        "platform": "From the directory",
+        "form": "From the website form"
+      },
+      "blocked": {
+        "no_account": "{name} has no portal account, so they could not read a reply. Invite them to the portal from the contact's page.",
+        "ended": "{name}'s portal access was ended, so they could not read a reply.",
+        "forbidden": "You can read this conversation but not reply to it."
+      }
+    },
     "pipelines": {
       "title": "Pipelines",
       "subtitle": "The stages a deal moves through. Several pipelines can run side by side — for example weddings and corporate events.",

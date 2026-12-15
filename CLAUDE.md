@@ -147,6 +147,7 @@ Arquivo: `components/Layout/Full/vertical-sidebar/sidebarItem.ts`
   - injeta `provide: { pusher }`
 - `useChatManager()` usa `const { $echo } = useNuxtApp()` para ouvir eventos no canal pessoal (`user.admin.{id}`): `MessageSent`, `MessageRead`, `MessageEdited`, `MessageDeleted` e `ChatCreated` (um grupo em que a pessoa entrou). Carrega a lista uma vez por login, para o botão flutuante mostrar as não lidas.
 - Testes de navegador do chat: `tests/e2e/chat.spec.ts` (passa pelo Pusher real).
+- **A conversa com o cliente não é o chat** (root `docs/36`): `components/crm/ConversationCard.vue`, nas páginas de contato e de negócio, ouve `crm.contact.{id}` (`.ConversationUpdated`) e relê a conversa pela API, que aplica a regra de linhas; o evento não traz texto. Teste: `tests/e2e/conversation.spec.ts`, que faz o lado da pessoa pela plataforma (`tests/e2e/support/platform.ts`) e pula, dizendo por quê, quando a plataforma não está no ar.
 - Config do Pusher:
   - `config/pusher.ts` (key e cluster; sem segredo)
   - `nuxt.config.ts` define key/cluster/app id em `runtimeConfig.public`. **Nunca o secret**: tudo em `public` vai para o navegador (até 2026-12-15 ia, e precisa ser rotacionado).

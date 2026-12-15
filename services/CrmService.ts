@@ -8,6 +8,9 @@ import type {
   ContactDraft,
   ContactListQuery,
   ContactRow,
+  ConversationMessage,
+  ConversationOn,
+  ConversationPage,
   CrmLookups,
   CrmPagination,
   DealBoard,
@@ -164,6 +167,20 @@ export class CrmService {
 
   updateActivity(id: string, draft: Partial<ActivityDraft>): Promise<ActivityRow> {
     return this.repository.updateActivity(id, cleanDraft(draft as Record<string, unknown>) as Partial<ActivityDraft>);
+  }
+
+  // ── Customer conversation ──────────────────────────────────────────────────
+
+  listMessages(on: ConversationOn, before?: string | null): Promise<ConversationPage> {
+    return this.repository.listMessages(on, before);
+  }
+
+  sendMessage(on: ConversationOn, body: string): Promise<ConversationMessage> {
+    return this.repository.sendMessage(on, body);
+  }
+
+  markMessagesRead(on: ConversationOn): Promise<void> {
+    return this.repository.markMessagesRead(on);
   }
 
   async deleteActivity(id: string): Promise<void> {

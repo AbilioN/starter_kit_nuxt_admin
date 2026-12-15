@@ -163,6 +163,41 @@ export interface ActivityRow {
   created_at: string | null;
 }
 
+/** One message of the customer conversation, as staff see it (root docs/36 §6). */
+export interface ConversationMessage {
+  id: string;
+  body: string;
+  /** `in` from the person, `out` from staff. */
+  direction: 'in' | 'out';
+  /** The staff member's name on their messages; null on the person's. */
+  author_name: string | null;
+  admin_id: string | null;
+  deal_id: string | null;
+  /** Null when the reader may not read that deal. */
+  deal_title: string | null;
+  via: string;
+  sent_at: string | null;
+  /** When the other side read it. */
+  read_at: string | null;
+}
+
+export type ReplyBlocked = 'no_account' | 'ended' | 'forbidden';
+
+export interface ConversationPage {
+  messages: ConversationMessage[];
+  has_more: boolean;
+  /** Messages from the person nobody on the staff has read. */
+  unread: number;
+  can_reply: boolean;
+  reply_blocked: ReplyBlocked | null;
+  /** `deal` when the reader came through a deal and may not read the contact. */
+  scope: 'contact' | 'deal';
+  contact: { id: string; name: string | null };
+}
+
+/** Where a conversation is opened from: a contact's page or a deal's. */
+export type ConversationOn = { contact_id: string } | { deal_id: string };
+
 export interface ActivityDraft {
   kind: ActivityKind;
   direction?: 'in' | 'out' | null;

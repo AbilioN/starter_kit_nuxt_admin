@@ -5,6 +5,7 @@ import ContactFormDialog from '~/components/crm/ContactFormDialog.vue';
 import DealFormDialog from '~/components/crm/DealFormDialog.vue';
 import ContactSeatPurchases from '~/components/events/ContactSeatPurchases.vue';
 import ContactPortalCard from '~/components/crm/ContactPortalCard.vue';
+import ConversationCard from '~/components/crm/ConversationCard.vue';
 import { formatDate, formatDateTime, formatMoney } from '~/utils/crm';
 import type { ContactDraft, ContactPortal, DealDraft } from '~/types/crm';
 
@@ -198,6 +199,9 @@ watch(id, (next) => load(next));
         </v-col>
 
         <v-col cols="12" md="7">
+          <!-- The customer conversation (root docs/36); a message also lands on the timeline below. -->
+          <ConversationCard :contact-id="contact.id" :person-name="contact.name" @changed="timeline?.load()" />
+
           <v-card elevation="0" border>
             <v-card-title class="text-subtitle-1">{{ t('crm.activities.title') }}</v-card-title>
             <v-card-text>

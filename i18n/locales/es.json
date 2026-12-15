@@ -1307,6 +1307,28 @@
       "deleteTitle": "¿Eliminar esta entrada?",
       "deleteBody": "Desaparece del historial. El registro de auditoría guarda constancia."
     },
+    "conversation": {
+      "title": "Conversación",
+      "customer": "El cliente",
+      "staff": "Equipo",
+      "unread": "{n} sin leer",
+      "older": "Mensajes anteriores",
+      "empty": "Aún no hay mensajes. Lo que escriba aquí aparece en el portal de {name}.",
+      "placeholder": "Escribir a {name}…",
+      "send": "Enviar",
+      "sendHint": "Ctrl+Enter envía. {name} lo lee en el portal.",
+      "read": "Leído",
+      "scopeDeal": "Solo los mensajes sobre este negocio: no puede leer el resto de la conversación de este contacto.",
+      "via": {
+        "platform": "Desde el directorio",
+        "form": "Desde el formulario del sitio web"
+      },
+      "blocked": {
+        "no_account": "{name} no tiene cuenta en el portal, así que no podría leer la respuesta. Invítele al portal desde la página del contacto.",
+        "ended": "El acceso de {name} al portal se terminó, así que no podría leer la respuesta.",
+        "forbidden": "Puede leer esta conversación, pero no responder."
+      }
+    },
     "pipelines": {
       "title": "Embudos",
       "subtitle": "Las etapas por las que pasa un negocio. Pueden coexistir varios embudos, por ejemplo bodas y eventos corporativos.",

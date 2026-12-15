@@ -1307,6 +1307,28 @@
       "deleteTitle": "Eliminar esta entrada?",
       "deleteBody": "Desaparece do histórico. O registo de auditoria guarda um registo."
     },
+    "conversation": {
+      "title": "Conversa",
+      "customer": "O cliente",
+      "staff": "Equipa",
+      "unread": "{n} por ler",
+      "older": "Mensagens anteriores",
+      "empty": "Ainda não há mensagens. O que escrever aqui aparece no portal de {name}.",
+      "placeholder": "Escrever a {name}…",
+      "send": "Enviar",
+      "sendHint": "Ctrl+Enter envia. {name} lê no portal.",
+      "read": "Lida",
+      "scopeDeal": "Só as mensagens sobre este negócio: não pode ler o resto da conversa deste contacto.",
+      "via": {
+        "platform": "Através do diretório",
+        "form": "Através do formulário do site"
+      },
+      "blocked": {
+        "no_account": "{name} não tem conta no portal, por isso não poderia ler a resposta. Convide-o para o portal na página do contacto.",
+        "ended": "O acesso de {name} ao portal foi terminado, por isso não poderia ler a resposta.",
+        "forbidden": "Pode ler esta conversa, mas não responder."
+      }
+    },
     "pipelines": {
       "title": "Funis",
       "subtitle": "As etapas por que passa um negócio. Vários funis podem coexistir — por exemplo casamentos e eventos corporativos.",

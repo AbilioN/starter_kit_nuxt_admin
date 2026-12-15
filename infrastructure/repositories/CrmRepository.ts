@@ -8,6 +8,9 @@ import type {
   ContactPortal,
   ContactDraft,
   ContactRow,
+  ConversationMessage,
+  ConversationOn,
+  ConversationPage,
   CrmLookups,
   CrmPagination,
   DealBoard,
@@ -105,6 +108,25 @@ export class CrmRepository {
 
   deleteActivity(id: string): Promise<unknown> {
     return this.apiClient.delete(`/activities/${id}`);
+  }
+
+  // ── Customer conversation (root docs/36 §6) ───────────────────────────────
+
+  private conversationPath(on: ConversationOn): string {
+    return 'deal_id' in on ? `/deals/${on.deal_id}/messages` : `/contacts/${on.contact_id}/messages`;
+  }
+
+  async listMessages(on: ConversationOn, before?: string | null): Promise<ConversationPage> {
+    const query = before ? `?before=${encodeURIComponent(before)}` : '';
+    return (await this.apiClient.get<Envelope<ConversationPage>>(`${this.conversationPath(on)}${query}`)).data;
+  }
+
+  async sendMessage(on: ConversationOn, body: string): Promise<ConversationMessage> {
+    return (await this.apiClient.post<Envelope<ConversationMessage>>(this.conversationPath(on), { body })).data;
+  }
+
+  async markMessagesRead(on: ConversationOn): Promise<void> {
+    await this.apiClient.post(`${this.conversationPath(on)}/read`, {});
   }
 
   // ── Pipelines ──────────────────────────────────────────────────────────────

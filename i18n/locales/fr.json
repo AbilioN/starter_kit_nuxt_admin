@@ -1307,6 +1307,28 @@
       "deleteTitle": "Supprimer cette entrée ?",
       "deleteBody": "Elle disparaît de l'historique. Le journal d'audit en garde une trace."
     },
+    "conversation": {
+      "title": "Conversation",
+      "customer": "Le client",
+      "staff": "Équipe",
+      "unread": "{n} non lu(s)",
+      "older": "Messages précédents",
+      "empty": "Aucun message pour l'instant. Ce que vous écrivez ici apparaît dans le portail de {name}.",
+      "placeholder": "Écrire à {name}…",
+      "send": "Envoyer",
+      "sendHint": "Ctrl+Entrée envoie. {name} le lit dans le portail.",
+      "read": "Lu",
+      "scopeDeal": "Seulement les messages sur cette affaire : vous ne pouvez pas lire le reste de la conversation de ce contact.",
+      "via": {
+        "platform": "Depuis l'annuaire",
+        "form": "Depuis le formulaire du site"
+      },
+      "blocked": {
+        "no_account": "{name} n'a pas de compte sur le portail : il ne pourrait pas lire la réponse. Invitez-le sur le portail depuis la page du contact.",
+        "ended": "L'accès de {name} au portail a été clôturé : il ne pourrait pas lire la réponse.",
+        "forbidden": "Vous pouvez lire cette conversation, mais pas y répondre."
+      }
+    },
     "pipelines": {
       "title": "Pipelines",
       "subtitle": "Les étapes que traverse une affaire. Plusieurs pipelines peuvent coexister, par exemple mariages et événements d'entreprise.",

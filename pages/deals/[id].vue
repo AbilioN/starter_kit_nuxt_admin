@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import CustomFieldValue from '~/components/CustomFields/CustomFieldValue.vue';
 import ActivityTimeline from '~/components/crm/ActivityTimeline.vue';
+import ConversationCard from '~/components/crm/ConversationCard.vue';
 import DealFormDialog from '~/components/crm/DealFormDialog.vue';
 import DealEventsCard from '~/components/events/DealEventsCard.vue';
 import DealProposalsCard from '~/components/proposals/DealProposalsCard.vue';
@@ -20,6 +21,7 @@ const lookups = useCrmLookups();
 const id = computed(() => String(route.params.id));
 const deal = computed(() => detail.value?.deal ?? null);
 const contact = computed(() => (deal.value?.contact && !Array.isArray(deal.value.contact) ? deal.value.contact : null));
+const timeline = ref<InstanceType<typeof ActivityTimeline> | null>(null);
 
 const canEdit = computed(() => hasPermission('deal-update'));
 const canDelete = computed(() => hasPermission('deal-delete'));
@@ -193,10 +195,13 @@ watch(id, (next) => load(next));
         </v-col>
 
         <v-col cols="12" md="7">
+          <!-- The customer conversation (root docs/36), through this deal. -->
+          <ConversationCard v-if="contact" :contact-id="contact.id" :deal-id="deal.id" :person-name="contact.name" @changed="timeline?.load()" />
+
           <v-card elevation="0" border>
             <v-card-title class="text-subtitle-1">{{ t('crm.activities.title') }}</v-card-title>
             <v-card-text>
-              <ActivityTimeline :deal-id="deal.id" :can-log="canEdit" />
+              <ActivityTimeline ref="timeline" :deal-id="deal.id" :can-log="canEdit" />
             </v-card-text>
           </v-card>
         </v-col>
